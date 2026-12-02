@@ -79,7 +79,7 @@ Panduan, daftar belanja, dan tata letak kabel: [docs/12-edisi-saku.md](docs/12-e
 
 ### Mau setipis dompet? Rakit KIN Kartu
 
-**KIN Kartu** adalah S1 yang ditata ulang menjadi 98 × 60 × 11 mm: modul berjajar dalam baki 5,6 mm, slot untuk 2–3 kartu di belakang, dan lubang gantungan kunci. Pengawatannya sama dengan S1, baterainya LiPo 250 mAh (±1–1,5 bulan), modalnya ±Rp291 ribu. Kalau tertinggal, layarnya berubah menjadi tanda "HALO, PENEMU!" dengan QR WhatsApp, dan tanda itu tetap terbaca walau baterai habis.
+**KIN Kartu** adalah S1 yang ditata ulang menjadi 98 × 60 × 11 mm: modul berjajar dalam baki 5,6 mm, slot untuk 2–3 kartu di belakang, dan lubang gantungan kunci. Pengawatannya sama dengan S1, baterainya LiPo 250 mAh (±1–1,5 bulan), modalnya ±Rp288 ribu (+±Rp174 ribu untuk kartu pelacak opsional). Kalau tertinggal, layarnya berubah menjadi tanda "HALO, PENEMU!" dengan QR WhatsApp, dan tanda itu tetap terbaca walau baterai habis.
 
 <img src="docs/gambar/kartu-depan.png" alt="KIN Kartu dari depan" width="280"> <img src="docs/gambar/kartu-urai.png" alt="Gambar urai KIN Kartu" width="240">
 

@@ -16,7 +16,7 @@ Firmware-nya sama untuk semua edisi, termasuk semua alat Saku: kartu nama, QRIS,
 | Perkiraan daya tahan | ±2–3 bulan | ±4–5 bulan | ±1–1,5 bulan, lebih lama kalau wajah layarnya kartu atau QRIS |
 | Slot kartu | tidak ada | tidak ada | 2–3 kartu biasa, atau 1 kartu pelacak + 1 kartu |
 | Gantungan | tali | tidak ada | lubang 4,2 mm untuk ring kunci |
-| Modal | ±Rp345 ribu | ±Rp330 ribu | **±Rp291 ribu** (+Rp95 ribu kalau memakai kartu pelacak) |
+| Modal | ±Rp345 ribu | ±Rp330 ribu | **±Rp288 ribu** (+±Rp174 ribu kalau memakai kartu pelacak) |
 | Firmware | `pio run -e kin-s1` | `pio run -e kin-saku` | `pio run -e kin-kartu` |
 
 > **Ukurannya sedikit di atas rencana awal (±94 × 58 mm).** Pada 94 × 58 mm, papan pengisi, RTC, dan akselerometer tidak muat berdampingan tanpa saling menindih. 98 × 60 × 11 mm masih seukuran dompet kartu tipis.
@@ -44,29 +44,32 @@ MCP1700 (TO-92) dan kapasitornya diletakkan rebah di celah antara TP4056 dan PCF
 
 ## Daftar belanja
 
-Sama dengan [daftar belanja S1](02-daftar-belanja.md), kecuali baris yang ditebalkan. Harga *perkiraan* belum dicek langsung.
+Sama dengan [daftar belanja S1](02-daftar-belanja.md), kecuali baris yang ditebalkan. Harga yang ada link-nya dicek di Tokopedia pada **2 Desember 2026**. Yang ditandai *perkiraan* belum dicek langsung. Harga dan stok cepat berubah: kalau link sudah habis, cari dengan kata kuncinya.
 
-| No | Komponen | Jml | Harga | Catatan |
-|---:|---|---:|---:|---|
-| 1 | ESP32-C3 SuperMini, belum disolder header | 1 | Rp21.000 | header tidak dipakai: kabel langsung ke lubang pin |
-| 2 | E-paper WeAct 1,54" SSD1681 | 1 | Rp121.000 | **lepas header-nya** atau pilih yang belum dipasang |
-| 3 | GY-291 ADXL345 | 1 | Rp24.500 | tanpa header |
-| 4 | RTC PCF8563 | 1 | Rp19.700 | **lepas dudukan baterai koin** (terlalu tebal) |
-| 5 | TP4056 Type-C dengan proteksi | 1 | Rp6.500 | **ganti R_PROG ke 10 kΩ** (±120 mA, 0,5 C untuk 250 mAh) |
-| 6 | **LiPo 502030 250 mAh dengan PCM** | 1 | Rp20.000 | *perkiraan*. Maks. 32 × 21 × 5,2 mm termasuk PCM. Kata kunci `lipo 502030` |
-| 7 | MCP1700-3302E | 1 | Rp19.900 | |
-| 8 | Kapasitor, resistor, dioda | 1 set | Rp5.000 | sama dengan S1 |
-| 9 | **Tactile 6×6×4,3 mm** + sakelar geser SS12D00 | 3 + 1 | Rp4.500 | *perkiraan*. Jangan yang 6×6×5: terlalu tinggi |
-| 10 | Kabel silikon 30 AWG | 2 m | Rp8.000 | |
-| 11 | **Sekrup M2×8** | 2 | Rp2.000 | *perkiraan* |
-| 12 | Ring gantungan kunci kecil | 1 | Rp6.000 | *perkiraan* |
-| 13 | Cetak casing PETG (jasa) | ±20 g | Rp25.000 | *perkiraan*. Kirim lima file `kin_kartu_*.stl` |
-| 14 | Kapton, double tape tipis 0,5 mm | 1 | Rp8.000 | |
-| | **Opsional untuk pelacakan** | | | |
-| 15 | Kartu pelacak (Google Find Hub / Apple Find My), mis. TNW TG03 | 1 | Rp95.200 | harga saat dicek 2 Desember 2026. Pastikan tebalnya **≤2 mm** |
-| 16 | Stiker NFC NTAG215 **anti-logam** (dengan lapisan ferit) | 1 | Rp5.000 | *perkiraan*. Kata kunci `nfc ntag215 anti metal` |
+| No | Komponen | Jml | Harga | Toko atau kata kunci | Catatan |
+|---:|---|---:|---:|---|---|
+| 1 | ESP32-C3 SuperMini, belum disolder header | 1 | Rp21.000 | [Fortuna Jogja](https://www.tokopedia.com/fortunajogja/esp32-c3-super-mini-wifi-wireless-bluetooth-esp32-c3-1733062510743684192) | header tidak dipakai: kabel langsung ke lubang pin. Bukan varian "Expansion Board" |
+| 2 | E-paper WeAct 1,54" SSD1681 | 1 | Rp121.000 | [Syalis Electrical](https://www.tokopedia.com/syalis-electrical/weact-studio-1-54-inch-black-white-epaper-module-epaper-display-driver-ic-ssd1681-syalis-1731140617723020668) (Bandung) | stok sedikit, **beli duluan**. **Lepas header-nya** atau tanyakan yang belum dipasang |
+| 3 | GY-291 ADXL345 | 1 | Rp24.500 | [Fortuna Jogja](https://www.tokopedia.com/fortunajogja/adxl345-gy-291-digital-3-axis-accelerometer-of-gravity-adxl-345) | tanpa header |
+| 4 | RTC PCF8563 | 1 | Rp19.700 | [Fortuna Jogja](https://www.tokopedia.com/fortunajogja/modul-rtc-pcf8563-i2c-protocol-cmos-real-time-clock-board) | **lepas dudukan baterai koin** (terlalu tebal) |
+| 5 | TP4056 Type-C dengan proteksi | 1 | Rp6.500 | [ApikTronik](https://www.tokopedia.com/apiktronik/modul-tp4056-usb-type-c-1a-5v-dengan-proteksi) | **ganti R_PROG ke 10 kΩ** (±120 mA, 0,5 C untuk 250 mAh) |
+| 6 | **LiPo 502030 250 mAh dengan PCM** | 1 | Rp20.000 | [Importmurahbagus](https://www.tokopedia.com/importmurahtop/baterai-polimer-502030-3-7v-250-mah-polymer-batere-charge-batre) (Surabaya) | listing tidak menyebut PCM: **tanyakan ke penjual dulu**. Maks. 32 × 21 × 5,2 mm termasuk PCM |
+| 7 | MCP1700-3302E | 1 | Rp19.900 | [ELEKTERONG2](https://www.tokopedia.com/elekterong/mcp1700-3302e-to-92-mcp1700-3302e-mcp1700-3302e-mantaaafff) | |
+| 8 | Kapasitor, resistor, dioda | 1 set | Rp5.000 | toko modul mana saja | *perkiraan*. Sama dengan S1 |
+| 9 | **Tactile 6×6×4,3 mm** | 3 | Rp900 | [Syalis](https://www.tokopedia.com/syalis-electrical/akeys-ts-d001-tactile-switch-6x6-empat-kaki-micro-button-6x6x4-3-5-0-6-0-7-0-8-0-9-0-10mm-syalis-1732365622073263484) | Rp300/buah, pilih varian 4,3 mm. Jangan yang 6×6×5: terlalu tinggi |
+| 10 | Sakelar geser SS12D00 | 1 | Rp400 | [SNW Jaya](https://www.tokopedia.com/snw-jaya/saklar-geser-slide-mini-toggle-switch-slide-ss-12d00-ss12d00-spdt-3p-3pin-on-off-1p2t) (Sidoarjo) | |
+| 11 | Kabel silikon 30 AWG | 2 m | Rp8.400 | [SAGALAdijual](https://www.tokopedia.com/sagaladijualcorp/eceran-1-meter-kabel-silikon-cable-silicone-30awg-30-awg-flexible-soft-putih) (Bandung) | Rp4.200/m |
+| 12 | **Sekrup M2×8 self-tapping** | 2 | Rp1.200 | [Tamiya Online Shop](https://www.tokopedia.com/tamiyaonlineshop/baut-screw-m2-x-8-mm-self-tapping-head-sekrup-kepala-bulat-baut-sekrup) (Depok) | Rp600/buah |
+| 13 | Ring gantungan kunci kecil | 1 | Rp6.000 | `ring gantungan kunci` | *perkiraan* |
+| 14 | Cetak casing PETG (jasa) | ±20 g | Rp25.000 | `jasa 3d print petg`, atau makerspace terdekat | *perkiraan*. Kirim lima file `kin_kartu_*.stl` |
+| 15 | Kapton, double tape tipis 0,5 mm | 1 | Rp8.000 | `kapton tape` | *perkiraan* |
+| | **Opsional untuk pelacakan** | | | | |
+| 16 | **Kartu** pelacak Google Find Hub / Apple Find My | 1 | Rp174.000 | mis. [EZTECH Smart Tracker Kartu](https://www.tokopedia.com/eztechid/smart-tracker-kartu-2-in-1-untuk-apple-find-my-android-find-hub-tipis-muat-dompet-isi-ulang-nirkabel-eztech-1736934527289623585-1736934593596064801) | harus berbentuk kartu, **tebal ≤2 mm**: tanyakan tebalnya ke penjual. Pelacak bulat seperti AirTag (mis. TNW TG03) tidak muat di slot |
+| 17 | Stiker NFC NTAG215 **anti-logam** (dengan lapisan ferit) | 6 | Rp19.600 | [PilihOke](https://www.tokopedia.com/pilihoke/stiker-nfc-ntag215-anti-logam-25mm-isi-6pcs-tag-nfc-bisa-tulis-ulang-untuk-pintu-besi-lemari-logam-1738609707992647257-1738609492210845273) | isi 6, 25 mm. Stiker NFC biasa (tanpa ferit) sering tidak terbaca di dekat baterai dan logam |
 
-**Total ±Rp291.100** tanpa ongkir, ±Rp391 ribu dengan kartu pelacak dan stiker NFC. CSV: [hardware/bom/bom-kartu.csv](../hardware/bom/bom-kartu.csv).
+**Total ±Rp287.500** tanpa ongkir, ±Rp481 ribu dengan kartu pelacak dan stiker NFC. CSV: [hardware/bom/bom-kartu.csv](../hardware/bom/bom-kartu.csv).
+
+**Supaya ongkirnya hemat:** ESP32-C3, ADXL345, dan PCF8563 satu pesanan di Fortuna Jogja. E-paper dan tombol tactile satu pesanan di Syalis. Komponen kecil (sakelar, kabel, kapasitor) sering juga ada di dua toko itu, jadi cek dulu sebelum memesan dari toko lain.
 
 ## Pengawatan
 
@@ -122,7 +125,7 @@ KIN Kartu punya beberapa lapis pertolongan. Semuanya opsional, dan yang pertama 
 2. **Jejak gerak.** Selama mode hilang, setiap kali KIN dipindahkan, akselerometer mencatat waktunya (maksimal 8 catatan). Setelah dibuka dengan kode tombolmu, KIN menceritakan kapan saja ia dipindahkan. Ini bukan lokasi, tapi membantu mengingat: "Selasa 10.15, waktu itu aku masih di kampus."
 3. **Kode buka.** Penemu tidak bisa menutup tanda itu tanpa kode 3–8 tombol (bawaan `A B C B`). Ganti kodenya di Meja KIN.
 4. **Stiker NFC** (opsional). Tulis link WhatsApp dari Meja KIN ke stiker NTAG215, lalu tempel di sisi belakang. Ponsel penemu cukup ditempelkan. NFC tidak butuh baterai sama sekali.
-5. **Kartu pelacak** (opsional). Kartu seperti TNW TG03 masuk ke slot dan ikut jaringan Google Find Hub atau Apple Find My, jadi lokasinya terlihat di ponselmu. KIN sendiri tidak punya GPS dan tidak mengirim lokasi.
+5. **Kartu pelacak** (opsional). Pelacak berbentuk kartu (tebal ≤2 mm) masuk ke slot dan ikut jaringan Google Find Hub atau Apple Find My, jadi lokasinya terlihat di ponselmu. KIN sendiri tidak punya GPS dan tidak mengirim lokasi.
 
 > **E-money dan NFC tidak akur.** Kalau slotnya berisi kartu e-money (Flazz, e-Money, Brizzi, TapCash), stiker NFC dan kartu pelacak bisa membuat gerbang tol atau KRL membaca dua kartu sekaligus dan menolak. Pilih salah satu, atau keluarkan e-money saat menempel.
 

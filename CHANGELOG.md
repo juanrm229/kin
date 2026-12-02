@@ -28,6 +28,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 
 ### Diperbaiki
 - Jam yang belum pernah disetel (detik 0) sekarang dianggap tidak valid
+- Daftar belanja KIN Kartu: link toko Tokopedia untuk semua komponen yang bisa dicek. Contoh kartu pelacak sebelumnya (TNW TG03, Rp95 ribu) ternyata tag bulat yang tidak muat di slot; diganti pelacak berbentuk kartu (±Rp174 ribu). Total jadi ±Rp287.500, atau ±Rp481 ribu dengan pelacak dan stiker NFC
 
 ## [s1-0.1.0] · 2026-12-02
 
