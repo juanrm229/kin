@@ -1,6 +1,7 @@
 #include "hal.h"
 
 #include <Wire.h>
+#include <driver/gpio.h>
 
 #include "config.h"
 #include "world.h"
@@ -113,12 +114,23 @@ uint8_t accReadSource() {
 }
 
 // ---------------- battery ----------------
+static bool usb = false;
+
 uint16_t batteryMv() {
   analogSetPinAttenuation(PIN_BAT_ADC, ADC_11db);
   uint32_t acc = 0;
   for (int i = 0; i < 8; i++) acc += analogReadMilliVolts(PIN_BAT_ADC);
-  return (uint16_t)((acc / 8) * BAT_DIVIDER);
+  uint32_t mv = (uint32_t)((acc / 8) * BAT_DIVIDER);
+#ifdef USB_PRESENT_MV
+  // Saku: we see the 5V pin. On USB it reads ~5 V and the cell is charging, so report full.
+  usb = mv > USB_PRESENT_MV;
+  if (usb) return 4200;
+#endif
+  if (mv < 1000) return (uint16_t)mv;  // nothing connected to the divider
+  return (uint16_t)(mv + BAT_SENSE_DROP_MV);
 }
+
+bool usbPowered() { return usb; }
 
 uint8_t batteryPercent(uint16_t mv) {
   // rough LiPo curve under light load
@@ -137,6 +149,11 @@ static bool lastDown[3];
 static uint32_t lastChange[3];
 
 void buttonsBegin() {
+#ifdef KIN_HOLD_BUTTON_PULLUPS
+  // release the pad hold that kept the pull-ups on during deep sleep
+  gpio_deep_sleep_hold_dis();
+  for (int i = 0; i < 3; i++) gpio_hold_dis((gpio_num_t)PINS[i]);
+#endif
   for (int i = 0; i < 3; i++) {
     pinMode(PINS[i], INPUT_PULLUP);
     lastDown[i] = digitalRead(PINS[i]) == LOW;

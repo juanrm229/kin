@@ -21,6 +21,7 @@ constexpr uint8_t ACC_SRC_SINGLE_TAP = 0x40, ACC_SRC_DOUBLE_TAP = 0x20, ACC_SRC_
 // ---- battery ----
 uint16_t batteryMv();
 uint8_t batteryPercent(uint16_t mv);
+bool usbPowered();  // Saku only: true while the 5V pin sees USB
 
 // ---- buttons ----
 void buttonsBegin();

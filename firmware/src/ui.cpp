@@ -116,7 +116,8 @@ static void paintHome(const World& W, uint16_t mv) {
   art::drawScene(display, W, GxEPD_BLACK, GxEPD_WHITE);
   int act = activity(W);
   char buf[40];
-  if (mv && mv < BAT_LOW_MV) snprintf(buf, sizeof buf, "mengantuk... isi daya, ya");
+  if (hal::usbPowered()) snprintf(buf, sizeof buf, "baterai sedang diisi");
+  else if (mv && mv < BAT_LOW_MV) snprintf(buf, sizeof buf, "mengantuk... isi daya, ya");
   else snprintf(buf, sizeof buf, "%s", ACTIVITY[act]);
   text(4, 147, buf);
   meter(4, 163, "teh", W.warmth);

@@ -1,0 +1,18 @@
+no,komponen,spesifikasi,jumlah,harga_satuan_idr,subtotal_idr,kata_kunci,catatan
+1,ESP32-C3 SuperMini sudah tersolder,"USB-C, 4 MB flash, header terpasang",1,22500,22500,esp32 c3 supermini sudah solder,Akhishop Tokopedia 2026-12-02
+2,Papan ekspansi ESP32-C3 SuperMini,"soket JST-PH2.0, pengisi LiPo 500 mA",1,19500,19500,esp32 c3 super mini expansion board,Fortuna Jogja Tokopedia 2026-12-02; pastikan ada soket baterai
+3,E-paper 1.54 in 200x200 SPI,"SSD1681 (WeAct), header 8 pin",1,121000,121000,weact epaper 1.54,Syalis Tokopedia 2026-12-02
+4,GY-291 ADXL345,"I2C, header disolderkan toko",1,24500,24500,adxl345 gy-291,minta header disolderkan
+5,Modul RTC PCF8563,"I2C, header disolderkan toko",1,19700,19700,pcf8563,minta header disolderkan
+6,LiPo 1000 mAh,"523450 / 503450, konektor PH2.0, dengan PCM",1,34000,34000,523450 lipo ph2.0,perkiraan; cek polaritas JST
+7,Breadboard mini,"170 lubang, 47 x 35 mm",1,5000,5000,breadboard mini 170,perkiraan
+8,Kabel jumper female-female,10 cm,40,200,8000,kabel jumper female female 10cm,perkiraan; terpakai 12
+9,Kabel jumper male-female,10 cm,40,200,8000,kabel jumper male female 10cm,perkiraan; terpakai 19
+10,Tactile switch,6x6x5 mm,3,500,1500,tactile switch 6x6x5,perkiraan
+11,Resistor dan kapasitor,"1 MOhm x2, 100 nF x1",1,1000,1000,resistor 1m,perkiraan
+12,Double tape busa,1 mm,1,5000,5000,double tape busa,perkiraan
+13,Sekrup,M2x6,4,750,3000,baut m2x6,perkiraan
+14,Lem tembak,batang kecil,2,1000,2000,lem tembak kecil,perkiraan
+15,Jasa solder header,ADXL345 + PCF8563,1,5000,5000,,perkiraan; banyak toko gratis
+16,Cetak casing (jasa),PETG ±60 g,1,50000,50000,jasa 3d print petg,perkiraan; kirim keempat kin_saku_*.stl
+,TOTAL,,,,329700,,belum termasuk ongkir

@@ -39,9 +39,9 @@ static void printInfo(const World& W) {
   dateOf((int32_t)(now / 1440), &y, &m, &d);
   uint16_t mv = hal::batteryMv();
   Serial.printf(
-      "{\"fw\":\"%s\",\"name\":\"%s\",\"seed\":%lu,\"day\":%lu,\"t\":%lu,\"time\":\"%04d-%02d-%02d %02lu:%02lu\","
+      "{\"fw\":\"%s\",\"edition\":\"%s\",\"name\":\"%s\",\"seed\":%lu,\"day\":%lu,\"t\":%lu,\"time\":\"%04d-%02d-%02d %02lu:%02lu\","
       "\"bat\":%u,\"pct\":%u,\"museum\":%d,\"diary\":%d,\"forgot\":%u,\"log\":%lu,\"rtc\":%s,\"acc\":%s}\n",
-      KIN_FW_VERSION, NAMES[W.name], (unsigned long)W.seed, (unsigned long)relDay(W, now), (unsigned long)now, y, m, d,
+      KIN_FW_VERSION, KIN_EDITION, NAMES[W.name], (unsigned long)W.seed, (unsigned long)relDay(W, now), (unsigned long)now, y, m, d,
       (unsigned long)((now % 1440) / 60), (unsigned long)(now % 60), mv, hal::batteryPercent(mv), ownedCount(W), W.ndiary,
       W.forgot, (unsigned long)storage::logCount(), hal::rtcPresent() ? "true" : "false",
       hal::accPresent() ? "true" : "false");

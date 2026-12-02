@@ -69,6 +69,14 @@ Harga komponen utama dicek di Tokopedia pada 2 Desember 2026. Link toko, rincian
 
 Perlu solder: **ya**, ±70 titik yang kebanyakan through-hole dan mudah. Satu resistor SMD di TP4056 adalah bagian tersulit, dan bisa minta tolong tukang servis HP. Lihat [Perlu solder?](docs/03-perakitan.md#perlu-solder)
 
+### Tidak mau menyolder? Rakit KIN Saku
+
+**KIN Saku** adalah edisi tanpa solder. Semua modul dibeli dengan header terpasang, lalu disambung dengan kabel jumper dan breadboard mini. ESP32-C3 duduk di papan ekspansi yang sudah punya soket baterai dan pengisi. Fiturnya sama, badannya lebih besar (62 × 100 × 36 mm), baterai 1000 mAh tahan ±4–5 bulan, dan modalnya ±Rp330 ribu.
+
+<img src="docs/gambar/saku-urai.png" alt="Gambar urai KIN Saku" width="280">
+
+Panduan, daftar belanja, dan tata letak kabel: [docs/12-edisi-saku.md](docs/12-edisi-saku.md) · firmware: `pio run -e kin-saku -t upload`
+
 Panduan lengkap: [docs/03-perakitan.md](docs/03-perakitan.md)
 
 ```bash
@@ -89,7 +97,7 @@ docs/            dokumen: konsep, belanja, rakit, pengawatan, firmware, casing, 
 firmware/        PlatformIO, ESP32-C3 Arduino
 hardware/
   bom/           daftar bahan CSV
-  case/          kin_case.scad (parametrik) + STL siap cetak
+  case/          kin_case.scad (S1) + kin_saku.scad (Saku) + STL siap cetak
   wiring/        peta pin CSV + diagram SVG
 web/             simulator + halaman produk (GitHub Pages)
   meja/          Meja KIN: setel jam, jurnal, cadangan lewat Web Serial
@@ -113,6 +121,7 @@ scripts/         render STL
 | [09 · Pengujian](docs/09-pengujian.md) | daftar uji meja dan pemakaian |
 | [10 · Roadmap](docs/10-roadmap.md) | S1.1, S2 dengan PCB sendiri |
 | [11 · Keselamatan](docs/11-keselamatan.md) | LiPo, pengisian, radio |
+| [12 · Edisi Saku](docs/12-edisi-saku.md) | versi tanpa solder: jumper, breadboard, papan ekspansi |
 
 ## Satu hidup, tiga tempat
 

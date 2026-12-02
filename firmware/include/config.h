@@ -36,7 +36,23 @@
 #define SOUL_LINK_MIN_RSSI    -60     // ignore far-away KINs (only used where RSSI is available)
 #define MOVE_MIN_SESSION      2       // minutes of movement before it counts
 
+// ---- edition ----
+// KIN_EDITION_SAKU: the no-solder build (docs/12-edisi-saku.md). Same pins, but
+//  - power comes from the HW-566 expansion board: battery -> 5V pin -> board LDO,
+//    so GPIO0 measures the 5V pin through 1M/1M (battery minus a small drop, or 5 V on USB)
+//  - buttons have no external resistors: internal pull-ups are held through deep sleep
+#ifdef KIN_EDITION_SAKU
+#define KIN_EDITION           "saku"
+#define BAT_LOW_MV            3600    // the board LDO needs more headroom than the MCP1700
+#define BAT_EMPTY_MV          3450
+#define BAT_SENSE_DROP_MV     100     // battery minus 5V pin on battery power; measure and adjust
+#define USB_PRESENT_MV        4500    // 5V pin above this means USB is plugged in
+#define KIN_HOLD_BUTTON_PULLUPS 1
+#else
+#define KIN_EDITION           "s1"
 // ---- battery (mV at the cell) ----
 #define BAT_LOW_MV            3450    // "KIN mengantuk" screen, slower ticks
 #define BAT_EMPTY_MV          3300    // final screen, wake only on button
+#define BAT_SENSE_DROP_MV     0
+#endif
 #define BAT_DIVIDER           2.0f

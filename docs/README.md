@@ -13,5 +13,8 @@ Baca berurutan kalau baru pertama kali merakit.
 9. [Pengujian](09-pengujian.md): daftar uji
 10. [Roadmap](10-roadmap.md): S1.1 dan S2
 11. [Keselamatan](11-keselamatan.md): LiPo, pengisian, radio
+12. [Edisi Saku](12-edisi-saku.md): versi tanpa solder, dengan daftar belanja dan tata letak kabel
+
+Tidak mau menyolder? Langsung ke [12 · Edisi Saku](12-edisi-saku.md). Dokumen 01, 05, 07, 08, dan 11 tetap berlaku untuk Saku.
 
 `gambar/` berisi render casing. `arsip/` berisi konsep awal (R02) sebelum KIN dirancang ulang menjadi edisi rakit sendiri.

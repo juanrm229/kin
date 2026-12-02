@@ -8,9 +8,12 @@ Firmware KIN S1 ditulis dengan Arduino di atas ESP-IDF, dibangun dengan Platform
 cd firmware
 pio run -e kin-s1                 # kompilasi
 pio run -e kin-s1 -t upload       # unggah lewat USB-C
+pio run -e kin-saku -t upload     # edisi Saku (tanpa solder)
 pio device monitor                # serial 115200
 pio test -e native                # tes logika dunia di komputer (butuh gcc)
 ```
+
+Env `kin-saku` sama dengan `kin-s1` ditambah `-DKIN_EDITION_SAKU`: ambang baterai disesuaikan dengan papan ekspansi, pembacaan baterai mengenali USB yang dicolok, dan pull-up internal tombol ditahan selama deep sleep. Rinciannya di [12-edisi-saku.md](12-edisi-saku.md).
 
 Versi yang dikunci: `espressif32 @ 6.9.0` (Arduino core 2.0.x) dan `GxEPD2 @ 1.6.2`. Saat ini RAM terpakai ±14% dan flash ±64%.
 

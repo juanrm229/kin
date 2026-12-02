@@ -6,7 +6,9 @@ Urutan ini sengaja dibuat supaya setiap bagian sudah diuji **sebelum** masuk cas
 
 ## Perlu solder?
 
-**Ya.** Badan KIN cuma 19 mm, jadi kabel jumper dan breadboard tidak muat di dalam casing. Semua sambungan akhirnya harus disolder. Kabar baiknya, hampir semuanya solder lubang (through-hole) yang mudah:
+> **Tidak mau menyolder sama sekali?** Rakit [KIN Saku](12-edisi-saku.md): fiturnya sama, semua modul dengan header terpasang, disambung kabel jumper. Badannya lebih besar (62 × 100 × 36 mm).
+
+Untuk S1, **ya**. Badan KIN cuma 19 mm, jadi kabel jumper dan breadboard tidak muat di dalam casing. Semua sambungan akhirnya harus disolder. Kabar baiknya, hampir semuanya solder lubang (through-hole) yang mudah:
 
 | Pekerjaan | Jumlah | Tingkat |
 |---|---:|---|

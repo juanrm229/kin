@@ -83,7 +83,16 @@ static void saveIfChanged() {
     esp_sleep_enable_timer_wakeup((uint64_t)wait * 1000000ULL);
   }
   const gpio_num_t pins[] = {(gpio_num_t)PIN_BTN_A, (gpio_num_t)PIN_BTN_B, (gpio_num_t)PIN_BTN_C};
-  for (gpio_num_t p : pins) { gpio_pullup_en(p); gpio_pulldown_dis(p); }
+  for (gpio_num_t p : pins) {
+    gpio_pullup_en(p);
+    gpio_pulldown_dis(p);
+#ifdef KIN_HOLD_BUTTON_PULLUPS
+    gpio_hold_en(p);  // no external resistors on Saku: keep the internal pull-ups through deep sleep
+#endif
+  }
+#ifdef KIN_HOLD_BUTTON_PULLUPS
+  gpio_deep_sleep_hold_en();
+#endif
   uint64_t mask = (1ULL << PIN_BTN_A) | (1ULL << PIN_BTN_B) | (1ULL << PIN_BTN_C);
   if (hal::accPresent()) mask |= (1ULL << PIN_ACC_INT);
   esp_deep_sleep_enable_gpio_wakeup(mask, ESP_GPIO_WAKEUP_GPIO_LOW);

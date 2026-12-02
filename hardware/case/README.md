@@ -1,6 +1,8 @@
-# Casing KIN S1
+# Casing KIN
 
-Satu file parametrik OpenSCAD, empat bagian cetak.
+Dua file parametrik OpenSCAD: `kin_case.scad` untuk S1 dan `kin_saku.scad` untuk edisi Saku tanpa solder. Masing-masing punya empat bagian cetak.
+
+## KIN S1
 
 | File | Bagian | Cetak |
 |---|---|---|
@@ -12,6 +14,19 @@ Satu file parametrik OpenSCAD, empat bagian cetak.
 PETG atau PLA+, layer 0,2 mm, 3 dinding, infill 25%, ±25 g total. Tiga sekrup M2×6 tapping.
 
 ![Render casing](../../docs/gambar/casing-urai.png)
+
+## KIN Saku
+
+| File | Bagian | Cetak |
+|---|---|---|
+| [`stl/kin_saku_coupon.stl`](stl/kin_saku_coupon.stl) | kupon uji: soket tombol, boss, lubang USB-C | **cetak ini dulu** |
+| [`stl/kin_saku_front.stl`](stl/kin_saku_front.stl) | badan dengan muka depan | muka menghadap bed, tanpa support |
+| [`stl/kin_saku_lid.stl`](stl/kin_saku_lid.stl) | tutup belakang | sisi luar menghadap bed |
+| [`stl/kin_saku_buttons.stl`](stl/kin_saku_buttons.stl) | 3 tutup tombol | flens menghadap bed |
+
+PETG atau PLA+, layer 0,2 mm, 3 dinding, infill 20%, ±60 g total. Empat sekrup M2×6. **Ukur posisi USB-C dulu** (`usb_y`, `usb_z`) sebelum mencetak badan. Caranya ada di [docs/12-edisi-saku.md](../../docs/12-edisi-saku.md#2-ukur-posisi-usb-c-sebelum-mencetak-casing).
+
+![Render KIN Saku](../../docs/gambar/saku-urai.png)
 
 ## Mengubah ukuran
 

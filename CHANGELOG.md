@@ -2,6 +2,18 @@
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Versi firmware ditulis sebagai `s1-MAJOR.MINOR.PATCH`.
 
+## [Belum dirilis]
+
+### Ditambahkan
+- **KIN Saku**, edisi tanpa solder: `docs/12-edisi-saku.md` (daftar belanja dengan link toko, tata letak breadboard, daftar kabel, perakitan, kalibrasi, perkiraan daya) dan `hardware/bom/bom-saku.csv`
+- Casing parametrik `hardware/case/kin_saku.scad` (62 × 100 × 36 mm) dan STL: badan, tutup, tutup tombol, kupon uji
+- Env firmware `kin-saku` (`-DKIN_EDITION_SAKU`): deteksi USB lewat pin 5V, ambang baterai untuk papan ekspansi, pull-up tombol internal ditahan selama deep sleep, status "baterai sedang diisi", kolom `edition` di `INFO`
+- CI membangun `kin-saku` dan merender STL Saku
+- Daftar belanja S1 dengan harga dan link toko Tokopedia (2 Desember 2026), bagian "Perlu solder?" di panduan perakitan
+
+### Diperbaiki
+- Jam yang belum pernah disetel (detik 0) sekarang dianggap tidak valid
+
 ## [s1-0.1.0] · 2026-12-02
 
 Rilis pertama KIN S1, edisi rakit sendiri.
