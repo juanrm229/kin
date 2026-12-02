@@ -49,7 +49,11 @@
 #define USB_PRESENT_MV        4500    // 5V pin above this means USB is plugged in
 #define KIN_HOLD_BUTTON_PULLUPS 1
 #else
+#ifdef KIN_EDITION_KARTU
+#define KIN_EDITION           "kartu"  // card-sized S1 (docs/13-edisi-kartu.md): same parts and pins, thin case
+#else
 #define KIN_EDITION           "s1"
+#endif
 // ---- battery (mV at the cell) ----
 #define BAT_LOW_MV            3450    // "KIN mengantuk" screen, slower ticks
 #define BAT_EMPTY_MV          3300    // final screen, wake only on button

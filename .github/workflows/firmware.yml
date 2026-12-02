@@ -29,7 +29,10 @@ jobs:
       - name: Build kin-saku
         working-directory: firmware
         run: pio run -e kin-saku
-      - name: World engine parity (native)
+      - name: Build kin-kartu
+        working-directory: firmware
+        run: pio run -e kin-kartu
+      - name: World engine and Saku tools parity (native)
         working-directory: firmware
         run: pio test -e native
       - name: Upload firmware
@@ -48,3 +51,11 @@ jobs:
             firmware/.pio/build/kin-saku/firmware.bin
             firmware/.pio/build/kin-saku/bootloader.bin
             firmware/.pio/build/kin-saku/partitions.bin
+      - name: Upload firmware (Kartu)
+        uses: actions/upload-artifact@v4
+        with:
+          name: kin-kartu-firmware
+          path: |
+            firmware/.pio/build/kin-kartu/firmware.bin
+            firmware/.pio/build/kin-kartu/bootloader.bin
+            firmware/.pio/build/kin-kartu/partitions.bin

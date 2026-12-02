@@ -5,11 +5,16 @@
 #pragma once
 #include <stddef.h>
 
+#include "tools.h"
 #include "world.h"
 
 namespace soullink {
 
 // Runs the whole flow (about 20 seconds max). Writes a sentence for the screen into out.
 bool run(kin::World& W, char* out, size_t n);
+
+// Temu: two KINs swap their owners' name cards (name, IG or WA, the book being read) the same way.
+// The friend lands in Kenalan. The world is not touched.
+bool meet(kin::World& W, tools::State& T, char* out, size_t n);
 
 }  // namespace soullink

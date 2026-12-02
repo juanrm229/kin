@@ -44,11 +44,30 @@ pre{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:13px var(--f-mono)}
 .kv span{color:var(--soft)}
 @media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.saku{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:start}
+.saku .card h3{font:700 15px var(--f-display);margin:6px 0 0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.fields .wide{grid-column:1/-1}
+.f{display:grid;gap:3px;font-size:13px;color:var(--soft)}
+.f input,.f select,.f textarea{font:14px var(--f-body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0}
+.f textarea{font:12.5px var(--f-mono);resize:vertical;min-height:64px}
+.f small{font-size:12px}
+.preview{position:sticky;top:14px;display:grid;gap:10px}
+.preview canvas{width:100%;max-width:320px;aspect-ratio:1;image-rendering:pixelated;border:10px solid #2b2b28;border-radius:14px;background:#ddddd4;justify-self:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tabs button{padding:5px 10px;font-size:13px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.books{display:grid;gap:6px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 76px auto auto;gap:6px;align-items:center;font-size:14px}
+.book input{font:13px var(--f-mono);padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
+.book span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muted{color:var(--soft);font-size:13px}
+@media (max-width:820px){.saku{grid-template-columns:minmax(0,1fr)}.preview{position:static}.fields{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Meja KIN</h1><a href="../">kembali ke KIN S1</a></header>
+<header><h1>Meja KIN</h1><a href="../">kembali ke KIN</a></header>
 
 <div class="status" aria-live="polite">
   <span class="pill" id="pill"><i></i><span id="pillText">belum tersambung</span></span>
@@ -97,9 +116,99 @@ pre{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:
     </div>
   </div>
 </div>
+
+<section class="saku" aria-labelledby="sakuTitle">
+  <div class="stack">
+    <div class="card">
+      <h2 id="sakuTitle">4. Saku: kartu, QRIS, waktu, buku, Lingkar</h2>
+      <p>Isi di sini, lihat pratinjaunya di kanan, lalu kirim ke KIN. Semua tersimpan di KIN dan di browser ini saja. Hanya huruf ASCII yang tampil di layar (huruf beraksen diubah otomatis).</p>
+      <div class="row"><button class="needs" id="bAlat" disabled>Ambil dari KIN</button><button class="primary needs" id="bKirim" disabled>Kirim ke KIN</button></div>
+      <p id="sakuMsg" class="muted" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h3>Kartu nama</h3>
+      <div class="fields">
+        <label class="f">Nama<input id="fNama" maxlength="23" autocomplete="name"></label>
+        <label class="f">Satu baris tentangmu<input id="fTag" maxlength="31" placeholder="pembaca lambat, pejalan pagi"></label>
+        <label class="f">WhatsApp<input id="fWa" maxlength="19" inputmode="tel" placeholder="0812..."></label>
+        <label class="f">Instagram<input id="fIg" maxlength="23" placeholder="@kamu"></label>
+        <label class="f wide">Link di QR kartu <small>(kosongkan untuk memakai link WhatsApp/IG)</small><input id="fQrCard" maxlength="120" placeholder="https://..."></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>QRIS</h3>
+      <p>Pilih gambar QRIS dari aplikasi bank/e-wallet. Kalau browser tidak bisa membacanya, pindai QRIS dengan aplikasi pemindai QR di ponsel lalu tempel teksnya. KIN menggambar ulang kode yang sama.</p>
+      <div class="fields">
+        <label class="f wide">Gambar QRIS<input type="file" id="fQrisImg" accept="image/*"></label>
+        <label class="f wide">Isi QRIS<textarea id="fQris" maxlength="270" placeholder="000201010211..."></textarea></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Mode hilang</h3>
+      <p>Kalau KIN tidak disentuh selama waktu ini, layarnya berubah menjadi tanda "kembalikan aku" dengan kontak dan QR WhatsApp. Buka dengan kode tombol.</p>
+      <div class="fields">
+        <label class="f">Aktif setelah (jam)<input id="fJam" type="number" min="0" max="240" value="72"><small>0 = tidak pernah</small></label>
+        <label class="f">Kode buka (3-8 dari A, B, C)<input id="fKunci" maxlength="8" value="ABCB" pattern="[ABCabc]{3,8}"></label>
+        <label class="f wide">Pesan untuk penemu<input id="fPesan" maxlength="95" value="Ada hadiah kecil untukmu."></label>
+      </div>
+      <p>Untuk stiker NFC (opsional, tetap berfungsi walau baterai habis): tulis link ini dengan aplikasi NFC Tools sebagai URL.</p>
+      <div class="row"><code id="nfcLink" class="muted" style="word-break:break-all">-</code><button type="button" id="bNfc">Salin</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Waktu dan sholat</h3>
+      <p>Jadwal dihitung di KIN dengan sudut Kemenag (Subuh 20°, Isya 18°) plus ihtiyat 2 menit. Ini perkiraan; cocokkan dengan jadwal resmi daerahmu.</p>
+      <div class="fields">
+        <label class="f">Kota<select id="fKotaPreset"></select></label>
+        <label class="f">Nama kota di layar<input id="fKota" maxlength="16"></label>
+        <label class="f">Lintang<input id="fLat" type="number" step="0.0001"></label>
+        <label class="f">Bujur<input id="fLon" type="number" step="0.0001"></label>
+        <label class="f">Zona waktu<select id="fTz"><option value="7">WIB (UTC+7)</option><option value="8">WITA (UTC+8)</option><option value="9">WIT (UTC+9)</option></select></label>
+        <label class="f">Koreksi Hijriah<select id="fHijri"><option value="-2">-2 hari</option><option value="-1">-1 hari</option><option value="0" selected>0</option><option value="1">+1 hari</option><option value="2">+2 hari</option></select></label>
+        <label class="f">Wajah layar saat tidur<select id="fWajah"><option value="0">Kamar KIN</option><option value="1">Kartu nama</option><option value="2">QRIS</option><option value="3">Waktu &amp; sholat</option></select></label>
+      </div>
+      <h3>Tanggal penting (maks. 4)</h3>
+      <label class="f">Satu per baris: <code>YYYY-MM-DD nama</code>, tambahkan <code>*</code> di depan untuk tiap tahun<textarea id="fTanggal" placeholder="*1970-12-14 Ultah Ibu&#10;2027-01-10 Wisuda Dimas"></textarea></label>
+    </div>
+
+    <div class="card">
+      <h3>Lingkar: orang-orang dekat (maks. 12)</h3>
+      <p>KIN memilih satu nama tiap hari untuk disapa, mendahulukan yang paling lama tidak kamu hubungi.</p>
+      <label class="f">Satu nama per baris<textarea id="fTeman" placeholder="Ibu&#10;Dimas&#10;Laras"></textarea></label>
+      <p id="kenalan" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h3>Buku</h3>
+      <p>Perubahan buku langsung dikirim ke KIN. Halaman juga bisa ditambah dari tombol KIN sendiri.</p>
+      <div class="books" id="books"><span class="muted">Ambil dari KIN untuk melihat rak bukumu.</span></div>
+      <div class="fields">
+        <label class="f">Judul<input id="fJudul" maxlength="28"></label>
+        <label class="f">Jumlah halaman<input id="fTotal" type="number" min="1" max="9999"></label>
+      </div>
+      <div class="row"><button class="needs" id="bBuku" disabled>Tambah buku</button></div>
+    </div>
+  </div>
+
+  <div class="card preview">
+    <h2>Pratinjau layar</h2>
+    <canvas id="pv" width="200" height="200" aria-label="Pratinjau layar KIN"></canvas>
+    <div class="tabs" role="group" aria-label="Layar">
+      <button data-pv="card" aria-pressed="true">Kartu</button><button data-pv="qris" aria-pressed="false">QRIS</button>
+      <button data-pv="time" aria-pressed="false">Waktu</button><button data-pv="lost" aria-pressed="false">Hilang</button>
+    </div>
+    <p class="muted" id="pvNote">Digambar dengan kode yang sama dengan simulator, jadi beginilah KIN menampilkannya.</p>
+  </div>
+</section>
 </div>
 
-<script>
+<script type="module">
+import * as TL from '../tools.js';
+import { createKin } from '../sim.js';
+
 const $ = id => document.getElementById(id);
 let port = null, reader = null, writer = null, buffer = '', collecting = null, lastResult = { name: 'kin.txt', text: '' };
 
@@ -212,6 +321,158 @@ $('term').addEventListener('submit', async e => {
   const c = $('cmd').value.trim(); if (!c) return;
   $('cmd').value = ''; append('> ' + c); await send(c);
 });
+// ---------- Saku ----------
+const CITIES = [['Jakarta', -6.2088, 106.8456, 7], ['Bandung', -6.9175, 107.6191, 7], ['Bogor', -6.5971, 106.806, 7], ['Semarang', -6.9667, 110.4167, 7],
+  ['Yogyakarta', -7.7956, 110.3695, 7], ['Solo', -7.5755, 110.8243, 7], ['Surabaya', -7.2575, 112.7521, 7], ['Malang', -7.9666, 112.6326, 7],
+  ['Serang', -6.1201, 106.1503, 7], ['Medan', 3.5952, 98.6722, 7], ['Banda Aceh', 5.5483, 95.3238, 7], ['Padang', -0.9471, 100.4172, 7],
+  ['Pekanbaru', 0.5071, 101.4478, 7], ['Palembang', -2.9761, 104.7754, 7], ['Lampung', -5.3971, 105.2668, 7], ['Pontianak', -0.0263, 109.3425, 7],
+  ['Denpasar', -8.6705, 115.2126, 8], ['Mataram', -8.5833, 116.1167, 8], ['Banjarmasin', -3.3186, 114.5944, 8], ['Balikpapan', -1.2379, 116.8529, 8],
+  ['Makassar', -5.1477, 119.4327, 8], ['Manado', 1.4748, 124.8421, 8], ['Kupang', -10.1772, 123.607, 8],
+  ['Ambon', -3.6954, 128.1814, 9], ['Ternate', 0.7893, 127.3754, 9], ['Jayapura', -2.5337, 140.7181, 9]];
+const FORM_KEY = 'kin.meja.saku';
+const F = id => $(id);
+CITIES.forEach(([n], i) => F('fKotaPreset').add(new Option(n, i)));
+F('fKotaPreset').add(new Option('Lainnya (isi sendiri)', -1));
+
+function readForm() {
+  const people = F('fTeman').value.split('\n').map(x => TL.asciiOnly(x, 16)).filter(Boolean).slice(0, 12);
+  const dates = [];
+  for (const line of F('fTanggal').value.split('\n')) {
+    const m = line.trim().match(/^(\*?)\s*(\d{4})-(\d{1,2})-(\d{1,2})\s+(.+)$/);
+    if (m && dates.length < 4) dates.push({ yearly: !!m[1], y: +m[2], m: +m[3], d: +m[4], label: TL.asciiOnly(m[5], 20) });
+  }
+  return {
+    name: TL.asciiOnly(F('fNama').value, 23), tag: TL.asciiOnly(F('fTag').value, 31), wa: TL.asciiOnly(F('fWa').value, 19),
+    ig: TL.asciiOnly(F('fIg').value, 23), qrCard: TL.asciiOnly(F('fQrCard').value, 120), qrQris: F('fQris').value.replace(/[\r\n]/g, '').trim(),
+    msg: TL.asciiOnly(F('fPesan').value, 95), key: F('fKunci').value.toUpperCase().replace(/[^ABC]/g, '').slice(0, 8),
+    lostHours: Math.max(0, Math.min(240, parseInt(F('fJam').value, 10) || 0)),
+    city: TL.asciiOnly(F('fKota').value, 16) || 'Kota', lat: parseFloat(F('fLat').value) || 0, lon: parseFloat(F('fLon').value) || 0,
+    tz: parseInt(F('fTz').value, 10), hijriAdj: parseInt(F('fHijri').value, 10), face: parseInt(F('fWajah').value, 10), people, dates,
+  };
+}
+function writeForm(o) {
+  const set = (id, v) => { if (v !== undefined && v !== null) F(id).value = v; };
+  set('fNama', o.name); set('fTag', o.tag); set('fWa', o.wa); set('fIg', o.ig); set('fQrCard', o.qrCard); set('fQris', o.qrQris);
+  set('fPesan', o.msg); set('fKunci', o.key); set('fJam', o.lostHours); set('fKota', o.city); set('fLat', o.lat); set('fLon', o.lon);
+  set('fTz', o.tz); set('fHijri', o.hijriAdj); set('fWajah', o.face);
+  if (o.people) F('fTeman').value = o.people.map(p => typeof p === 'string' ? p : p.name).join('\n');
+  if (o.dates) F('fTanggal').value = o.dates.map(d => (d.yearly ? '*' : '') + (d.date || `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`) + ' ' + d.label).join('\n');
+  const ci = CITIES.findIndex(c => Math.abs(c[1] - F('fLat').value) < 0.01 && Math.abs(c[2] - F('fLon').value) < 0.01);
+  F('fKotaPreset').value = ci;
+}
+function pickCity() {
+  const c = CITIES[F('fKotaPreset').value];
+  if (c) { F('fKota').value = c[0]; F('fLat').value = c[1]; F('fLon').value = c[2]; F('fTz').value = c[3]; }
+}
+F('fKotaPreset').onchange = () => { pickCity(); update(); };
+
+// preview: the simulator's own drawing code, fed with the form
+const pv = createKin(F('pv'), { storageKey: 'kin.meja.preview' });
+let pvScreen = 'card';
+try { const saved = JSON.parse(localStorage.getItem(FORM_KEY)); if (saved) writeForm(saved); else pickCity(); } catch (e) { pickCity(); }
+function update() {
+  const o = readForm();
+  try { localStorage.setItem(FORM_KEY, JSON.stringify(o)); } catch (e) { /* private mode */ }
+  const T = Object.assign(TL.newTools(), {
+    name: o.name, tag: o.tag, wa: o.wa, ig: o.ig, qrCard: o.qrCard, qrQris: o.qrQris, msg: o.msg, key: o.key || 'ABCB',
+    lostHours: o.lostHours, city: o.city, lat: o.lat, lon: o.lon, tz: o.tz, hijriAdj: o.hijriAdj, face: o.face,
+    people: o.people.map(name => ({ name, last: -1, n: 0 })), lost: pvScreen === 'lost',
+    dates: o.dates.map(d => ({ label: d.label, yearly: d.yearly, day: dayNumber(d) })),
+  });
+  pv.setTools(T);
+  if (pvScreen !== 'lost') pv.openScreen(pvScreen);
+  const notes = [];
+  if (o.qrQris && !TL.qrEncode(o.qrQris)) notes.push('Isi QRIS terlalu panjang atau berisi karakter non-ASCII.');
+  if (o.qrCard && !TL.qrEncode(o.qrCard)) notes.push('Link kartu tidak bisa dijadikan QR.');
+  if (pvScreen === 'lost' && !TL.hasContact(T)) notes.push('Isi WhatsApp atau Instagram supaya mode hilang bisa aktif.');
+  if (o.key.length < 3) notes.push('Kode buka minimal 3 tombol.');
+  F('nfcLink').textContent = TL.cardQr(T) || 'isi WhatsApp atau Instagram dulu';
+  F('pvNote').textContent = notes.join(' ') || 'Digambar dengan kode yang sama dengan simulator, jadi beginilah KIN menampilkannya.';
+}
+function dayNumber(d) { const y = Math.max(2026, d.y); return Math.floor((Date.UTC(y, d.m - 1, d.d) - Date.UTC(2026, 0, 1)) / 86400000); }
+document.querySelectorAll('.saku input:not([type=file]), .saku textarea, .saku select').forEach(el => el.addEventListener('input', update));
+document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
+  pvScreen = b.dataset.pv;
+  document.querySelectorAll('[data-pv]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  update();
+});
+update();
+
+F('fQrisImg').onchange = async () => {
+  const file = F('fQrisImg').files[0];
+  if (!file) return;
+  if (!('BarcodeDetector' in window)) { $('sakuMsg').textContent = 'Browser ini tidak bisa membaca QR dari gambar. Pindai dengan aplikasi QR di ponsel, lalu tempel teksnya.'; return; }
+  try {
+    const det = new BarcodeDetector({ formats: ['qr_code'] });
+    const codes = await det.detect(await createImageBitmap(file));
+    if (!codes.length) throw new Error('QR tidak ditemukan di gambar itu.');
+    F('fQris').value = codes[0].rawValue;
+    $('sakuMsg').textContent = 'QRIS terbaca (' + codes[0].rawValue.length + ' karakter). Periksa pratinjau, lalu kirim ke KIN.';
+    pvScreen = 'qris'; document.querySelectorAll('[data-pv]').forEach(x => x.setAttribute('aria-pressed', x.dataset.pv === 'qris'));
+    update();
+  } catch (e) { $('sakuMsg').textContent = 'Gagal membaca: ' + e.message; }
+};
+
+F('bNfc').onclick = () => { const t = F('nfcLink').textContent; if (t.startsWith('http')) navigator.clipboard.writeText(t).then(() => { $('sakuMsg').textContent = 'Link disalin.'; }); };
+
+let alat = null;
+function renderBooks() {
+  const box = F('books');
+  box.textContent = '';
+  if (!alat) { box.innerHTML = '<span class="muted">Ambil dari KIN untuk melihat rak bukumu.</span>'; return; }
+  if (!alat.books.length) box.innerHTML = '<span class="muted">Rak buku kosong.</span>';
+  alat.books.forEach((b, i) => {
+    const row = document.createElement('div'); row.className = 'book';
+    const t = document.createElement('span'); t.textContent = (b.done ? 'selesai - ' : '') + b.title + ' (' + b.page + '/' + b.total + ')';
+    const inp = document.createElement('input'); inp.type = 'number'; inp.min = 0; inp.max = b.total; inp.value = b.page; inp.setAttribute('aria-label', 'Halaman ' + b.title);
+    const save = document.createElement('button'); save.textContent = 'Simpan hal'; save.onclick = () => run(['BUKU ' + i + ' HAL ' + (parseInt(inp.value, 10) || 0)], true);
+    const del = document.createElement('button'); del.textContent = 'Hapus'; del.className = 'danger'; del.onclick = () => { if (confirm('Hapus "' + b.title + '" dari rak?')) run(['BUKU ' + i + ' HAPUS'], true); };
+    row.append(t, inp, save, del); box.append(row);
+  });
+  const st = `Selesai ${alat.finished} buku, beruntun ${alat.streak} hari, laju ${alat.pace} hal/hari.`;
+  const p = document.createElement('p'); p.className = 'muted'; p.textContent = st; box.append(p);
+  F('kenalan').textContent = alat.friends.length ? 'Kenalan dari Temu: ' + alat.friends.map(f => f.name + (f.handle ? ' ' + f.handle : '')).join(', ') : '';
+}
+async function fetchAlat() {
+  alat = JSON.parse(await ask('ALAT'));
+  writeForm(alat);
+  renderBooks(); update();
+}
+async function run(cmds, refresh) {
+  const errs = [];
+  for (const c of cmds) {
+    let r;
+    try { r = await ask(c); } catch (e) { errs.push(e.message); break; }
+    append('> ' + c + '\n' + r);
+    if (!r.startsWith('OK')) errs.push(c.split(' ').slice(0, 2).join(' ') + ': ' + r.replace(/^ERR /, ''));
+  }
+  $('sakuMsg').textContent = errs.length ? 'Ada yang gagal: ' + errs.join('; ') : 'Terkirim. KIN sudah memakai isian terbaru.';
+  if (refresh) try { await fetchAlat(); } catch (e) { /* keep the message */ }
+}
+F('bAlat').onclick = async () => { try { await fetchAlat(); $('sakuMsg').textContent = 'Isian diambil dari KIN.'; } catch (e) { $('sakuMsg').textContent = e.message; } };
+F('bKirim').onclick = () => {
+  const o = readForm(), pad = n => String(n).padStart(2, '0');
+  if (o.key.length < 3) { $('sakuMsg').textContent = 'Kode buka minimal 3 tombol (A, B, C).'; return; }
+  if (o.qrQris && !TL.qrEncode(o.qrQris)) { $('sakuMsg').textContent = 'Isi QRIS tidak bisa dikirim: terlalu panjang atau ada karakter non-ASCII.'; return; }
+  const cmds = [
+    'SET NAMA ' + o.name, 'SET TAG ' + o.tag, 'SET WA ' + o.wa, 'SET IG ' + o.ig, 'SET PESAN ' + o.msg, 'SET KUNCI ' + o.key,
+    'SET HILANG_JAM ' + o.lostHours, 'SET KOTA ' + o.city, 'SET LAT ' + o.lat.toFixed(4), 'SET LON ' + o.lon.toFixed(4),
+    'SET TZ ' + o.tz, 'SET HIJRI ' + o.hijriAdj, 'SET WAJAH ' + ['KAMAR', 'KARTU', 'QRIS', 'WAKTU'][o.face],
+    'QR KARTU ' + o.qrCard, 'QR QRIS ' + o.qrQris,
+  ];
+  // TEMAN keeps history for names that stay in the same slot
+  o.people.forEach((n, i) => cmds.push('TEMAN ' + i + ' ' + n));
+  cmds.push('TEMAN JUMLAH ' + o.people.length);
+  o.dates.forEach((d, i) => cmds.push(`TANGGAL ${i} ${d.y}-${pad(d.m)}-${pad(d.d)} ${d.yearly ? 'Y' : 'T'} ${d.label}`));
+  cmds.push('TANGGAL JUMLAH ' + o.dates.length);
+  run(cmds, true);
+};
+F('bBuku').onclick = () => {
+  const t = TL.asciiOnly(F('fJudul').value, 28), n = parseInt(F('fTotal').value, 10);
+  if (!t || !(n > 0)) { $('sakuMsg').textContent = 'Isi judul dan jumlah halaman.'; return; }
+  F('fJudul').value = ''; F('fTotal').value = '';
+  run(['BUKU TAMBAH ' + n + ' ' + t], true);
+};
 </script>
 </body>
 </html>

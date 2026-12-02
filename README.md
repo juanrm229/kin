@@ -77,6 +77,18 @@ Perlu solder: **ya**, ±70 titik yang kebanyakan through-hole dan mudah. Satu re
 
 Panduan, daftar belanja, dan tata letak kabel: [docs/12-edisi-saku.md](docs/12-edisi-saku.md) · firmware: `pio run -e kin-saku -t upload`
 
+### Mau setipis dompet? Rakit KIN Kartu
+
+**KIN Kartu** adalah S1 yang ditata ulang menjadi 98 × 60 × 11 mm: modul berjajar dalam baki 5,6 mm, slot untuk 2–3 kartu di belakang, dan lubang gantungan kunci. Pengawatannya sama dengan S1, baterainya LiPo 250 mAh (±1–1,5 bulan), modalnya ±Rp291 ribu. Kalau tertinggal, layarnya berubah menjadi tanda "HALO, PENEMU!" dengan QR WhatsApp, dan tanda itu tetap terbaca walau baterai habis.
+
+<img src="docs/gambar/kartu-depan.png" alt="KIN Kartu dari depan" width="280"> <img src="docs/gambar/kartu-urai.png" alt="Gambar urai KIN Kartu" width="240">
+
+Panduan: [docs/13-edisi-kartu.md](docs/13-edisi-kartu.md) · firmware: `pio run -e kin-kartu -t upload`
+
+### Alat Saku, di semua edisi
+
+Tekan **C (SAKU)** di layar rumah: **kartu nama** dengan QR, **QRIS**-mu sendiri, **jadwal sholat**, tanggal Hijriah dan pasaran Jawa, **pelacak buku** (halaman, beruntun, laju; buku yang selesai muncul di meja kamar KIN), **Lingkar** (sapa satu orang sehari, pertanyaan makna malam, jalan kagum, syal yang dirajut dari hari-harimu, tukar kartu dengan KIN lain), dan **mode hilang**. Layar e-paper bisa menampilkan kartu nama atau QRIS sambil tidur. Isi semuanya lewat Meja KIN. Panduan: [docs/14-saku-alat.md](docs/14-saku-alat.md)
+
 Panduan lengkap: [docs/03-perakitan.md](docs/03-perakitan.md)
 
 ```bash
@@ -97,13 +109,14 @@ docs/            dokumen: konsep, belanja, rakit, pengawatan, firmware, casing, 
 firmware/        PlatformIO, ESP32-C3 Arduino
 hardware/
   bom/           daftar bahan CSV
-  case/          kin_case.scad (S1) + kin_saku.scad (Saku) + STL siap cetak
+  case/          kin_case.scad (S1), kin_saku.scad (Saku), kin_kartu.scad (Kartu) + STL siap cetak
   wiring/        peta pin CSV + diagram SVG
 web/             simulator + halaman produk (GitHub Pages)
-  meja/          Meja KIN: setel jam, jurnal, cadangan lewat Web Serial
+  meja/          Meja KIN: setel jam, jurnal, cadangan, isian Saku lewat Web Serial
   world.js       mesin dunia acuan (firmware menyalin aturannya)
-tests/           tes determinisme dunia
-scripts/         render STL
+  tools.js       alat Saku acuan: kalender, sholat, QR, buku, Lingkar, mode hilang
+tests/           tes determinisme dunia dan alat Saku
+scripts/         render STL, cek QR, vektor tes firmware
 ```
 
 ## Dokumen
@@ -122,6 +135,8 @@ scripts/         render STL
 | [10 · Roadmap](docs/10-roadmap.md) | S1.1, S2 dengan PCB sendiri |
 | [11 · Keselamatan](docs/11-keselamatan.md) | LiPo, pengisian, radio |
 | [12 · Edisi Saku](docs/12-edisi-saku.md) | versi tanpa solder: jumper, breadboard, papan ekspansi |
+| [13 · Edisi Kartu](docs/13-edisi-kartu.md) | versi setipis dompet: slot kartu, gantungan kunci, lapisan "kalau hilang" |
+| [14 · Alat Saku](docs/14-saku-alat.md) | kartu nama, QRIS, sholat dan kalender, buku, Lingkar, mode hilang |
 
 ## Satu hidup, tiga tempat
 
@@ -139,6 +154,7 @@ Perangkat bisa membuktikan dirinya sama dengan acuan lewat perintah serial `SELF
 |---|---|
 | Firmware | terkompilasi tanpa peringatan · belum diuji di unit fisik |
 | Mesin dunia | 11 tes lulus · kesamaan C++ dicek di CI |
+| Alat Saku | 7 tes Node lulus · QR dicek dengan pembaca independen · kesamaan C++ dicek di CI |
 | Casing | STL manifold · belum dicetak |
 | Daya | perkiraan datasheet ±170 µA · belum diukur |
 

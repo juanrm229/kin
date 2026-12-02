@@ -14,7 +14,9 @@ Baca berurutan kalau baru pertama kali merakit.
 10. [Roadmap](10-roadmap.md): S1.1 dan S2
 11. [Keselamatan](11-keselamatan.md): LiPo, pengisian, radio
 12. [Edisi Saku](12-edisi-saku.md): versi tanpa solder, dengan daftar belanja dan tata letak kabel
+13. [Edisi Kartu](13-edisi-kartu.md): versi setipis dompet dengan slot kartu dan gantungan kunci
+14. [Alat Saku](14-saku-alat.md): kartu nama, QRIS, sholat dan kalender, buku, Lingkar, mode hilang (semua edisi)
 
-Tidak mau menyolder? Langsung ke [12 · Edisi Saku](12-edisi-saku.md). Dokumen 01, 05, 07, 08, dan 11 tetap berlaku untuk Saku.
+Tidak mau menyolder? Langsung ke [12 · Edisi Saku](12-edisi-saku.md). Mau yang tipis? [13 · Edisi Kartu](13-edisi-kartu.md), dengan pengawatan dari dokumen 04. Dokumen 01, 05, 07, 08, dan 11 tetap berlaku untuk Saku.
 
 `gambar/` berisi render casing. `arsip/` berisi konsep awal (R02) sebelum KIN dirancang ulang menjadi edisi rakit sendiri.

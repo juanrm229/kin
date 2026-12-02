@@ -30,7 +30,7 @@ static void sprite(Pen& p, int x, int y, bool night, bool closed) {
     }
 }
 
-void drawScene(Adafruit_GFX& g, const kin::World& W, uint16_t ink, uint16_t paper) {
+void drawScene(Adafruit_GFX& g, const kin::World& W, uint16_t ink, uint16_t paper, int books) {
   Pen p{g, ink, paper};
   const int act = kin::activity(W);
   const bool night = act == 0;
@@ -72,6 +72,8 @@ void drawScene(Adafruit_GFX& g, const kin::World& W, uint16_t ink, uint16_t pape
   // table
   p.px(32, 44, 14, 1, fg); p.px(33, 45, 1, 5, fg); p.px(44, 45, 1, 5, fg);
   if (W.museum[0].n) { p.px(35, 41, 3, 3, fg); p.px(38, 42, 1, 1, fg); }
+  // books you finished lie on the table, the newest on top
+  for (int i = 0; i < books && i < 4; i++) p.px(39 + (i & 1), 43 - i, 6 - (i & 1), 1, fg);
   if (W.museum[3].n) { p.px(8, 46, 9, 1, fg); p.px(9, 47, 1, 3, fg); p.px(15, 47, 1, 3, fg); }
   // bed or loft
   const bool loft = n >= 6;

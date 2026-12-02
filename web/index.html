@@ -129,7 +129,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--soft
 <header class="top">
   <a class="brand" href="#">Kin<span>.</span></a>
   <nav class="links" aria-label="Bagian">
-    <a href="#simulator">SIMULATOR</a><a href="#kenapa">KENAPA</a><a href="#rakit">RAKIT</a><a href="#casing">CASING</a><a href="meja/">MEJA KIN</a><a data-repo href="#">GITHUB</a>
+    <a href="#simulator">SIMULATOR</a><a href="#kenapa">KENAPA</a><a href="#saku">SAKU</a><a href="#rakit">RAKIT</a><a href="#casing">CASING</a><a href="meja/">MEJA KIN</a><a data-repo href="#">GITHUB</a>
   </nav>
 </header>
 
@@ -165,10 +165,12 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--soft
       <button class="btn" id="tMorning">Besok pagi</button>
       <button class="btn" id="tAway">Pergi 7 hari</button>
       <button class="btn" id="tWalk">Jalan 35 menit</button>
-      <button class="btn" id="tLink">Ketuk KIN lain</button>
+      <button class="btn" id="tLink">Soul Link</button>
+      <button class="btn" id="tMeet">Temu: tukar kartu</button>
+      <button class="btn" id="tLost">Hilang 3 hari</button>
       <button class="btn" id="tCopy">Salin jurnal</button>
     </div>
-    <p class="hint" id="simHint">A = turun / Temani, B = pilih / Arsip, C = kembali / Tanya. Layar dan logikanya sama persis dengan firmware.</p>
+    <p class="hint" id="simHint">A = turun / Temani, B = pilih / Arsip, C = kembali / Saku. Di Saku ada kartu nama, QRIS, jadwal sholat, buku, dan Lingkar. Kode buka mode hilang di simulator: A B C B.</p>
   </div>
 </section>
 </div>
@@ -210,6 +212,26 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--soft
 </div>
 </section>
 
+<section class="band" id="saku">
+<div class="wrap">
+  <div class="head">
+    <div><div class="label">Saku</div><h2>Teman yang juga berguna setiap hari.</h2></div>
+    <p>Tekan C di layar rumah. Alat Saku terpisah dari dunia KIN, jadi kamarnya tetap tenang. Semua diisi lewat Meja KIN, dan semuanya ada di simulator.</p>
+  </div>
+  <div class="feat">
+    <div><h3>Kartu nama</h3><p>Nama, kontak, dan QR di layar. Pasang sebagai wajah layar, dan KIN tidur sambil menjadi kartu namamu.</p></div>
+    <div><h3>QRIS</h3><p>QRIS-mu sendiri, digambar ulang sebesar mungkin. Uang tetap langsung ke rekeningmu.</p></div>
+    <div><h3>Sholat dan kalender</h3><p>Tujuh waktu sholat dengan sudut Kemenag, Hijriah, pasaran Jawa, tanggal penting, jam berbuka saat Ramadan.</p></div>
+    <div><h3>Pelacak buku</h3><p>Halaman, beruntun, laju, perkiraan selesai. Buku yang kamu tamatkan bertumpuk di meja kamar KIN.</p></div>
+    <div><h3>Lingkar</h3><p>Satu sapa sehari untuk orang yang lama tidak kamu hubungi, satu pertanyaan makna di malam hari, satu jalan kagum.</p></div>
+    <div><h3>Syal KIN</h3><p>Tiap sapa, temu, makna, dan hari membaca dirajut menjadi satu baris. Syalnya tumbuh bersama hari-harimu.</p></div>
+    <div><h3>Temu</h3><p>Ketukkan dua KIN untuk bertukar kartu nama, lengkap dengan buku yang sedang dibaca.</p></div>
+    <div><h3>Mode hilang</h3><p>72 jam tanpa sentuhan, layar menjadi "HALO, PENEMU!" dengan QR WhatsApp. Tetap terbaca walau baterai habis.</p></div>
+  </div>
+  <p style="margin-top:14px"><a class="btn" data-doc="docs/14-saku-alat.md" href="#">Panduan alat Saku</a></p>
+</div>
+</section>
+
 <section class="band" id="rakit">
 <div class="wrap">
   <div class="head">
@@ -235,6 +257,14 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--soft
           <h3 style="margin-bottom:4px">Tidak mau menyolder? KIN Saku.</h3>
           <p>Edisi tanpa solder: modul dengan header terpasang, kabel jumper, breadboard mini, dan papan ekspansi ESP32-C3 dengan soket baterai. Fitur sama, badan 62 × 100 × 36 mm, baterai 1000 mAh, ±Rp330 ribu.</p>
           <p style="margin-top:8px"><a class="btn" data-doc="docs/12-edisi-saku.md" href="#">Panduan KIN Saku</a></p>
+        </div>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <img src="img/kartu-depan.png" alt="KIN Kartu dari depan" width="140" height="109" style="border-radius:12px;background:#f7f7f7;object-fit:cover">
+        <div style="flex:1;min-width:200px">
+          <h3 style="margin-bottom:4px">Setipis dompet? KIN Kartu.</h3>
+          <p>98 × 60 × 11 mm, slot untuk 2–3 kartu, lubang gantungan kunci. Pengawatan sama dengan S1, baterai 250 mAh, ±Rp291 ribu. Bisa ditambah kartu pelacak Find Hub/Find My di slotnya.</p>
+          <p style="margin-top:8px"><a class="btn" data-doc="docs/13-edisi-kartu.md" href="#">Panduan KIN Kartu</a></p>
         </div>
       </div>
     </div>
@@ -318,6 +348,9 @@ document.getElementById('tMorning').onclick = () => kin.nextMorning();
 document.getElementById('tAway').onclick = () => kin.goAway(7);
 document.getElementById('tWalk').onclick = () => kin.walk(35);
 document.getElementById('tLink').onclick = () => kin.bump();
+document.getElementById('tMeet').onclick = () => kin.meet();
+document.getElementById('tLost').onclick = () => kin.goAway(3);
+window.kin = kin; // handy for poking at the simulator from the console
 document.getElementById('tCopy').onclick = async () => {
   const hint = document.getElementById('simHint');
   try { await navigator.clipboard.writeText(kin.journal()); hint.textContent = 'Jurnal tersalin.'; }

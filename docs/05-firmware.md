@@ -32,7 +32,9 @@ Kalau unggah gagal karena port tidak muncul: tahan **BOOT**, tekan **RESET**, le
 | `src/storage.h/.cpp` | LittleFS: snapshot dunia (`/world.bin`, dengan CRC) dan log kejadian (`/log.bin`). |
 | `src/soullink.h/.cpp` | ESP-NOW untuk menukar titipan antar-KIN. |
 | `src/serialcmd.h/.cpp` | Perintah serial untuk Meja KIN. |
-| `test/test_world/` | Tes Unity yang memastikan C++ sama dengan JavaScript. |
+| `src/tools.h/.cpp` | Alat Saku: kalender, sholat, QR, buku, Lingkar, mode hilang. Port dari `web/tools.js`, tanpa Arduino. |
+| `src/toolstore.h/.cpp` | Menyimpan alat Saku di `/tools.bin` dan menjalankan perintah serialnya. |
+| `test/test_world/`, `test/test_tools/` | Tes Unity yang memastikan C++ sama dengan JavaScript. |
 
 ## Siklus hidup
 
@@ -70,7 +72,8 @@ Baud 115200, satu perintah per baris. Meja KIN memakai perintah yang sama.
 | `EXPORT` | buku harian dalam teks biasa, diakhiri `END` |
 | `DUMP` | `SEED`, `BIRTH`, `NAME`, lalu baris `LOG <hex>`, diakhiri `END` (cadangan) |
 | `SELFTEST` | menjalankan skrip determinisme bersama. Harus `OK` dengan digest `1880201507` |
-| `RESET YA` | menghapus hidup ini dan melahirkan KIN baru dengan seed acak |
+| `RESET YA` | menghapus hidup ini dan melahirkan KIN baru dengan seed acak. Isian Saku tidak ikut terhapus |
+| `ALAT`, `SET`, `QR`, `BUKU`, `TEMAN`, `TANGGAL`, `HILANG` | alat Saku, lihat [14 · Alat Saku](14-saku-alat.md#perintah-serial) |
 
 ## Kalau jam hilang
 

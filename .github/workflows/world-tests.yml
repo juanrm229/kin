@@ -1,10 +1,10 @@
-name: World tests
+name: World & tools tests
 
 on:
   push:
-    paths: ["web/world.js", "tests/**", ".github/workflows/world-tests.yml"]
+    paths: ["web/world.js", "web/tools.js", "scripts/gen-tools-vectors.mjs", "firmware/test/test_tools/**", "tests/**", ".github/workflows/world-tests.yml"]
   pull_request:
-    paths: ["web/world.js", "tests/**", ".github/workflows/world-tests.yml"]
+    paths: ["web/world.js", "web/tools.js", "scripts/gen-tools-vectors.mjs", "firmware/test/test_tools/**", "tests/**", ".github/workflows/world-tests.yml"]
   workflow_dispatch:
 
 jobs:
@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --test tests/world.test.mjs
+      - run: node --test tests/world.test.mjs tests/tools.test.mjs

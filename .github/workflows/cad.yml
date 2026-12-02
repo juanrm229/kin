@@ -2,9 +2,9 @@ name: Case STL
 
 on:
   push:
-    paths: ["hardware/case/kin_case.scad", "scripts/render-stl.sh", ".github/workflows/cad.yml"]
+    paths: ["hardware/case/*.scad", "scripts/render-stl.sh", ".github/workflows/cad.yml"]
   pull_request:
-    paths: ["hardware/case/kin_case.scad", "scripts/render-stl.sh", ".github/workflows/cad.yml"]
+    paths: ["hardware/case/*.scad", "scripts/render-stl.sh", ".github/workflows/cad.yml"]
   workflow_dispatch:
 
 jobs:

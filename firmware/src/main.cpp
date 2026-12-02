@@ -4,7 +4,7 @@
 //   - a button (A, B, C)       -> interactive session, then sleep after 45 s idle
 //   - the timer (every 15 min) -> move the world forward, refresh the room
 //   - the accelerometer        -> count minutes you walk together
-// The e-paper keeps showing the room while everything is asleep.
+// The e-paper keeps showing the room (or the face picked in Saku) while everything is asleep.
 
 #include <Arduino.h>
 #include <esp_random.h>
@@ -15,6 +15,7 @@
 #include "hal.h"
 #include "serialcmd.h"
 #include "storage.h"
+#include "toolstore.h"
 #include "ui.h"
 #include "world.h"
 
@@ -65,6 +66,7 @@ void kinRebirth() {
 static void saveIfChanged() {
   uint32_t d = kin::digest(W);
   if (d != savedDigest && storage::saveWorld(W)) savedDigest = d;
+  toolstore::saveIfDirty();
 }
 
 [[noreturn]] static void sleepNow(bool timer) {
@@ -104,6 +106,8 @@ static void handleMotion() {
   uint8_t src = hal::accReadSource();
   uint32_t s = nowSeconds();
   if (src & hal::ACC_SRC_ACTIVITY) {
+    tools::State& T = toolstore::get();
+    if (T.lost) { tools::lostMoved(T, kinNowMinutes()); toolstore::touch(); }  // someone picked it up
     moveStartSec = s;
     hal::accSetMode(hal::AccMode::Inactivity);
   } else if (src & hal::ACC_SRC_INACTIVITY) {
@@ -183,11 +187,24 @@ void setup() {
     }
     fallbackSec = W.t * 60u;
   }
+  toolstore::begin(kinNowMinutes());
 
   ui::begin(cold);
   uint16_t mv = hal::batteryMv();
   if (mv > 1000 && mv < BAT_EMPTY_MV) {
-    ui::drawMessage("KIN tertidur", "Baterainya habis. Isi daya lewat USB-C, lalu tekan B.", true);
+    // e-paper keeps its picture without power: leave something useful on it
+    const tools::State& T = toolstore::get();
+    if (T.lost) {
+      ui::drawHome(W, mv, true);  // the lost sign stays readable even after the battery dies
+    } else {
+      char body[160];
+      if (tools::hasContact(T))
+        snprintf(body, sizeof body, "Baterainya habis. Isi daya lewat USB-C, lalu tekan B.\n\nMilik %s\n%s",
+                 T.name[0] ? T.name : "seseorang", T.wa[0] ? T.wa : T.ig);
+      else
+        snprintf(body, sizeof body, "Baterainya habis. Isi daya lewat USB-C, lalu tekan B.");
+      ui::drawMessage("KIN tertidur", body, true);
+    }
     sleepNow(false);
   }
 
@@ -213,11 +230,15 @@ void setup() {
   }
 
   // timer tick
-  kin::advance(W, kinNowMinutes());
+  uint32_t now = kinNowMinutes();
+  kin::advance(W, now);
+  bool justLost = tools::checkLost(toolstore::get(), now);
+  if (justLost) toolstore::touch();
   ticks++;
-  bool full = ticks >= 4;  // a full refresh about once an hour clears e-paper ghosting
+  bool full = ticks >= 4 || justLost;  // a full refresh about once an hour clears e-paper ghosting
   if (full) ticks = 0;
-  ui::drawHome(W, mv, full);
+  // a name card, QRIS or lost sign looks the same all day: leave the screen alone and save the battery
+  if (justLost || !ui::faceIsStatic()) ui::drawHome(W, mv, full);
   sleepNow(true);
 }
 

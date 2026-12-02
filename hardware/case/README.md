@@ -1,6 +1,6 @@
 # Casing KIN
 
-Dua file parametrik OpenSCAD: `kin_case.scad` untuk S1 dan `kin_saku.scad` untuk edisi Saku tanpa solder. Masing-masing punya empat bagian cetak.
+Tiga file parametrik OpenSCAD: `kin_case.scad` untuk S1, `kin_saku.scad` untuk edisi Saku tanpa solder, dan `kin_kartu.scad` untuk edisi Kartu setipis dompet.
 
 ## KIN S1
 
@@ -27,6 +27,20 @@ PETG atau PLA+, layer 0,2 mm, 3 dinding, infill 25%, ±25 g total. Tiga sekrup M
 PETG atau PLA+, layer 0,2 mm, 3 dinding, infill 20%, ±60 g total. Empat sekrup M2×6. **Ukur posisi USB-C dulu** (`usb_y`, `usb_z`) sebelum mencetak badan. Caranya ada di [docs/12-edisi-saku.md](../../docs/12-edisi-saku.md#2-ukur-posisi-usb-c-sebelum-mencetak-casing).
 
 ![Render KIN Saku](../../docs/gambar/saku-urai.png)
+
+## KIN Kartu
+
+| File | Bagian | Cetak |
+|---|---|---|
+| [`stl/kin_kartu_coupon.stl`](stl/kin_kartu_coupon.stl) | kupon uji: soket tombol, boss, lubang USB-C | **cetak ini dulu** |
+| [`stl/kin_kartu_front.stl`](stl/kin_kartu_front.stl) | baki dengan muka depan | muka menghadap bed, tanpa support |
+| [`stl/kin_kartu_cover.stl`](stl/kin_kartu_cover.stl) | tutup baki 0,8 mm | rata di bed |
+| [`stl/kin_kartu_sleeve.stl`](stl/kin_kartu_sleeve.stl) | slot kartu dengan pasak | sisi belakang menghadap bed |
+| [`stl/kin_kartu_buttons.stl`](stl/kin_kartu_buttons.stl) | 3 tutup tombol | flens menghadap bed |
+
+PETG, layer 0,12–0,16 mm (dindingnya tipis), 3 dinding, infill 30%, ±20 g total. Dua sekrup M2×8. Ukur `usb_z` dulu, caranya ada di [docs/13-edisi-kartu.md](../../docs/13-edisi-kartu.md#2-ukur-posisi-usb-c).
+
+![Render KIN Kartu](../../docs/gambar/kartu-urai.png)
 
 ## Mengubah ukuran
 

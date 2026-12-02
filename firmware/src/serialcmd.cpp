@@ -3,6 +3,7 @@
 #include "config.h"
 #include "hal.h"
 #include "storage.h"
+#include "toolstore.h"
 
 uint32_t kinNowMinutes();
 void kinWorldChanged();
@@ -13,8 +14,8 @@ using namespace kin;
 
 namespace serialcmd {
 
-static char line[96];
-static uint8_t len = 0;
+static char line[360];
+static uint16_t len = 0;
 static uint32_t lastCmdMs = 0;
 
 bool recentlyActive() { return lastCmdMs && millis() - lastCmdMs < USB_IDLE_SLEEP_MS; }
@@ -50,6 +51,7 @@ static void printInfo(const World& W) {
 static bool run(World& W, char* cmd) {
   if (!strcmp(cmd, "HELP")) {
     Serial.println("HELP | INFO | TIME YYYY-MM-DDTHH:MM:SS | EXPORT | DUMP | SELFTEST | RESET YA");
+    toolstore::help(Serial);
     return false;
   }
   if (!strcmp(cmd, "INFO")) { printInfo(W); return false; }
@@ -86,6 +88,8 @@ static bool run(World& W, char* cmd) {
     return true;
   }
   if (!strcmp(cmd, "RESET")) { Serial.println("Ketik RESET YA untuk menghapus seluruh hidup KIN ini."); return false; }
+  bool redraw = false;
+  if (toolstore::command(cmd, kinNowMinutes(), &redraw)) return redraw;
   Serial.println("ERR perintah tidak dikenal. Ketik HELP.");
   return false;
 }
@@ -97,7 +101,11 @@ bool poll(World& W) {
     if (c == '\r') continue;
     if (c == '\n') {
       line[len] = 0;
-      if (len) { lastCmdMs = millis(); redraw |= run(W, line); }
+      if (len) {
+        lastCmdMs = millis();
+        toolstore::pressed(kinNowMinutes());  // Meja KIN talking means the owner is here
+        redraw |= run(W, line);
+      }
       len = 0;
     } else if (len < sizeof(line) - 1) {
       line[len++] = c;
