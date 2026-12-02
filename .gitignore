@@ -1,0 +1,26 @@
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+.pio/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OpenSCAD
+*.scad.bak
+*.csg
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Build output of the Pages workflow
+_site/

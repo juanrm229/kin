@@ -1,0 +1,49 @@
+name: Laporan rakit
+description: Kamu sudah merakit KIN? Ceritakan hasilnya
+labels: ["laporan rakit"]
+body:
+  - type: markdown
+    attributes:
+      value: Laporan rakit adalah bantuan paling berharga untuk proyek ini. Terima kasih!
+  - type: textarea
+    id: photos
+    attributes:
+      label: Foto
+      description: Seret foto rakitan (dalam dan luar) ke sini.
+  - type: textarea
+    id: parts
+    attributes:
+      label: Komponen yang dipakai
+      description: Terutama merek/tipe e-paper, ukuran baterai, dan apakah ada pengganti.
+    validations:
+      required: true
+  - type: input
+    id: cost
+    attributes:
+      label: Total biaya (termasuk ongkir)
+      placeholder: Rp340.000
+  - type: input
+    id: sleep
+    attributes:
+      label: Arus tidur yang terukur
+      description: Lihat docs/08-daya.md bagian "Cara mengukur".
+      placeholder: 62 µA
+  - type: input
+    id: battery
+    attributes:
+      label: Penurunan baterai per hari (kalau sudah dipakai beberapa hari)
+      placeholder: 1,2% per hari
+  - type: input
+    id: print
+    attributes:
+      label: Printer, bahan, dan parameter yang diubah di kin_case.scad
+      placeholder: Bambu A1 mini, PETG, usb_y = -2.3
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Daftar uji
+      description: Salin dari docs/09-pengujian.md dan centang yang lolos.
+  - type: textarea
+    id: hard
+    attributes:
+      label: Bagian yang paling sulit atau membingungkan

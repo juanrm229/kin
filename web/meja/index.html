@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meja KIN</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a workbench. Status strip on top, actions left, serial log right. */
+:root{--paper:#ebeae3;--sheet:#f5f4ef;--ink:#171716;--soft:#5f5e57;--line:#cfcdc2;--accent:#1d6a64;--accent-ink:#fff;--ok:#2f7a3d;--bad:#a63d2f;
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--f-body:'Hanken Grotesk',system-ui,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141513;--sheet:#1c1d1a;--ink:#ecebe4;--soft:#a3a297;--line:#34352f;--accent:#5fbdb3;--accent-ink:#0d1413;--ok:#7cc48a;--bad:#e69585;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141513;--sheet:#1c1d1a;--ink:#ecebe4;--soft:#a3a297;--line:#34352f;--accent:#5fbdb3;--accent-ink:#0d1413;--ok:#7cc48a;--bad:#e69585;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+h1{font:700 30px/1 var(--f-display);letter-spacing:-.03em;margin:0}
+h2{font:700 18px var(--f-display);margin:0 0 8px}
+a{color:var(--accent)}
+.status{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font:13px var(--f-mono);color:var(--soft)}
+.status b{color:var(--ink);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);font:500 12px var(--f-mono)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.pill.on i{background:var(--ok)}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--sheet);padding:18px;display:grid;gap:10px;align-content:start}
+.card p{margin:0;color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 14px var(--f-body);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.danger{color:var(--bad)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stack{display:grid;gap:16px}
+pre{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;font:12.5px/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto;min-height:220px}
+.term{display:flex;gap:8px}
+.term input{flex:1;min-width:0;font:13px var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.warn{border:1px solid var(--bad);color:var(--bad);border-radius:8px;padding:10px 12px;font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:13px var(--f-mono)}
+.kv span{color:var(--soft)}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Meja KIN</h1><a href="../">kembali ke KIN S1</a></header>
+
+<div class="status" aria-live="polite">
+  <span class="pill" id="pill"><i></i><span id="pillText">belum tersambung</span></span>
+  <span>nama <b id="sName">-</b></span><span>hari ke <b id="sDay">-</b></span><span>jam KIN <b id="sTime">-</b></span><span>baterai <b id="sBat">-</b></span><span>firmware <b id="sFw">-</b></span>
+</div>
+
+<p class="warn" id="noSerial" hidden>Browser ini belum mendukung Web Serial. Buka halaman ini di Chrome atau Edge versi desktop. Di Android, Chrome mendukung Web Serial mulai versi tertentu lewat kabel OTG.</p>
+
+<div class="grid">
+  <div class="stack">
+    <div class="card">
+      <h2>1. Sambungkan</h2>
+      <p>Colok KIN ke komputer dengan kabel USB-C data, lalu tekan tombol B di KIN supaya ia bangun. Klik Sambungkan dan pilih port bernama USB JTAG/serial debug unit.</p>
+      <div class="row"><button class="primary" id="bConnect">Sambungkan</button><button id="bDisconnect" disabled>Putuskan</button></div>
+    </div>
+    <div class="card">
+      <h2>2. Setel jam</h2>
+      <p>KIN memakai jam lokal komputer ini. Dunia KIN tidak pernah mundur: kalau jam disetel ke masa lalu, ia menunggu sampai jam menyusul.</p>
+      <div class="row"><button class="primary needs" id="bTime" disabled>Setel ke jam komputer</button><span class="kv" style="align-self:center"><span id="nowLocal"></span></span></div>
+    </div>
+    <div class="card">
+      <h2>3. Jurnal dan cadangan</h2>
+      <p>Jurnal adalah buku harian yang bisa dibaca. Cadangan berisi seed dan log kejadian; dari situ seluruh hidup KIN bisa disusun ulang di perangkat lain.</p>
+      <div class="row">
+        <button class="needs" id="bExport" disabled>Ambil jurnal</button>
+        <button class="needs" id="bDump" disabled>Simpan cadangan</button>
+        <button class="needs" id="bSave" disabled>Unduh hasil terakhir</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Pemeriksaan</h2>
+      <div class="row">
+        <button class="needs" id="bInfo" disabled>Info</button>
+        <button class="needs" id="bSelf" disabled>Selftest</button>
+        <button class="needs danger" id="bReset" disabled>Mulai hidup baru</button>
+      </div>
+      <p id="resetConfirm" hidden>Ini menghapus seluruh museum, surat, dan buku harian. <button class="danger" id="bResetYes">Ya, hapus</button> <button id="bResetNo">Batal</button></p>
+      <p>Selftest menjalankan skrip yang sama dengan tes di komputer. Hasilnya harus OK; kalau GAGAL, firmware dan simulator tidak lagi sama.</p>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h2>Keluaran</h2>
+      <pre id="out" aria-live="polite">Belum ada data.</pre>
+      <form class="term" id="term"><label for="cmd" class="sr" style="position:absolute;left:-9999px">Perintah</label><input id="cmd" placeholder="perintah, mis. HELP" autocomplete="off" disabled><button class="needs" disabled>Kirim</button></form>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let port = null, reader = null, writer = null, buffer = '', collecting = null, lastResult = { name: 'kin.txt', text: '' };
+
+if (!('serial' in navigator)) { $('noSerial').hidden = false; $('bConnect').disabled = true; }
+
+function localStamp(d = new Date()) {
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+setInterval(() => { $('nowLocal').textContent = localStamp().replace('T', ' '); }, 1000);
+
+function setConnected(on) {
+  $('pill').classList.toggle('on', on);
+  $('pillText').textContent = on ? 'tersambung' : 'belum tersambung';
+  document.querySelectorAll('.needs, #cmd').forEach(el => el.disabled = !on);
+  $('bConnect').disabled = on || !('serial' in navigator);
+  $('bDisconnect').disabled = !on;
+}
+function show(text) { $('out').textContent = text; }
+function append(line) { const o = $('out'); if (o.textContent === 'Belum ada data.') o.textContent = ''; o.textContent += line + '\n'; o.scrollTop = o.scrollHeight; }
+
+async function send(cmd) {
+  if (!writer) return;
+  await writer.write(new TextEncoder().encode(cmd + '\n'));
+}
+// send a command and collect lines until END (multi-line) or the first reply line
+function ask(cmd, multi = false, timeout = 6000) {
+  return new Promise((resolve, reject) => {
+    const lines = [];
+    const t = setTimeout(() => { collecting = null; reject(new Error('KIN tidak menjawab. Tekan tombol B di KIN lalu coba lagi.')); }, timeout);
+    collecting = line => {
+      if (multi) { if (line === 'END') { clearTimeout(t); collecting = null; resolve(lines.join('\n')); } else lines.push(line); }
+      else { clearTimeout(t); collecting = null; resolve(line); }
+    };
+    send(cmd);
+  });
+}
+
+function handleLine(line) {
+  if (collecting) collecting(line); else append(line);
+}
+
+async function readLoop() {
+  const dec = new TextDecoder();
+  while (port && port.readable) {
+    reader = port.readable.getReader();
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buffer.indexOf('\n')) >= 0) { const line = buffer.slice(0, i).replace(/\r$/, ''); buffer = buffer.slice(i + 1); handleLine(line); }
+      }
+    } catch (e) { append('Sambungan terputus: ' + e.message); break; }
+    finally { reader.releaseLock(); }
+  }
+}
+
+async function refreshInfo() {
+  try {
+    const j = JSON.parse(await ask('INFO'));
+    $('sName').textContent = j.name; $('sDay').textContent = j.day; $('sTime').textContent = j.time;
+    $('sBat').textContent = `${j.pct}% (${(j.bat / 1000).toFixed(2)} V)`; $('sFw').textContent = j.fw;
+    show(Object.entries(j).map(([k, v]) => k.padEnd(8) + ' ' + v).join('\n'));
+  } catch (e) { show(e.message); }
+}
+
+$('bConnect').onclick = async () => {
+  try {
+    port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] }).catch(() => navigator.serial.requestPort());
+    await port.open({ baudRate: 115200 });
+    writer = port.writable.getWriter();
+    setConnected(true);
+    readLoop();
+    await refreshInfo();
+  } catch (e) { show('Gagal tersambung: ' + e.message); }
+};
+$('bDisconnect').onclick = async () => {
+  try { if (reader) await reader.cancel(); if (writer) { writer.releaseLock(); writer = null; } if (port) await port.close(); } catch (e) { /* closing anyway */ }
+  port = null; setConnected(false);
+};
+$('bTime').onclick = async () => { try { show(await ask('TIME ' + localStamp())); await refreshInfo(); } catch (e) { show(e.message); } };
+$('bInfo').onclick = refreshInfo;
+$('bSelf').onclick = async () => { try { show(await ask('SELFTEST', false, 15000)); } catch (e) { show(e.message); } };
+$('bExport').onclick = async () => {
+  try { const t = await ask('EXPORT', true, 10000); show(t); lastResult = { name: 'KIN-jurnal-' + localStamp().slice(0, 10) + '.txt', text: t }; } catch (e) { show(e.message); }
+};
+$('bDump').onclick = async () => {
+  try {
+    const t = await ask('DUMP', true, 20000);
+    lastResult = { name: 'KIN-cadangan-' + localStamp().slice(0, 10) + '.txt', text: t + '\nEND\n' };
+    show(t.split('\n').slice(0, 30).join('\n') + (t.split('\n').length > 30 ? '\n...' : ''));
+    download();
+  } catch (e) { show(e.message); }
+};
+function download() {
+  if (!lastResult.text) { show('Belum ada hasil untuk diunduh.'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lastResult.text], { type: 'text/plain;charset=utf-8' }));
+  a.download = lastResult.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$('bSave').onclick = download;
+$('bReset').onclick = () => { $('resetConfirm').hidden = false; };
+$('bResetNo').onclick = () => { $('resetConfirm').hidden = true; };
+$('bResetYes').onclick = async () => { $('resetConfirm').hidden = true; try { show(await ask('RESET YA')); await refreshInfo(); } catch (e) { show(e.message); } };
+$('term').addEventListener('submit', async e => {
+  e.preventDefault();
+  const c = $('cmd').value.trim(); if (!c) return;
+  $('cmd').value = ''; append('> ' + c); await send(c);
+});
+</script>
+</body>
+</html>

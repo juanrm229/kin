@@ -1,0 +1,30 @@
+name: Ide fitur
+description: Usulkan sesuatu yang bisa membuat hidup KIN lebih bermakna
+labels: ["ide"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sebelum menulis, baca [prinsip KIN](../blob/main/docs/01-konsep.md). Ide yang menghukum pemilik karena ditinggal tidak akan diterima.
+  - type: textarea
+    id: moment
+    attributes:
+      label: Momen yang ingin dirasakan
+      description: Ceritakan situasinya. Contoh "Saat pulang kerja larut, aku ingin KIN ..."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Usulan
+      description: Bagaimana itu bisa terjadi di KIN? Layar, tombol, aturan dunia, atau perangkat keras.
+    validations:
+      required: true
+  - type: checkboxes
+    id: limits
+    attributes:
+      label: Batasan yang sudah dipikirkan
+      options:
+        - label: Bisa ditampilkan dengan teks ASCII dan layar 200×200 hitam-putih
+        - label: Tidak membuat KIN lebih lama bangun (atau dampak baterainya sudah diperkirakan)
+        - label: Tidak butuh internet atau akun

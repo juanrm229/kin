@@ -1,0 +1,17 @@
+gpio,fungsi,tujuan,arah,catatan
+0,BAT_ADC,titik tengah pembagi 1M/1M dari VBAT_SW + 100nF ke GND,masuk (analog),ADC1_CH0
+1,EPD_RST,e-paper RST,keluar,
+2,BTN_A,tombol A ke GND + pull-up 100k ke 3V3,masuk,pin strapping: jangan tekan A saat menyalakan
+3,BTN_B,tombol B ke GND + pull-up 100k ke 3V3,masuk,
+4,BTN_C,tombol C ke GND + pull-up 100k ke 3V3,masuk,
+5,ACC_INT,ADXL345 INT1,masuk,aktif rendah
+6,EPD_SCK,e-paper CLK/SCL,keluar,SPI
+7,EPD_MOSI,e-paper DIN/SDA,keluar,SPI
+8,I2C_SDA,ADXL345 SDA + PCF8563 SDA,dua arah,juga LED biru papan (pin strapping)
+9,I2C_SCL,ADXL345 SCL + PCF8563 SCL,keluar,juga tombol BOOT (pin strapping)
+10,EPD_CS,e-paper CS,keluar,
+20,EPD_BUSY,e-paper BUSY,masuk,U0RXD: masukan saat boot
+21,EPD_DC,e-paper DC,keluar,U0TXD: ROM mencetak log boot di sini; aman karena DC masukan layar
+3V3,3V3,keluaran MCP1700 + VCC e-paper + VCC ADXL345 + VCC PCF8563 + pull-up,daya,LDO bawaan SuperMini tidak dipakai
+5V,VBUS,anoda dioda SS14; katoda ke TP4056 IN+,daya,hanya ada saat USB tercolok; dioda mencegah arus balik saat tidur
+GND,GND,semua GND,daya,

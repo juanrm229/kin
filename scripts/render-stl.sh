@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Render every printable part of the KIN S1 case to hardware/case/stl/.
+# Needs OpenSCAD 2021.01 or newer on PATH (set OPENSCAD=/path/to/openscad to override).
+set -euo pipefail
+
+cd "$(dirname "$0")/../hardware/case"
+OPENSCAD="${OPENSCAD:-openscad}"
+mkdir -p stl
+
+for part in front lid buttons coupon; do
+  echo "rendering $part"
+  "$OPENSCAD" -q -D "part=\"$part\"" -o "stl/kin_s1_${part}.stl" kin_case.scad
+done
+echo "done: $(ls stl/*.stl | wc -l) files in hardware/case/stl"

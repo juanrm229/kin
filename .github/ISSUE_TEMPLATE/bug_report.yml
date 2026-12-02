@@ -1,0 +1,47 @@
+name: Laporan bug
+description: Ada yang tidak berjalan seperti seharusnya
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Terima kasih sudah melapor. Semakin lengkap datanya, semakin cepat bisa diperbaiki.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Di mana masalahnya?
+      options:
+        - Perangkat (firmware)
+        - Simulator web
+        - Meja KIN
+        - Casing / STL
+        - Dokumen
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Apa yang terjadi?
+      description: Ceritakan langkah yang kamu lakukan, apa yang terjadi, dan apa yang kamu harapkan.
+      placeholder: |
+        1. Tekan A sampai Soul Link
+        2. Tekan B
+        3. Layar ...
+    validations:
+      required: true
+  - type: textarea
+    id: info
+    attributes:
+      label: Output INFO
+      description: Dari Meja KIN (tombol Info) atau serial monitor, perintah `INFO`.
+      render: json
+  - type: textarea
+    id: dump
+    attributes:
+      label: Output DUMP (opsional)
+      description: Dengan DUMP, hidup KIN-mu bisa diputar ulang persis untuk mencari bug. Isinya hanya seed dan log tindakan, tanpa data pribadi.
+      render: text
+  - type: input
+    id: fw
+    attributes:
+      label: Versi firmware atau commit
+      placeholder: s1-0.1.0

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.stl binary linguist-generated
+*.sh text eol=lf
+*.bat text eol=crlf
+web/font5x7.js linguist-vendored

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIN S1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="KIN S1: gantungan tas e-paper berisi satu penghuni kecil. Open source, rakit sendiri dengan sekitar Rp350 ribu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: e-ink paper page. Device sits right of the hero; below, plain sections on a 12-col feel with hairline dividers. */
+:root{
+  --paper:#ebeae3; --sheet:#f5f4ef; --ink:#171716; --soft:#5f5e57; --line:#cfcdc2; --accent:#1d6a64; --accent-ink:#ffffff;
+  --shell:#e4e1d6; --shell-edge:#b9b5a6; --screen-bg:#c9c8bf;
+  --f-display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body:'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141513; --sheet:#1c1d1a; --ink:#ecebe4; --soft:#a3a297; --line:#34352f; --accent:#5fbdb3; --accent-ink:#0d1413;
+  --shell:#2b2c27; --shell-edge:#1a1b18; --screen-bg:#9e9d95; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141513; --sheet:#1c1d1a; --ink:#ecebe4; --soft:#a3a297; --line:#34352f; --accent:#5fbdb3; --accent-ink:#0d1413;
+  --shell:#2b2c27; --shell-edge:#1a1b18; --screen-bg:#9e9d95; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08}
+h3{font-size:19px;line-height:1.25;font-weight:500}
+p{margin:0}
+a{color:var(--accent)}
+.label{font:500 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.mono{font-family:var(--f-mono)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{font:700 30px/1 var(--f-display);letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav.links{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:flex-end}
+nav.links a{font:500 13px var(--f-mono);color:var(--soft);text-decoration:none}
+nav.links a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;padding-block:52px 60px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,70px);line-height:.98;margin:14px 0 20px}
+.lede{font-size:18px;color:var(--soft);max-width:33em}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:9px 14px;font:500 14px var(--f-body);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.figs{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.figs div{display:grid}
+.figs strong{font:700 26px/1.1 var(--f-display)}
+.figs span{font-size:13px;color:var(--soft)}
+
+.stage{display:grid;justify-items:center;gap:14px}
+.device{position:relative;width:min(320px,82vw);aspect-ratio:46/72;border-radius:19.5% / 12.5%;background:linear-gradient(155deg,var(--sheet),var(--shell) 55%);
+  box-shadow:inset 1px 2px 0 rgba(255,255,255,.55),inset -2px -4px 4px rgba(0,0,0,.12),0 1px 0 var(--shell-edge),0 22px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;padding-top:14%}
+.hole{position:absolute;left:10.5%;top:6.5%;width:8%;aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:inset 1px 2px 3px rgba(0,0,0,.35)}
+.screen{width:66%;aspect-ratio:1;background:var(--screen-bg);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 6px rgba(0,0,0,.25);padding:3%;}
+.screen canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:manipulation}
+.screen canvas.flash{animation:flash .5s steps(2) 1}
+@keyframes flash{0%{filter:invert(1)}50%{filter:invert(0)}100%{filter:none}}
+.keys{display:flex;gap:9%;margin-top:auto;margin-bottom:14%;width:66%;justify-content:center}
+.key{width:17%;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#fbfaf6,#d9d6cb);box-shadow:0 2px 0 #a7a396,0 4px 8px rgba(0,0,0,.18);display:grid;place-items:center;font:600 10px var(--f-mono);color:#6a675d}
+.key:active{transform:translateY(2px);box-shadow:0 0 0 #a7a396}
+.dots{font:11px var(--f-mono);color:var(--soft)}
+.simbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:380px}
+.simbar .btn{font-size:12.5px;padding:6px 10px}
+.hint{font-size:13px;color:var(--soft);text-align:center;max-width:30em}
+
+section.band{border-top:1px solid var(--line);padding-block:64px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:end;margin-bottom:34px}
+.head p{color:var(--soft);max-width:38em}
+.head .label{margin-bottom:10px}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.three article{border-top:2px solid var(--ink);padding-top:16px;display:grid;gap:8px;align-content:start}
+.three p{color:var(--soft);font-size:15px}
+
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.feat div{background:var(--sheet);padding:18px 18px 20px;display:grid;gap:6px;align-content:start}
+.feat h3{font-size:16px}
+.feat p{font-size:14px;color:var(--soft)}
+
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:var(--paper)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:12px}
+tr.total td{font-weight:600;border-bottom:0;background:var(--paper)}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font:700 22px/1 var(--f-display);color:var(--accent)}
+ol.steps b{display:block;font-weight:600}
+ol.steps span{color:var(--soft);font-size:14px}
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gallery figure{margin:0;background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#f8f8f8}
+.gallery figcaption{padding:10px 12px;font-size:13px;color:var(--soft)}
+.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.files a{display:grid;gap:2px;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--sheet);text-decoration:none;color:var(--ink)}
+.files a span{font:12px var(--f-mono);color:var(--soft)}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:30px}
+.specs div{border-top:1px solid var(--line);padding-top:10px}
+.specs strong{display:block;font:500 15px var(--f-body)}
+.specs span{font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--soft);font:12px var(--f-mono)}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:28px 44px;gap:28px}
+  .stage{grid-row:1}
+  .head,.split{grid-template-columns:minmax(0,1fr);gap:16px}
+  .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .files,.specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav.links{display:none}
+}
+@media (max-width:600px){.three,.gallery{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screen canvas.flash{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#">Kin<span>.</span></a>
+  <nav class="links" aria-label="Bagian">
+    <a href="#simulator">SIMULATOR</a><a href="#kenapa">KENAPA</a><a href="#rakit">RAKIT</a><a href="#casing">CASING</a><a href="meja/">MEJA KIN</a><a data-repo href="#">GITHUB</a>
+  </nav>
+</header>
+
+<section class="hero" id="simulator">
+  <div style="min-width:0">
+    <div class="label">S1 · edisi rakit sendiri · open source</div>
+    <h1>Satu penghuni kecil di balik kaca e-paper.</h1>
+    <p class="lede">KIN adalah gantungan tas yang menyimpan sebuah kamar dan penghuninya. Ia <b>tidak bisa mati karena diabaikan</b>. Saat kamu sibuk, ia mengumpulkan cerita. Layar e-paper menampilkan kamarnya terus, tanpa menyedot baterai. Semua file untuk membuatnya ada di sini, dan modalnya <b>sekitar Rp350 ribu</b>.</p>
+    <div class="cta">
+      <a class="btn primary" href="#rakit">Mulai merakit</a>
+      <a class="btn" data-repo href="#">Lihat di GitHub</a>
+      <a class="btn" href="meja/">Meja KIN</a>
+    </div>
+    <div class="figs">
+      <div><strong>±Rp350rb</strong><span>modal satu unit</span></div>
+      <div><strong>200×200</strong><span>e-paper 1,54 in</span></div>
+      <div><strong>±2–3 bln</strong><span>per isi daya, perkiraan</span></div>
+      <div><strong>46×72×19</strong><span>mm, ±45 g</span></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="device" aria-label="Simulator KIN">
+      <div class="hole" aria-hidden="true"></div>
+      <div class="screen"><canvas id="lcd" width="200" height="200" aria-label="Layar KIN 200 kali 200 piksel"></canvas></div>
+      <div class="keys">
+        <button class="key" data-k="A" aria-label="Tombol A">A</button>
+        <button class="key" data-k="B" aria-label="Tombol B">B</button>
+        <button class="key" data-k="C" aria-label="Tombol C">C</button>
+      </div>
+    </div>
+    <div class="simbar" role="group" aria-label="Waktu simulator">
+      <button class="btn" id="tHour">+3 jam</button>
+      <button class="btn" id="tMorning">Besok pagi</button>
+      <button class="btn" id="tAway">Pergi 7 hari</button>
+      <button class="btn" id="tWalk">Jalan 35 menit</button>
+      <button class="btn" id="tLink">Ketuk KIN lain</button>
+      <button class="btn" id="tCopy">Salin jurnal</button>
+    </div>
+    <p class="hint" id="simHint">A = turun / Temani, B = pilih / Arsip, C = kembali / Tanya. Layar dan logikanya sama persis dengan firmware.</p>
+  </div>
+</section>
+</div>
+
+<section class="band" id="kenapa">
+<div class="wrap">
+  <div class="head">
+    <div><div class="label">Kenapa KIN</div><h2>Peliharaan yang tidak membuatmu merasa bersalah.</h2></div>
+    <p>Peliharaan digital lama sakit atau mati kalau dilupakan, lalu orang berhenti memakainya. KIN dibangun dari arah sebaliknya. Kehadiranmu memberi warna pada harinya, dan ketidakhadiranmu menjadi cerita.</p>
+  </div>
+  <div class="three">
+    <article><h3>Pergi pun menjadi cerita</h3><p>Pergi lebih dari 36 jam, KIN berpetualang sendiri. Saat kamu kembali, ia menceritakan benda yang ia temukan dan surat yang menunggu di meja.</p></article>
+    <article><h3>Ingatan yang dikurasi</h3><p>Buku hariannya hanya muat 12 halaman, jadi yang lama terlepas. Benda di museum tidak pernah hilang, dan tiap benda ingat hari, asal, dan berapa kali kamu memegangnya.</p></article>
+    <article><h3>Jendela yang selalu menyala</h3><p>E-paper menahan gambar tanpa daya. KIN tidur hampir sepanjang waktu, lalu bangun tiap 15 menit untuk menggeser harinya. Jam, siang-malam, dan musim hujan mengikuti dunia nyata.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <div class="head">
+    <div><div class="label">Fitur</div><h2>Dua belas hal yang bisa dicoba di simulator.</h2></div>
+    <p>Semuanya berjalan di ESP32-C3 tanpa internet, tanpa akun, dan tanpa aplikasi wajib. Satu angka seed ditambah daftar kejadian sudah cukup untuk menyusun ulang seluruh hidup KIN.</p>
+  </div>
+  <div class="feat">
+    <div><h3>Ritual kecil</h3><p>Seduh teh, duduk, jalan, tidurkan. Ritual pertama setiap hari bisa menjadi benda museum.</p></div>
+    <div><h3>Museum</h3><p>22 benda, masing-masing dengan asal-usulnya: ritual, jalan, temuan, musim, atau titipan.</p></div>
+    <div><h3>Debu kenangan</h3><p>Benda yang 30 hari tidak dibuka mulai berdebu. Membukanya lagi membersihkannya.</p></div>
+    <div><h3>Mimpi</h3><p>Benda yang datang kemarin bisa muncul dalam mimpi pagi ini.</p></div>
+    <div><h3>Surat dua arah</h3><p>Tiap tiga hari ada surat. Balasanmu (hangat, riang, tenang) mengubah nada surat berikutnya.</p></div>
+    <div><h3>Kepulangan</h3><p>Sambutan dan temuan setelah kamu pergi lama, tanpa hukuman.</p></div>
+    <div><h3>Jalan bersama</h3><p>Sensor gerak menghitung menit kamu membawanya berjalan. Paling banyak dua temuan sehari.</p></div>
+    <div><h3>Kamar yang tumbuh</h3><p>3 benda memunculkan rak, 6 benda memunculkan loteng dan tangga, 10 benda menumbuhkan tanaman di jendela.</p></div>
+    <div><h3>Langit yang sama</h3><p>Jam lokal, siang dan malam, hujan, dan musim hujan November sampai Mei.</p></div>
+    <div><h3>Soul Link</h3><p>Ketukkan dua KIN. Mereka bertukar titipan lewat ESP-NOW, dari jarak beberapa sentimeter saja.</p></div>
+    <div><h3>Kapsul waktu</h3><p>Titipkan satu kalimat untuk dirimu 30 hari lagi.</p></div>
+    <div><h3>Pindah rumah</h3><p>Cadangkan seed dan log lewat Meja KIN, lalu pindahkan hidupnya ke perangkat baru.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="rakit">
+<div class="wrap">
+  <div class="head">
+    <div><div class="label">Rakit sendiri</div><h2>Daftar belanja di bawah Rp400 ribu.</h2></div>
+    <p>Harga adalah perkiraan toko daring Indonesia pada Desember 2026, belum termasuk ongkir. Alat seperti solder, timah, dan multimeter tidak dihitung. Daftar lengkap dengan kata kunci pencarian ada di <a data-doc="docs/02-daftar-belanja.md" href="#">daftar belanja</a>.</p>
+  </div>
+  <div class="split">
+    <div class="tablewrap"><table><thead><tr><th>Komponen</th><th class="r">Jml</th><th class="r">Perkiraan</th></tr></thead><tbody id="bom"></tbody></table></div>
+    <div>
+      <h3 style="margin-bottom:6px">Urutan merakit</h3>
+      <ol class="steps">
+        <li><div><b>Cetak kupon uji</b><span>15 menit cetak. Memastikan lubang tombol, sekrup, dan USB-C pas di printer yang dipakai.</span></div></li>
+        <li><div><b>Siapkan modul</b><span>Lepas LED daya, ganti resistor PROG TP4056 ke 4,7 kΩ, lepas pin header.</span></div></li>
+        <li><div><b>Flash firmware</b><span>Lewat PlatformIO. Uji layar dan tombol sebelum masuk casing.</span></div></li>
+        <li><div><b>Solder kabel</b><span>Ikuti tabel pin. Uji ulang di meja dengan baterai.</span></div></li>
+        <li><div><b>Masukkan ke casing</b><span>Layar, papan tombol, modul, lalu baterai di tutup.</span></div></li>
+        <li><div><b>Setel jam di Meja KIN</b><span>Sambungkan USB-C di Chrome, klik Setel jam. Selesai.</span></div></li>
+      </ol>
+      <p style="margin-top:14px"><a class="btn" data-doc="docs/03-perakitan.md" href="#">Panduan perakitan lengkap</a></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="casing">
+<div class="wrap">
+  <div class="head">
+    <div><div class="label">Casing</div><h2>Tiga sekrup, satu kerikil pipih.</h2></div>
+    <p>Casing dibuat di OpenSCAD dan bisa diubah ukurannya. Muka depan dicetak menghadap bawah, tanpa support. Lubang tali menembus seluruh badan supaya kuat ditarik setiap hari.</p>
+  </div>
+  <div class="gallery">
+    <figure><img src="img/casing-depan.png" alt="Render casing KIN dari depan dengan jendela layar dan tiga tombol" loading="lazy"><figcaption>Depan: jendela 28,6 mm, tiga tombol, lubang tali Ø3,6.</figcaption></figure>
+    <figure><img src="img/casing-dalam.png" alt="Bagian dalam muka depan dengan rusuk penahan layar dan tiang sekrup" loading="lazy"><figcaption>Dalam: kantong kaca, rusuk papan, tiang tombol, tiga boss M2.</figcaption></figure>
+    <figure><img src="img/casing-urai.png" alt="Gambar urai casing dan modul elektronik" loading="lazy"><figcaption>Urai: e-paper, modul, baterai di tutup belakang.</figcaption></figure>
+  </div>
+  <div class="files">
+    <a data-file="hardware/case/stl/kin_s1_front.stl" href="#"><b>Muka depan</b><span>kin_s1_front.stl</span></a>
+    <a data-file="hardware/case/stl/kin_s1_lid.stl" href="#"><b>Tutup belakang</b><span>kin_s1_lid.stl</span></a>
+    <a data-file="hardware/case/stl/kin_s1_buttons.stl" href="#"><b>3 tutup tombol</b><span>kin_s1_buttons.stl</span></a>
+    <a data-file="hardware/case/stl/kin_s1_coupon.stl" href="#"><b>Kupon uji</b><span>kin_s1_coupon.stl</span></a>
+  </div>
+  <div class="specs">
+    <div><strong>PETG atau PLA+</strong><span>0,2 mm, 3 dinding, infill 25%</span></div>
+    <div><strong>±25 g filamen</strong><span>semua bagian</span></div>
+    <div><strong>3 × M2×6</strong><span>sekrup tapping</span></div>
+    <div><strong>kin_case.scad</strong><span>sumber parametrik</span></div>
+  </div>
+</div>
+</section>
+
+<footer><div class="wrap">KIN S1 · a little life alongside yours · MIT · perangkat lunak, perangkat keras, dan dokumen terbuka</div></footer>
+
+<script type="module">
+import { createKin } from './sim.js';
+
+// Links: on GitHub Pages point to the repository, locally point into the cloned repo.
+const gh = location.hostname.endsWith('github.io');
+const owner = gh ? location.hostname.split('.')[0] : '';
+const repo = gh ? (location.pathname.split('/')[1] || 'kin') : '';
+const repoUrl = gh ? `https://github.com/${owner}/${repo}` : '../';
+document.querySelectorAll('[data-repo]').forEach(a => { a.href = repoUrl; if (gh) a.target = '_blank'; });
+document.querySelectorAll('[data-doc]').forEach(a => { a.href = gh ? `${repoUrl}/blob/main/${a.dataset.doc}` : '../' + a.dataset.doc; });
+document.querySelectorAll('[data-file]').forEach(a => { a.href = gh ? `${repoUrl}/raw/main/${a.dataset.file}` : '../' + a.dataset.file; });
+
+const BOM = [
+  ['ESP32-C3 SuperMini', 'otak + radio, USB-C', 1, 32000],
+  ['E-paper 1,54 in 200×200 SPI', 'SSD1681, mis. WeAct', 1, 110000],
+  ['GY-291 ADXL345', 'sensor gerak + ketukan', 1, 22000],
+  ['Modul RTC PCF8563', 'jam yang akurat', 1, 15000],
+  ['TP4056 Type-C + proteksi', 'pengisi baterai', 1, 6000],
+  ['LiPo 503035 500 mAh', 'dengan PCM', 1, 28000],
+  ['MCP1700-3302E', 'regulator 3,3 V hemat', 1, 6000],
+  ['Kapasitor, resistor, dioda', '220 µF, 1 µF, 100 nF, 1 MΩ, 100 kΩ, 4,7 kΩ, SS14', 1, 5000],
+  ['Tactile 6×6×5 + sakelar geser', '', 1, 4500],
+  ['PCB lubang 5×7 cm', 'dipotong untuk tombol & regulator', 1, 4000],
+  ['Kabel silikon 30 AWG', '2 m', 1, 8000],
+  ['Sekrup M2×6 tapping', '', 3, 3000],
+  ['Tali gantungan', '', 1, 6000],
+  ['Cetak casing (jasa)', 'PETG ±25 g', 1, 55000],
+  ['Kapton, double tape, busa', '', 1, 8000],
+];
+const rp = n => 'Rp' + n.toLocaleString('id-ID');
+let total = 0;
+document.getElementById('bom').innerHTML = BOM.map(([a, b, q, p]) => { total += p; return `<tr><td>${a}${b ? `<small>${b}</small>` : ''}</td><td class="r">${q}</td><td class="r">${rp(p)}</td></tr>`; }).join('')
+  + `<tr class="total"><td>Total</td><td></td><td class="r">${rp(total)}</td></tr>`;
+
+const canvas = document.getElementById('lcd');
+const kin = createKin(canvas, { onFullRefresh() { canvas.classList.remove('flash'); void canvas.offsetWidth; canvas.classList.add('flash'); } });
+document.querySelectorAll('.key').forEach(b => b.addEventListener('click', () => kin.press(b.dataset.k)));
+canvas.addEventListener('click', e => { const r = canvas.getBoundingClientRect(); kin.tap(Math.floor((e.clientX - r.left) / r.width * 200), Math.floor((e.clientY - r.top) / r.height * 200)); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  const k = { ArrowDown: 'A', a: 'A', Enter: 'B', s: 'B', Escape: 'C', Backspace: 'C', d: 'C' }[e.key];
+  if (k && document.activeElement && !document.activeElement.matches('button,a')) { e.preventDefault(); kin.press(k); }
+});
+document.getElementById('tHour').onclick = () => kin.passTime(180);
+document.getElementById('tMorning').onclick = () => kin.nextMorning();
+document.getElementById('tAway').onclick = () => kin.goAway(7);
+document.getElementById('tWalk').onclick = () => kin.walk(35);
+document.getElementById('tLink').onclick = () => kin.bump();
+document.getElementById('tCopy').onclick = async () => {
+  const hint = document.getElementById('simHint');
+  try { await navigator.clipboard.writeText(kin.journal()); hint.textContent = 'Jurnal tersalin.'; }
+  catch (e) { hint.textContent = 'Browser menolak penyalinan.'; }
+};
+</script>
+</body>
+</html>

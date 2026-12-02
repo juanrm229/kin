@@ -1,0 +1,18 @@
+name: World tests
+
+on:
+  push:
+    paths: ["web/world.js", "tests/**", ".github/workflows/world-tests.yml"]
+  pull_request:
+    paths: ["web/world.js", "tests/**", ".github/workflows/world-tests.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test tests/world.test.mjs

@@ -1,0 +1,27 @@
+name: Case STL
+
+on:
+  push:
+    paths: ["hardware/case/kin_case.scad", "scripts/render-stl.sh", ".github/workflows/cad.yml"]
+  pull_request:
+    paths: ["hardware/case/kin_case.scad", "scripts/render-stl.sh", ".github/workflows/cad.yml"]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad
+      - name: Render all parts
+        run: bash scripts/render-stl.sh
+      - name: Check the committed STL files are current
+        run: |
+          if ! git diff --quiet --stat -- hardware/case/stl; then
+            echo "::warning::STL di repo berbeda dari hasil render. Jalankan scripts/render-stl.sh lalu commit."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kin-s1-stl
+          path: hardware/case/stl/*.stl

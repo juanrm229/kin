@@ -1,0 +1,39 @@
+name: Firmware
+
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            firmware/.pio/libdeps
+          key: pio-${{ runner.os }}-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Build kin-s1
+        working-directory: firmware
+        run: pio run -e kin-s1
+      - name: World engine parity (native)
+        working-directory: firmware
+        run: pio test -e native
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: kin-s1-firmware
+          path: |
+            firmware/.pio/build/kin-s1/firmware.bin
+            firmware/.pio/build/kin-s1/bootloader.bin
+            firmware/.pio/build/kin-s1/partitions.bin

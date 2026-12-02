@@ -1,0 +1,839 @@
+<title>KIN R02</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen&display=swap">
+<style>
+/* Layout: one long night-room scroll. Device on the right of the hero, then numbered build stages only where order is real. */
+:root{
+  --night:#101b17; --pine:#16251f; --moss:#22342b; --line:#34493d;
+  --paper:#e9e4d4; --mist:#a8b4a4; --faint:#7d8c7d;
+  --lamp:#e6ae55; --lamp-soft:rgba(230,174,85,.14);
+  --lcd:#c5c9bb; --lcd-ink:#1c231e; --shell:#d3cdb4; --shell-dark:#9f9a83;
+  --good:#9cc08a; --warn:#e2b46a; --risk:#e09a84;
+  --f-display:'Gloock', Georgia, 'Times New Roman', serif;
+  --f-body:'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--paper);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--lamp)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.05}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+.label{font:500 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
+.brand{font:40px/1 var(--f-display);letter-spacing:-.03em}
+.brand span{color:var(--lamp)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end}
+.top nav a{color:var(--mist);text-decoration:none;font:500 12px var(--f-mono);letter-spacing:.08em}
+.top nav a:hover{color:var(--paper)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;padding-block:56px 64px;align-items:start}
+.hero h1{font-size:clamp(42px,6vw,78px);line-height:.98;margin:16px 0 22px}
+.hero h1 em{font-style:normal;color:var(--lamp)}
+.lede{color:#c9cdbf;font-size:18px;max-width:34em}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.btn{border:1px solid var(--line);background:var(--pine);border-radius:999px;padding:9px 15px;cursor:pointer;font-size:14px;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--moss);border-color:#4a6152}
+.btn.primary{border-color:var(--lampdim, #8a6a36);color:var(--lamp)}
+.btn.ghost{background:transparent;font-size:13px;color:var(--mist)}
+.hint{color:var(--faint);font-size:13px;margin-top:10px}
+
+.stage{position:relative;display:grid;justify-items:center;gap:18px;padding-top:10px}
+.stage::before{content:"";position:absolute;inset:-30px -10px 40px;background:radial-gradient(closest-side,var(--lamp-soft),transparent 75%);pointer-events:none}
+.strap{position:relative;width:min(310px,80vw);height:34px}
+.strap i{position:absolute;left:34px;top:0;width:58px;height:58px;border:6px solid #3e4f43;border-radius:50%;border-bottom-color:transparent;transform:rotate(-20deg)}
+.device{position:relative;width:min(310px,80vw);aspect-ratio:44/60;border-radius:20% / 15%;background:linear-gradient(160deg,#ddd8bf 0%,var(--shell) 45%,#bfb99f 100%);box-shadow:inset 2px 3px 1px rgba(255,250,230,.8),inset -3px -5px 3px rgba(80,76,60,.35),0 2px 0 #8d8870,0 26px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;padding-top:15%;margin-top:-18px}
+.bore{position:absolute;left:11%;top:7%;width:7%;aspect-ratio:1;border-radius:50%;background:#26342b;box-shadow:0 0 0 3px #b9b5a0,inset 1px 2px 2px #0c1410}
+.glass{width:74%;padding:3.2%;border-radius:9px;background:#252f29;box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.5)}
+.glass canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:3px;background:var(--lcd);cursor:pointer;touch-action:manipulation}
+.keys{display:flex;gap:11%;margin-top:9%;width:74%;justify-content:center}
+.key{width:15%;aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#ebe6cf,#b4ae94);box-shadow:0 2px 0 #8a856d,0 4px 7px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center}
+.key:active{transform:translateY(2px);box-shadow:0 0 0 #8a856d}
+.key span{font:600 9px var(--f-mono);color:#6d6955}
+.devnote{font:12px var(--f-mono);color:var(--faint);text-align:center;max-width:30em}
+
+.journal{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.jhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:12px var(--f-mono);color:var(--mist)}
+.stats b{color:var(--paper);font-weight:500}
+.entries{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;max-height:340px;overflow:auto;padding-right:6px}
+.entries li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;font-size:15px}
+.entries .k{font:11px/1.6 var(--f-mono);color:var(--lamp);letter-spacing:.06em;text-transform:uppercase}
+.entries .k small{display:block;color:var(--faint);letter-spacing:0;text-transform:none}
+.entries .reply{display:block;margin-top:4px;color:var(--mist);font-style:italic}
+.entries li.gone{opacity:.45}
+.museum-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font:12px var(--f-mono);border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--mist)}
+.chip b{color:var(--paper);font-weight:500}
+.chip.dust{border-style:dashed;opacity:.7}
+#copyStatus{font:12px var(--f-mono);color:var(--good)}
+
+/* sections */
+section.band{border-top:1px solid var(--line);padding-block:72px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:end;margin-bottom:40px}
+.sec-head p{color:#c3c8ba;max-width:38em}
+.sec-head .label{margin-bottom:12px}
+
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.principles article{background:var(--night);padding:28px 26px 30px;display:grid;gap:12px;align-content:start}
+.principles .big{font:64px/1 var(--f-display);color:var(--lamp)}
+.principles p{color:#c3c8ba;font-size:15px}
+
+.diagram{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--pine);padding:18px}
+.diagram svg{display:block;min-width:780px;width:100%;height:auto}
+svg .box{fill:var(--night);stroke:var(--line);stroke-width:1.5}
+svg .box.hot{stroke:var(--lamp)}
+svg .t{fill:var(--paper);font:500 15px var(--f-body)}
+svg .s{fill:var(--mist);font:12px var(--f-mono)}
+svg .a{stroke:var(--faint);stroke-width:1.5;fill:none}
+svg .ah{fill:var(--faint)}
+svg .acc{fill:var(--lamp);font:500 12px var(--f-mono)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts strong{display:block;font:30px/1.1 var(--f-display);color:var(--paper)}
+.facts span{color:var(--mist);font-size:14px}
+
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat{border:1px solid var(--line);border-radius:6px;padding:22px 22px 24px;background:var(--pine);display:grid;gap:10px;align-content:start}
+.feat .tag{justify-self:start;font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--mist)}
+.feat .tag.new{border-color:var(--lamp);color:var(--lamp)}
+.feat p{color:#c3c8ba;font-size:15px}
+.feat .how{font:12px/1.5 var(--f-mono);color:var(--faint)}
+.anti{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.anti span{font:13px var(--f-mono);color:var(--mist);text-decoration:line-through;text-decoration-color:var(--risk)}
+.anti .label{margin-right:6px}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+td.r,th.r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+tr.total td{border-bottom:0;font-weight:600;color:var(--paper);padding-top:14px}
+td .sub{display:block;color:var(--faint);font-size:12px}
+.tablewrap{overflow-x:auto}
+.cmp td:nth-child(1){color:var(--mist);width:28%}
+.cmp td:nth-child(3){color:var(--paper)}
+.cmp td:nth-child(2){color:#aeb7aa}
+
+.calc{border:1px solid var(--line);border-radius:6px;padding:22px;background:var(--pine);display:grid;gap:16px}
+.calc label{display:grid;gap:6px;font-size:14px;color:#c3c8ba}
+.calc .row{display:flex;justify-content:space-between;gap:10px}
+.calc input[type=range]{width:100%;accent-color:var(--lamp)}
+.calc select{background:var(--night);border:1px solid var(--line);color:var(--paper);border-radius:4px;padding:6px 8px;font:inherit}
+.result{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.result strong{font:56px/1 var(--f-display);color:var(--lamp)}
+.bars{display:grid;gap:6px;font:12px var(--f-mono);color:var(--mist)}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center}
+.bars i{display:block;height:8px;background:var(--lamp);border-radius:2px;min-width:2px}
+.bars em{font-style:normal;text-align:right;color:var(--paper)}
+
+.drawing{border:1px solid var(--line);border-radius:6px;background:var(--pine);padding:18px;overflow-x:auto}
+.drawing svg{display:block;width:100%;min-width:520px;height:auto}
+svg .ol{fill:none;stroke:var(--paper);stroke-width:1.6}
+svg .ol2{fill:none;stroke:var(--mist);stroke-width:1}
+svg .dim{stroke:var(--lamp);stroke-width:1}
+svg .dimt{fill:var(--lamp);font:500 12px var(--f-mono)}
+svg .note{fill:var(--mist);font:11px var(--f-mono)}
+svg .fillsoft{fill:var(--moss)}
+.stack{display:grid;gap:4px;margin-top:6px}
+.stack div{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:14px}
+.stack i{display:block;background:var(--moss);border-left:3px solid var(--lamp);border-radius:2px;padding:4px 10px;font-style:normal;color:var(--paper)}
+.stack em{font:12px var(--f-mono);font-style:normal;color:var(--mist);text-align:right}
+.swatches{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;color:#c3c8ba}
+.sw i{width:34px;height:46px;border-radius:9px;box-shadow:inset 1px 2px 1px rgba(255,255,255,.4),inset -2px -3px 2px rgba(0,0,0,.25)}
+
+.road{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.road li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.road .n{font:44px/1 var(--f-display);color:var(--lamp)}
+.road .when{font:12px var(--f-mono);color:var(--mist);margin-top:6px}
+.road p{color:#c3c8ba;font-size:15px}
+.road .gate{border-left:2px solid var(--lamp);padding-left:14px;font-size:14px;color:#c3c8ba}
+.road .gate b{display:block;font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--lamp);margin-bottom:4px}
+
+.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.risk{border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:grid;gap:8px;background:var(--pine)}
+.risk .lvl{font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.risk .lvl.h{color:var(--risk)} .risk .lvl.m{color:var(--warn)} .risk .lvl.l{color:var(--good)}
+.risk p{color:#c3c8ba;font-size:15px}
+
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.next ol{margin:0;padding-left:22px;display:grid;gap:12px;color:#c3c8ba}
+.next ol b{color:var(--paper);font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--faint);font:12px var(--f-mono);letter-spacing:.06em}
+
+#confirmBox[hidden]{display:none}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:30px 48px}
+  .stage{grid-row:1}
+  .sec-head,.split,.next{grid-template-columns:minmax(0,1fr);gap:20px}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road li{grid-template-columns:52px minmax(0,1fr);gap:16px}
+  .road .gate{grid-column:2}
+  .top nav{display:none}
+}
+@media (max-width:620px){
+  .principles,.features,.risks{grid-template-columns:minmax(0,1fr)}
+  .entries li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .bars div{grid-template-columns:110px minmax(0,1fr) 56px}
+  section.band{padding-block:52px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Kin<span>.</span></div>
+  <nav aria-label="Bagian halaman">
+    <a href="#prinsip">PRINSIP</a><a href="#ingatan">INGATAN</a><a href="#fitur">FITUR</a><a href="#perangkat">PERANGKAT</a><a href="#bentuk">BENTUK</a><a href="#biaya">BIAYA</a><a href="#jalan">JALAN</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="KIN R02">
+  <div style="min-width:0">
+    <div class="label">R02 · Rancangan produk · Desember 2026</div>
+    <h1>Kehidupan kecil yang <em>tetap berjalan</em> saat kamu sibuk.</h1>
+    <p class="lede">KIN adalah gantungan tas dengan satu penghuni di balik kacanya. Ia tidak bisa mati karena diabaikan. Saat kamu pergi, ia mengumpulkan cerita. R02 memakai layar memori yang menyala terus seperti jendela, dan baterainya bertahan berminggu-minggu.</p>
+
+    <div class="controls" role="group" aria-label="Kendali waktu simulator">
+      <button class="btn" id="cHour">Lewati 3 jam</button>
+      <button class="btn" id="cMorning">Besok pagi</button>
+      <button class="btn" id="cAway">Pergi 7 hari</button>
+      <button class="btn" id="cWalk">Bawa jalan · 2.500 langkah</button>
+      <button class="btn primary" id="cLink">Ketuk KIN lain</button>
+    </div>
+    <p class="hint">Simulator ini memakai resolusi asli layar R02 (144 × 168, 1-bit). Tekan tombol A, B, C di bawah layar, atau ketuk barisnya langsung. Keyboard: ↓ untuk A, Enter untuk B, Esc untuk C.</p>
+
+    <div class="journal">
+      <div class="jhead">
+        <h3 id="jTitle">Buku harian</h3>
+        <div class="stats num" id="stats"></div>
+      </div>
+      <ol class="entries" id="entries" aria-live="polite"></ol>
+      <div class="museum-chips" id="chips"></div>
+      <div class="controls" style="margin-top:16px">
+        <button class="btn ghost" id="cCopy">Salin jurnal</button>
+        <button class="btn ghost" id="cReset">Mulai hidup baru</button>
+        <span id="confirmBox" hidden><button class="btn ghost" id="cResetYes" style="color:var(--risk)">Ya, hapus semua catatan</button> <button class="btn ghost" id="cResetNo">Batal</button></span>
+        <span id="copyStatus" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="strap" aria-hidden="true"><i></i></div>
+    <div class="device" id="device" tabindex="0" aria-label="Perangkat KIN. Gunakan tombol A, B, C.">
+      <div class="bore" aria-hidden="true"></div>
+      <div class="glass"><canvas id="lcd" width="144" height="168" aria-label="Layar KIN"></canvas></div>
+      <div class="keys">
+        <button class="key" id="kA" aria-label="Tombol A"><span>A</span></button>
+        <button class="key" id="kB" aria-label="Tombol B"><span>B</span></button>
+        <button class="key" id="kC" aria-label="Tombol C"><span>C</span></button>
+      </div>
+    </div>
+    <p class="devnote">44 × 60 × 13 mm · ±28 g · layar memori 1,26 in · ESP32-C3 · baterai 400 mAh</p>
+  </div>
+</section>
+</div>
+
+<section class="band" id="prinsip">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Prinsip</div><h2>Tiga keputusan yang membuat KIN berbeda.</h2></div>
+    <p>Peliharaan digital lama membuat orang merasa bersalah. Kalau lupa memberi makan, ia sakit atau mati, lalu orang berhenti memakainya. KIN dibangun dari arah yang berlawanan: kehadiranmu memberi warna, ketidakhadiranmu memberi cerita.</p>
+  </div>
+  <div class="principles">
+    <article><div class="big">0</div><h3>Tidak ada kematian, tidak ada rasa bersalah</h3><p>Teh dan rehat bisa turun, tapi KIN hanya jadi lebih pendiam. Pulang setelah seminggu disambut dengan benda yang ia temukan dan surat yang ia tulis selama kamu pergi.</p></article>
+    <article><div class="big">12</div><h3>Ingatan yang dikurasi</h3><p>Buku hariannya hanya muat 12 halaman. Yang lama terlepas. Benda di museum tidak pernah hilang, dan setiap benda ingat hari, asal, dan berapa kali dipegang. Lupa menjadi bagian dari karakternya.</p></article>
+    <article><div class="big">24/7</div><h3>Jendela yang selalu menyala</h3><p>Layar memori Sharp menahan gambar tanpa daya. Kamarnya selalu terlihat setiap kali kamu melirik tas, dan baterai 400 mAh bisa bertahan kira-kira tiga bulan pada pemakaian biasa.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="ingatan">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Mesin ingatan</div><h2>Seluruh hidupnya adalah satu angka dan satu daftar.</h2></div>
+    <p>Setiap KIN lahir dengan <span class="mono">seed</span> 32-bit. Setiap kejadian ditulis sebagai catatan 8 byte yang tidak pernah diubah. Dari dua hal itu, firmware bisa memutar ulang hidup KIN dengan hasil yang persis sama di R01, R02, atau halaman web. Inilah yang membuat jurnal bisa diekspor, KIN bisa pindah ke perangkat baru, dan bug bisa direproduksi.</p>
+  </div>
+  <div class="diagram" role="img" aria-label="Alur ingatan: kejadian masuk ke log peristiwa, lalu ke buku harian dan museum, lalu diolah ulang menjadi mimpi, surat dan jawaban">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="box" x="10" y="95" width="160" height="110" rx="6"/>
+      <text class="t" x="26" y="125">Kejadian</text>
+      <text class="s" x="26" y="148">ritual · langkah</text>
+      <text class="s" x="26" y="166">ketukan · waktu</text>
+      <text class="s" x="26" y="184">surat balasan</text>
+      <path class="a" d="M170 150H214" marker-end="url(#ar)"/>
+      <rect class="box hot" x="218" y="80" width="190" height="140" rx="6"/>
+      <text class="t" x="234" y="110">Log peristiwa</text>
+      <text class="s" x="234" y="134">8 byte per kejadian</text>
+      <text class="s" x="234" y="152">hanya ditambah</text>
+      <text class="s" x="234" y="170">seed + log = hidupnya</text>
+      <text class="acc" x="234" y="200">±88 KB per tahun</text>
+      <path class="a" d="M408 130C440 130 440 75 468 75" marker-end="url(#ar)"/>
+      <path class="a" d="M408 170C440 170 440 225 468 225" marker-end="url(#ar)"/>
+      <rect class="box" x="472" y="22" width="190" height="106" rx="6"/>
+      <text class="t" x="488" y="50">Buku harian</text>
+      <text class="s" x="488" y="73">12 halaman bergulir</text>
+      <text class="s" x="488" y="91">yang lama terlepas</text>
+      <text class="acc" x="488" y="113">ingatan pendek</text>
+      <rect class="box" x="472" y="172" width="190" height="106" rx="6"/>
+      <text class="t" x="488" y="200">Museum</text>
+      <text class="s" x="488" y="223">benda tidak pernah hilang</text>
+      <text class="s" x="488" y="241">hari · asal · dipegang</text>
+      <text class="acc" x="488" y="263">ingatan panjang</text>
+      <path class="a" d="M662 75C700 75 700 60 728 60" marker-end="url(#ar)"/>
+      <path class="a" d="M662 225C700 225 700 150 728 150" marker-end="url(#ar)"/>
+      <path class="a" d="M662 225C700 225 700 240 728 240" marker-end="url(#ar)"/>
+      <path class="a" d="M662 75C700 75 700 150 728 150"/>
+      <rect class="box" x="732" y="32" width="158" height="56" rx="6"/>
+      <text class="t" x="748" y="56">Mimpi</text><text class="s" x="748" y="76">benda kemarin muncul</text>
+      <rect class="box" x="732" y="122" width="158" height="56" rx="6"/>
+      <text class="t" x="748" y="146">Surat</text><text class="s" x="748" y="166">nadanya ikut balasanmu</text>
+      <rect class="box" x="732" y="212" width="158" height="56" rx="6"/>
+      <text class="t" x="748" y="236">Tanya KIN</text><text class="s" x="748" y="256">jawaban dari kebiasaan</text>
+    </svg>
+  </div>
+  <div class="facts">
+    <div><strong class="num">8 B</strong><span>per kejadian: waktu 4 B, jenis 1 B, argumen 1 B, cek 2 B</span></div>
+    <div><strong class="num">~30</strong><span>kejadian per hari pada pemakaian aktif</span></div>
+    <div><strong class="num">40+ th</strong><span>muat di sisa flash 4 MB tanpa pernah menghapus</span></div>
+    <div><strong>.txt</strong><span>jurnal bisa diunduh lewat USB-C ke halaman Meja KIN</span></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="fitur">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Fitur</div><h2>Dua belas cara KIN menjadi milikmu.</h2></div>
+    <p>Fitur dari R01 dipertahankan dan dipertajam. Fitur baru memanfaatkan tiga sensor murah yang sudah ada di papan R02: akselerometer, jam waktu nyata, dan radio 2,4 GHz. Semua bisa diuji di simulator di atas.</p>
+  </div>
+  <div class="features">
+    <article class="feat"><span class="tag">Dari R01</span><h3>Ritual kecil</h3><p>Seduh teh, duduk bersama, jalan sebentar, tidurkan. Ritual pertama setiap hari bisa menghasilkan benda untuk museum. Ritual yang paling sering kamu pilih menjadi jawabannya saat ditanya "di mana rumah?".</p><span class="how">4 penghitung · 1 B per ritual</span></article>
+    <article class="feat"><span class="tag">Dari R01</span><h3>Museum dengan asal-usul</h3><p>Setiap benda menyimpan hari datangnya, asalnya (ritual, langkah, temuan, titipan, musim), dan berapa kali kamu memegangnya.</p><span class="how">22 benda di R02 · bisa ditambah lewat pembaruan</span></article>
+    <article class="feat"><span class="tag new">Baru</span><h3>Debu kenangan</h3><p>Benda yang tidak dibuka selama 30 hari mulai berdebu. Membukanya lagi membersihkan dan menambah hitungannya. Ini alasan lembut untuk kembali, tanpa notifikasi.</p><span class="how">cap waktu terakhir dipegang</span></article>
+    <article class="feat"><span class="tag">Dari R01</span><h3>Mimpi</h3><p>Benda yang datang kemarin bisa muncul dalam mimpi pagi ini. Titipan dari KIN lain lebih sering muncul.</p><span class="how">dibuat jam 06.00 dari isi museum</span></article>
+    <article class="feat"><span class="tag new">Baru</span><h3>Surat dua arah</h3><p>Setiap tiga hari KIN menulis surat. Kamu membalas dengan satu dari tiga nada: hangat, riang, atau tenang. Surat berikutnya menyesuaikan nadanya. Kedua sisi tersimpan di jurnal.</p><span class="how">balasan = 1 kejadian</span></article>
+    <article class="feat"><span class="tag">Dari R01</span><h3>Kepulangan</h3><p>Pergi lebih dari 36 jam, KIN berpetualang sendiri. Saat kamu kembali, ia menceritakan apa yang ia temukan dan berapa surat yang menunggu di meja.</p><span class="how">dihitung saat tombol pertama ditekan</span></article>
+    <article class="feat"><span class="tag new">Baru</span><h3>Langkah bersama</h3><p>Akselerometer BMA400 menghitung langkahmu. Setiap 3.000 langkah KIN menemukan sesuatu di jalan, paling banyak dua kali sehari supaya tidak menjadi ajang menggiling langkah.</p><span class="how">penghitung langkah di sensor · 3,5 µA</span></article>
+    <article class="feat"><span class="tag new">Baru</span><h3>Kamar yang tumbuh</h3><p>Tiga benda: rak dinding muncul. Enam benda: tangga dan loteng dengan kasur kecil. Sepuluh benda: tanaman di jendela. Kamarnya menjadi catatan visual hubunganmu.</p><span class="how">tahap dihitung dari isi museum</span></article>
+    <article class="feat"><span class="tag new">Baru</span><h3>Langit yang sama</h3><p>Jam WITA, siang dan malam, serta musim hujan Balikpapan (November sampai Mei) terlihat di jendelanya. Hujan pertama musim ini memberi benda khusus.</p><span class="how">RTC PCF85063A · tanpa internet</span></article>
+    <article class="feat"><span class="tag">Dipertajam</span><h3>Soul Link dengan ketukan</h3><p>Ketukkan dua KIN. Keduanya merasakan ketukan dalam jendela 1,5 detik, lalu bertukar titipan lewat ESP-NOW. Tanpa aplikasi, tanpa pairing, dan hanya bekerja dari jarak beberapa sentimeter.</p><span class="how">paket 24 B · batas sinyal −45 dBm</span></article>
+    <article class="feat"><span class="tag new">Baru</span><h3>Kapsul waktu</h3><p>Titipkan satu kalimat untuk dirimu 30 hari lagi. KIN menyimpannya di bawah bantal dan menyerahkannya tepat waktu.</p><span class="how">1 slot · tanggal jatuh tempo di flash</span></article>
+    <article class="feat"><span class="tag new">Baru</span><h3>Pindah rumah</h3><p>Hidup KIN bisa dipindah ke perangkat baru lewat USB atau Soul Link, termasuk dari R01 ke R02. KIN juga bisa diwariskan. Museum mencatat "pemilik ke-2" dan surat perpisahan dari pemilik pertama.</p><span class="how">ekspor seed + log · ditandatangani</span></article>
+  </div>
+  <div class="anti"><span class="label">Sengaja tidak ada</span><span>iklan</span><span>gacha</span><span>notifikasi getar</span><span>akun cloud</span><span>aplikasi wajib</span><span>mati karena lapar</span></div>
+</div>
+</section>
+
+<section class="band" id="perangkat">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Perangkat keras</div><h2>Dari papan jadi ke PCB yang dibuat untuk KIN.</h2></div>
+    <p>R01 sudah tepat sebagai prototipe: papan Waveshare terpadu bisa dirakit tanpa memesan PCB. Untuk produk, papan itu terlalu mahal, terlalu tebal, dan layarnya butuh lampu latar. R02 memakai PCB 4 lapis berukuran 36 × 48 mm yang dirancang di sekitar layar memori.</p>
+  </div>
+
+  <div class="diagram" role="img" aria-label="Diagram blok R02: USB-C ke pengisi BQ25180 ke baterai, baterai ke regulator TPS62840 ke ESP32-C3. ESP32-C3 terhubung ke layar memori lewat SPI, ke BMA400, PCF85063A dan MAX17048 lewat I2C, ke tiga tombol, piezo, dan antena.">
+    <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
+      <rect class="box" x="10" y="40" width="130" height="62" rx="6"/><text class="t" x="26" y="66">USB-C</text><text class="s" x="26" y="86">5 V · CC 5,1 kΩ</text>
+      <path class="a" d="M140 71H184" marker-end="url(#ar)"/>
+      <rect class="box hot" x="188" y="30" width="170" height="82" rx="6"/><text class="t" x="204" y="56">BQ25180</text><text class="s" x="204" y="76">isi 100 mA · pin suhu</text><text class="s" x="204" y="94">mode kirim ±10 nA</text>
+      <path class="a" d="M273 112V156" marker-end="url(#ar)"/>
+      <rect class="box" x="188" y="160" width="170" height="70" rx="6"/><text class="t" x="204" y="186">LiPo 400 mAh</text><text class="s" x="204" y="206">403035 · PCM</text>
+      <path class="a" d="M273 230V262" marker-end="url(#ar)"/>
+      <rect class="box" x="188" y="264" width="170" height="58" rx="6"/><text class="t" x="204" y="288">MAX17048</text><text class="s" x="204" y="306">pengukur sisa baterai</text>
+      <path class="a" d="M358 195H404" marker-end="url(#ar)"/>
+      <rect class="box" x="408" y="160" width="130" height="70" rx="6"/><text class="t" x="424" y="186">TPS62840</text><text class="s" x="424" y="206">buck 3,0 V · 60 nA</text>
+      <path class="a" d="M538 195H574" marker-end="url(#ar)"/>
+      <rect class="box hot" x="578" y="130" width="150" height="130" rx="6"/><text class="t" x="594" y="158">ESP32-C3</text><text class="s" x="594" y="178">MINI-1 bersertifikat</text><text class="s" x="594" y="196">tidur 5 µA</text><text class="s" x="594" y="214">ESP-NOW · BLE</text><text class="acc" x="594" y="242">otak + radio</text>
+      <path class="a" d="M653 130V96" marker-end="url(#ar)"/>
+      <rect class="box" x="578" y="34" width="150" height="58" rx="6"/><text class="t" x="594" y="58">Antena PCB</text><text class="s" x="594" y="78">area bebas di atas</text>
+      <path class="a" d="M728 160H766" marker-end="url(#ar)"/>
+      <rect class="box hot" x="770" y="120" width="120" height="82" rx="6"/><text class="t" x="784" y="146">Layar memori</text><text class="s" x="784" y="166">Sharp 1,26 in</text><text class="s" x="784" y="184">144×168 · SPI</text>
+      <path class="a" d="M728 236H766" marker-end="url(#ar)"/>
+      <rect class="box" x="770" y="214" width="120" height="58" rx="6"/><text class="t" x="784" y="238">Tombol A B C</text><text class="s" x="784" y="258">+ piezo kecil</text>
+      <path class="a" d="M653 260V286H560" />
+      <rect class="box" x="408" y="264" width="148" height="58" rx="6"/><text class="t" x="424" y="288">I²C</text><text class="s" x="424" y="306">BMA400 · PCF85063A</text>
+      <path class="a" d="M408 40H372" />
+      <text class="s" x="380" y="24">BMA400: langkah, ketukan, bangun saat diangkat</text>
+    </svg>
+  </div>
+
+  <div class="split" style="margin-top:36px">
+    <div class="tablewrap">
+      <h3 style="margin-bottom:14px">R01 dan R02</h3>
+      <table class="cmp">
+        <thead><tr><th></th><th>R01 · prototipe</th><th>R02 · produk</th></tr></thead>
+        <tbody>
+          <tr><td>Papan</td><td>Waveshare SKU 27350 V2.1</td><td>PCB 4 lapis 36 × 48 mm</td></tr>
+          <tr><td>Layar</td><td>Layar sentuh berlampu latar</td><td>Layar memori Sharp, selalu menyala, terbaca di bawah matahari</td></tr>
+          <tr><td>Bodi</td><td>49 × 66 × 24,4 mm</td><td>44 × 60 × 13 mm</td></tr>
+          <tr><td>Pengisian</td><td>Baterai dilepas, charger luar 100 mA</td><td>BQ25180 di papan, dikunci 100 mA lewat I²C</td></tr>
+          <tr><td>Baterai</td><td>Belum diukur</td><td>Perhitungan ±3 bulan, harus dibuktikan di EVT</td></tr>
+          <tr><td>Sensor baru</td><td>Tidak ada</td><td>Langkah, ketukan, bangun saat diangkat</td></tr>
+          <tr><td>Biaya papan</td><td>Rp477.000 untuk papan saja</td><td>±Rp639.000 untuk unit lengkap pada 100 unit</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:14px">Koreksi pengisian dari R01 sekarang diselesaikan di sirkuit: arus pengisian disetel 100 mA oleh firmware, jauh di bawah batas 500 mA baterai, dan USB-C tetap bisa dipakai saat baterai terpasang.</p>
+    </div>
+
+    <div class="calc" id="calc">
+      <div><div class="label">Anggaran daya</div><h3 style="margin-top:6px">Berapa lama satu kali isi?</h3></div>
+      <label for="pMin"><span class="row"><span>Waktu bermain per hari</span><b class="num" id="vMin">4 menit</b></span><input type="range" id="pMin" min="1" max="30" value="4"></label>
+      <label for="pLink"><span class="row"><span>Soul Link per hari</span><b class="num" id="vLink">2 kali</b></span><input type="range" id="pLink" min="0" max="12" value="2"></label>
+      <label for="pCap"><span class="row"><span>Kapasitas baterai</span></span><select id="pCap"><option value="300">300 mAh</option><option value="400" selected>400 mAh</option><option value="500">500 mAh</option></select></label>
+      <div class="result"><strong class="num" id="vDays">105</strong><span>hari per pengisian<br><span class="mono" style="font-size:12px;color:var(--faint)" id="vAvg">rata-rata 134,8 µA</span></span></div>
+      <div class="bars" id="bars"></div>
+      <p class="hint">Perhitungan dari lembar data, dengan 85% kapasitas terpakai. Layar saat interaksi rata-rata 35 mA, radio ESP-NOW 90 mA selama 3 detik per pertemuan. Angka nyata harus diukur di EVT dengan alat ukur arus.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="bentuk">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Desain industri</div><h2>Batu sungai yang bisa digantung.</h2></div>
+    <p>Bentuknya seperti kerikil pipih: sudut membulat 9 mm, muka datar untuk kaca, punggung sedikit cembung supaya enak digenggam. Lubang tali diperkuat ring baja tahan karat yang dicetak di dalam plastik, karena gantungan tas akan ditarik, dibanting, dan diayun setiap hari.</p>
+  </div>
+  <div class="split">
+    <div class="drawing" role="img" aria-label="Gambar teknik tampak depan dan samping, skala 4 piksel per milimeter">
+      <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg">
+        <!-- front view: 44 x 60 mm at 4 px/mm, origin (70,40) -->
+        <rect class="ol" x="70" y="40" width="176" height="240" rx="36"/>
+        <circle class="ol2" cx="96" cy="66" r="11"/><circle class="ol" cx="96" cy="66" r="8"/>
+        <rect class="ol2" x="104" y="64" width="108" height="124" rx="6"/>
+        <rect class="fillsoft" x="112" y="72" width="92" height="108" rx="2"/>
+        <text class="note" x="122" y="130">144 × 168</text>
+        <circle class="ol" cx="118" cy="226" r="10"/><circle class="ol" cx="158" cy="226" r="10"/><circle class="ol" cx="198" cy="226" r="10"/>
+        <text class="note" x="114" y="230">A</text><text class="note" x="154" y="230">B</text><text class="note" x="194" y="230">C</text>
+        <!-- width dim -->
+        <path class="dim" d="M70 300H246M70 294V306M246 294V306"/>
+        <text class="dimt" x="146" y="320">44</text>
+        <!-- height dim -->
+        <path class="dim" d="M44 40V280M38 40H50M38 280H50"/>
+        <text class="dimt" x="18" y="164">60</text>
+        <!-- screen dim -->
+        <path class="dim" d="M112 196H204" stroke-dasharray="3 3"/>
+        <text class="note" x="122" y="210">jendela 23 × 27</text>
+        <text class="note" x="70" y="28">TAMPAK DEPAN</text>
+        <!-- side view: 13 mm thick -->
+        <path class="ol" d="M330 76Q330 40 346 40H364Q382 40 382 76V244Q382 280 364 280H346Q330 280 330 244Z"/>
+        <path class="ol2" d="M330 64H334V188H330"/>
+        <path class="ol2" d="M330 218h3v16h-3"/>
+        <rect class="ol2" x="350" y="276" width="14" height="6" rx="2"/>
+        <path class="dim" d="M330 300H382M330 294V306M382 294V306"/>
+        <text class="dimt" x="348" y="320">13</text>
+        <text class="note" x="318" y="28">TAMPAK SAMPING</text>
+        <text class="note" x="392" y="68">lensa PMMA 0,8</text>
+        <text class="note" x="392" y="230">tombol silikon</text>
+        <text class="note" x="392" y="284">USB-C di bawah</text>
+        <text class="note" x="392" y="160">punggung cembung</text>
+        <path class="ol2" d="M388 156H382"/>
+        <text class="note" x="110" y="100" style="fill:var(--lamp)">Ø4 ring baja</text>
+      </svg>
+    </div>
+    <div>
+      <h3>Tumpukan lapisan, depan ke belakang</h3>
+      <div class="stack" id="stack"></div>
+      <p class="hint">Total 13,0 mm, hampir setengah tebal R01. Perkiraan berat 28 g: baterai 8 g, papan dan layar 6 g, casing 12 g, ring dan tombol 2 g.</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:#c9cfb7"></i>Lumut</div>
+        <div class="sw"><i style="background:#e4dfcf"></i>Kapur</div>
+        <div class="sw"><i style="background:#2f3a3a"></i>Malam</div>
+      </div>
+      <table style="margin-top:22px">
+        <tbody>
+          <tr><td style="color:var(--mist);width:34%">EVT</td><td>Cetak MJF PA12 atau resin SLA tangguh, diampelas dan dicat</td></tr>
+          <tr><td style="color:var(--mist)">Pilot 100</td><td>Cor uretan dari master silikon, dua warna</td></tr>
+          <tr><td style="color:var(--mist)">Produksi</td><td>Injeksi PC/ABS, kemiringan cetak 1°, ring baja disisipkan saat cetak</td></tr>
+          <tr><td style="color:var(--mist)">Kaca</td><td>PMMA berlapis keras 0,8 mm, direkat dengan pita VHB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="biaya">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Ekonomi unit</div><h2>Biaya per unit dan harga jual.</h2></div>
+    <p>Semua angka adalah perkiraan awal dengan kurs Rp16.500 per dolar, belum termasuk ongkir, pajak impor, dan biaya platform. Layar memori adalah komponen termahal dan menjadi bahan negosiasi utama ketika volume naik.</p>
+  </div>
+  <div class="split">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Komponen</th><th class="r">100 unit</th><th class="r">1.000 unit</th></tr></thead>
+        <tbody id="bom"></tbody>
+      </table>
+    </div>
+    <div style="display:grid;gap:22px">
+      <div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0">
+        <div><strong class="num">Rp899rb</strong><span>harga jual yang diusulkan</span></div>
+        <div><strong class="num">Rp749rb</strong><span>harga pre-order untuk 100 unit pertama</span></div>
+        <div><strong class="num">45%</strong><span>margin kotor pada 1.000 unit, cetakan masih diamortisasi</span></div>
+        <div><strong class="num">53%</strong><span>margin kotor batch berikutnya setelah cetakan lunas</span></div>
+      </div>
+      <p style="color:#c3c8ba">Pilot 100 unit bukan untuk untung. Tujuannya membuktikan orang mau membayar dan masih membuka KIN setelah sebulan. Penjualan langsung lewat pre-order komunitas dan toko sendiri menjaga margin. Marketplace bisa dibuka setelah produksi 1.000 unit.</p>
+      <p style="color:#c3c8ba">Pembanding: papan R01 saja sudah Rp477.000. R02 pada 100 unit sudah lebih murah per unit lengkap, lebih tipis, dan baterainya jauh lebih awet.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="jalan">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Jalan ke produk</div><h2>Lima tahap, masing-masing dengan gerbang lulus.</h2></div>
+    <p>Setiap tahap baru dimulai kalau tahap sebelumnya lulus gerbangnya. Urutan ini dipilih supaya uang terbesar (cetakan injeksi) baru keluar setelah ada bukti bahwa orang benar-benar memakai KIN.</p>
+  </div>
+  <ol class="road">
+    <li><div class="n">1</div><div><h3>R01 dirakit dan diukur</h3><div class="when">Des 2026 – Jan 2027 · 3–4 minggu · ±Rp1,6–2,6 jt untuk 2 unit</div><p style="margin-top:10px">Rakit dua unit dari kit yang sudah ada, jalankan 14 uji fisik, ukur arus nyata, dan coba Soul Link antara dua perangkat. Pinjamkan ke lima orang selama 14 hari.</p></div><div class="gate"><b>Gerbang</b>Minimal 3 dari 5 orang masih membuka KIN setiap hari di minggu kedua. Casing cocok tanpa dikikir.</div></li>
+    <li><div class="n">2</div><div><h3>R02 EVT</h3><div class="when">Feb – Mar 2027 · 6–8 minggu · 10 unit</div><p style="margin-top:10px">Desain skematik dan PCB, rakit di JLCPCB, porting firmware ke ESP32-C3 dengan layar memori, cetak casing MJF.</p></div><div class="gate"><b>Gerbang</b>Arus tidur terukur ≤ 50 µA. Uji rendam baterai 30 hari lulus. Layar terbaca di bawah matahari siang.</div></li>
+    <li><div class="n">3</div><div><h3>DVT</h3><div class="when">Apr – Mei 2027 · 30 unit</div><p style="margin-top:10px">Uji jatuh 1,2 m sebanyak 26 kali, uji tarik ring 5 kg, uji keringat dan ESD. Tiga puluh penguji memakai KIN selama 30 hari.</p></div><div class="gate"><b>Gerbang</b>Retensi hari ke-30 minimal 40%. Nol kegagalan baterai atau pengisian.</div></li>
+    <li><div class="n">4</div><div><h3>Pilot 100 unit</h3><div class="when">Jun – Agu 2027 · pre-order</div><p style="margin-top:10px">Casing cor uretan, sertifikasi SDPPI untuk perangkat 2,4 GHz, dokumen UN38.3 untuk pengiriman baterai litium, kemasan dan buku kecil.</p></div><div class="gate"><b>Gerbang</b>100 unit terjual habis. Tingkat pengembalian di bawah 5%.</div></li>
+    <li><div class="n">5</div><div><h3>Produksi 1.000 unit</h3><div class="when">Q4 2027</div><p style="margin-top:10px">Cetakan injeksi, negosiasi volume layar, dan perakitan akhir di Indonesia. Halaman Meja KIN dan pembaruan firmware lewat USB-C.</p></div><div class="gate"><b>Gerbang</b>Margin kotor minimal 45% dan arus kas cukup untuk batch berikutnya.</div></li>
+  </ol>
+</div>
+</section>
+
+<section class="band" id="risiko">
+<div class="wrap">
+  <div class="sec-head">
+    <div><div class="label">Risiko</div><h2>Yang belum terbukti.</h2></div>
+    <p>Belum ada unit fisik yang dirakit. Daftar ini adalah hal yang harus dijawab dengan barang nyata, bukan dengan perhitungan.</p>
+  </div>
+  <div class="risks">
+    <div class="risk"><span class="lvl h">Tinggi · pasokan</span><h3>Layar memori satu pemasok</h3><p>Sharp adalah sumber utama. Siapkan jalur kedua: layar memori warna JDI 1,33 in 176 × 176 dengan konektor yang sama di desain PCB, atau e-paper 1,54 in sebagai cadangan terakhir.</p></div>
+    <div class="risk"><span class="lvl h">Tinggi · produk</span><h3>Rasa baru yang memudar</h3><p>Banyak gadget ditinggal setelah dua minggu. Busur panjang (kamar yang tumbuh, kapsul 30 hari, musim, debu kenangan) harus terbukti di DVT dengan angka retensi, bukan dugaan.</p></div>
+    <div class="risk"><span class="lvl m">Sedang · regulasi</span><h3>Sertifikasi dan pengiriman</h3><p>Modul ESP32-C3 sudah bersertifikat, tetapi produk akhir tetap perlu sertifikasi SDPPI sebelum dijual. Biaya dan antrean perlu ditanyakan ke lab terakreditasi sejak tahap EVT.</p></div>
+    <div class="risk"><span class="lvl m">Sedang · mekanik</span><h3>Ketahanan gantungan</h3><p>Ring baja dan uji tarik 5 kg mengurangi risiko, tetapi kombinasi jatuh dan ayunan harian hanya bisa dibuktikan dengan 30 unit DVT di tas orang sungguhan.</p></div>
+    <div class="risk"><span class="lvl l">Rendah · teknis</span><h3>Soul Link tidak sengaja</h3><p>Batas sinyal −45 dBm dan syarat ketukan bersamaan membuat pertukaran hampir mustahil terjadi tanpa sengaja di kereta atau kelas.</p></div>
+    <div class="risk"><span class="lvl l">Rendah · baterai</span><h3>Keamanan pengisian</h3><p>Arus 100 mA, pin suhu di BQ25180, PCM di baterai, dan mode kirim saat di gudang. Uji panas tetap wajib di EVT.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap next">
+  <div><div class="label">Minggu ini</div><h2>Mulai dari yang bisa dibeli hari ini.</h2></div>
+  <ol>
+    <li><b>Pesan kit R01 untuk dua unit</b>: papan Waveshare, baterai 500 mAh, dan charger luar 100 mA sesuai daftar belanja di ZIP.</li>
+    <li><b>Cetak kupon uji pas dulu</b>, sebelum casing penuh. Murah dan menunjukkan toleransi printer.</li>
+    <li><b>Rakit dan ukur arus</b> dengan multimeter atau USB power meter. Angka ini menjadi dasar anggaran daya R02.</li>
+    <li><b>Kumpulkan lima penguji pertama</b> dan minta mereka mengirim jurnal .txt setelah 14 hari.</li>
+    <li><b>Mulai skematik R02</b> di KiCad dengan blok di atas, sambil menunggu hasil uji R01.</li>
+  </ol>
+</div>
+</section>
+
+<footer><div class="wrap">KIN &nbsp;/&nbsp; A LITTLE LIFE ALONGSIDE YOURS &nbsp;/&nbsp; R02 · rancangan, belum diproduksi</div></footer>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+
+/* ---------- static tables ---------- */
+const BOM=[
+ ['ESP32-C3-MINI-1','modul radio bersertifikat',45000,38000],
+ ['Layar memori Sharp LS013B7DH05','1,26 in, 144 × 168',230000,185000],
+ ['BMA400','langkah, ketukan, bangun',25000,18000],
+ ['PCF85063A + kristal','jam waktu nyata',12000,8000],
+ ['BQ25180 + TPS62840 + MAX17048','pengisian, daya, sisa baterai',55000,40000],
+ ['USB-C, 3 tombol, piezo, pasif','',22000,14000],
+ ['LiPo 400 mAh + PCM','403035',40000,30000],
+ ['PCB 4 lapis + perakitan','',70000,32000],
+ ['Casing + lensa','MJF/uretan lalu injeksi',95000,28000],
+ ['Amortisasi cetakan injeksi','±Rp75 jt dibagi 1.000',0,75000],
+ ['Tali + ring baja','',20000,12000],
+ ['Kemasan, kartu, buku kecil','',25000,15000]];
+const rp=n=>n?'Rp'+n.toLocaleString('id-ID'):'–';
+let t1=0,t2=0;$('bom').innerHTML=BOM.map(([a,b,x,y])=>{t1+=x;t2+=y;return `<tr><td>${a}${b?`<span class="sub">${b}</span>`:''}</td><td class="r">${rp(x)}</td><td class="r">${rp(y)}</td></tr>`}).join('')+`<tr class="total"><td>Total per unit</td><td class="r">${rp(t1)}</td><td class="r">${rp(t2)}</td></tr>`;
+
+const STACK=[['Muka depan + lensa PMMA',2.0],['Layar memori',1.2],['Busa peredam',0.4],['PCB 4 lapis',0.8],['Komponen sisi belakang',1.8],['Baterai 403035',4.0],['Celah muai baterai',0.8],['Tutup belakang cembung',2.0]];
+$('stack').innerHTML=STACK.map(([a,v])=>`<div><i style="width:${Math.max(36,v/4*100)}%">${a}</i><em class="num">${v.toFixed(1).replace('.',',')} mm</em></div>`).join('');
+
+/* ---------- power calculator ---------- */
+function calc(){
+  const m=+$('pMin').value, l=+$('pLink').value, cap=+$('pCap').value;
+  const parts=[['Tidur ESP32-C3',5],['Jam tiap menit',12.5],['Layar memori',6],['Akselerometer',3.5],['Pengukur baterai',4],['RTC + regulator',0.33],['Interaksi',m*60*35000/86400],['Soul Link',l*3*90000/86400]];
+  const avg=parts.reduce((s,p)=>s+p[1],0), days=cap*0.85*1000/avg/24, mx=Math.max(...parts.map(p=>p[1]));
+  $('vMin').textContent=m+' menit'; $('vLink').textContent=l+' kali';
+  $('vDays').textContent=Math.round(days); $('vAvg').textContent='rata-rata '+avg.toFixed(1).replace('.',',')+' µA';
+  $('bars').innerHTML=parts.map(([a,v])=>`<div><span>${a}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><em>${v.toFixed(1).replace('.',',')} µA</em></div>`).join('');
+}
+['pMin','pLink','pCap'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+/* ---------- world ---------- */
+const OBJ={
+ cangkir:['cangkir enamel','Ada bekas teh di bibirnya.','teh'],
+ sendok:['sendok seng','Bengkok sedikit. Masih dipakai tiap pagi.','teh'],
+ toples:['toples gula','Tutupnya berbunyi klik kalau ditutup pelan.','teh'],
+ bangku:['bangku pendek','Satu kaki lebih pendek. Kami ganjal dengan kertas.','duduk'],
+ bantal:['bantal tambal','Tambalannya berbentuk bulan sabit.','duduk'],
+ selimut:['selimut kotak','Kotak birunya tinggal tiga.','duduk'],
+ daun:['daun ketapang','Merah di ujung, masih hijau di tengah.','jalan'],
+ batu:['batu licin','Pas di genggaman. Hangat kalau kena matahari.','jalan'],
+ ranting:['ranting bercabang','Kalau dibalik, mirip huruf Y.','jalan'],
+ lentera:['lentera kecil','Nyalanya muat di telapak tangan.','tidur'],
+ bintang:['bintang kertas','Lipatan terakhirnya miring.','tidur'],
+ jampasir:['jam pasir','Pasirnya selalu habis sebelum aku mengantuk.','tidur'],
+ tiket:['tiket dermaga','Tintanya luntur. Jam berangkat masih terbaca.','langkah'],
+ kerang:['kerang pucat','Kalau ditempel ke telinga, terdengar hujan.','langkah'],
+ peta:['peta lipat','Ada jalan yang kugambar sendiri dengan pensil.','langkah'],
+ kancing:['kancing kayu','Kutemukan di sela papan lantai.','temuan'],
+ kunci:['kunci kecil','Belum tahu pintunya yang mana.','temuan'],
+ amplop:['amplop tanpa nama','Isinya cuma gambar jendela.','temuan'],
+ payung:['payung kecil','Datang di hari hujan pertama. Gagangnya bambu.','musim'],
+ perahu:['perahu kertas','Dari Laut. Lambungnya ditulisi "Mahakam".','titipan'],
+ bulu:['bulu camar','Dari Laut. Masih bau garam.','titipan'],
+ kartupos:['kartu pos sungai','Dari Laut. Gambarnya jembatan saat senja.','titipan']};
+const SRC={teh:'ritual',duduk:'ritual',jalan:'ritual',tidur:'ritual',langkah:'langkah',temuan:'temuan',musim:'musim',titipan:'titipan'};
+const pool=p=>Object.keys(OBJ).filter(k=>OBJ[k][2]===p);
+const RIT=[['teh','Seduh teh','Dua cangkir. Yang dekat jendela untukmu.'],['duduk','Duduk bersama','Kita duduk sampai air di talang berhenti.'],['jalan','Jalan sebentar','Sepatunya sudah di depan pintu.'],['tidur','Tidurkan','Lampu kamar kupadamkan dulu.']];
+const RIT_HOME=['minum teh','duduk bersama','jalan sebentar','tidur nyenyak'];
+const TONES=[['Aku juga kangen.','Terima kasih sudah sering pulang.'],['Ceritakan yang lucu.','Aku latihan bersiul. Belum berhasil, tapi burung di talang menoleh.'],['Pelan-pelan saja.','Hari ini pelan. Aku suka hari yang pelan.']];
+const LETTERS=['Kuseduh satu cangkir lagi. Aku ingat kamu suka menunggu sampai hangat.','Bangkunya kugeser sedikit. Sekarang dua pasang kaki bisa kena matahari.','Tadi aku lewat dermaga. Ada papan yang berbunyi persis seperti langkahmu.','Aku menghitung genteng yang bocor. Tinggal satu. Kubiarkan, bunyinya enak.'];
+const DREAMS=['Di tidurku, uap dari {o} menjadi tangga.','Aku bermimpi {o} hanyut pelan sampai ke bulan.','Dalam mimpi, {o} bisa bicara. Suaranya mirip suaramu.','Aku bermimpi kamar ini punya pintu kedua. Kuncinya {o}.'];
+const CAPS=['Semoga kamu masih jalan pagi.','Ingat hari ini, dan bahwa kita baik-baik saja.','Apa pun yang terjadi, pulang dulu.'];
+const KEY='kin.r02.sim.v1';
+let S;
+function fresh(){return{seed:(Math.random()*4294967295)>>>0,t:432,warmth:3,rest:3,rit:[0,0,0,0],ritDay:[-1,-1,-1,-1],last:432,museum:{},diary:[],forgot:0,steps:0,stepsTotal:0,finds:0,linkDay:-1,linkN:0,tone:[0,0,0],cap:null,awayFinds:[],awayLetters:0,rainSeen:false,owner:1}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o.t==='number'&&o.museum&&Array.isArray(o.diary)){S=Object.assign(fresh(),o);return}}catch(e){}S=fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function hsh(...xs){let x=S.seed>>>0;for(const v of xs){x=(x^(v+0x9e3779b9+(x<<6)+(x>>>2)))>>>0;x=Math.imul(x^(x>>>16),0x85ebca6b);x=Math.imul(x^(x>>>13),0xc2b2ae35);x=(x^(x>>>16))>>>0}return x}
+const dayOf=t=>Math.floor(t/1440)+1, today=()=>dayOf(S.t), hour=()=>Math.floor(S.t%1440/60);
+const dateOf=d=>new Date(2026,11,1+d);
+function rainy(d){const m=dateOf(d).getMonth(),wet=[10,11,0,1,2,3,4].includes(m);return hsh(d,77)%100<(wet?60:22)}
+const night=()=>{const h=hour();return h>=22||h<5};
+const O=k=>OBJ[k][0];
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' dan '+a[a.length-1];
+const owned=()=>Object.keys(S.museum);
+
+function entry(kind,text,extra){S.diary.unshift(Object.assign({d:today(),h:hour(),kind,text},extra||{}));if(S.diary.length>12){S.diary.pop();S.forgot++}}
+function keep(k,how,silent){
+  const m=S.museum[k];
+  if(m){m.n++;m.last=S.t;return false}
+  S.museum[k]={d:today(),src:SRC[OBJ[k][2]],how,n:1,last:S.t};
+  if(!silent)entry('Museum','Kusimpan '+O(k)+'. '+OBJ[k][1]);
+  return true}
+function nextFrom(p){const free=pool(p).filter(k=>!S.museum[k]);return free.length?free[0]:null}
+
+function advance(n){
+  const t0=S.t,t1=S.t+n;
+  const q=Math.floor(t1/360)-Math.floor(t0/360);
+  S.warmth=Math.max(0,S.warmth-q);S.rest=Math.max(0,S.rest-q);
+  const a=Math.floor((t0-360)/1440)+1,b=Math.floor((t1-360)/1440);
+  for(let d=a;d<=b;d++){S.t=d*1440+360;morning(d+1)}
+  if(Math.floor(t1/1440)>Math.floor(t0/1440)){S.steps=0;S.finds=0}
+  S.t=t1;
+  if(S.cap&&S.t>=S.cap.due){entry('Kapsul waktu','Surat yang kau titipkan hari '+S.cap.d+' sudah sampai: "'+S.cap.text+'" Aku menyimpannya di bawah bantal selama 30 hari.');S.cap=null}
+}
+function morning(d){
+  const away=S.t-S.last>=2160;
+  if(rainy(d)&&!S.rainSeen&&[10,11,0,1,2,3,4].includes(dateOf(d).getMonth())){S.rainSeen=true;if(!away){keep('payung','hujan pertama',true);entry('Musim','Hujan pertama musim ini. Talang berbunyi sejak subuh. Kusimpan '+O('payung')+' di dekat pintu.')}else{keep('payung','hujan pertama',true);S.awayFinds.push('payung')}}
+  if(away){
+    if(hsh(d,3)%2===0){const k=nextFrom('temuan');if(k){keep(k,'ditemukan sendiri',true);S.awayFinds.push(k)}}
+    if(hsh(d,4)%3===0)S.awayLetters++;
+    return}
+  const ks=owned();
+  if(ks.length){
+    const recent=ks.filter(k=>S.museum[k].d===d-1);
+    if(recent.length||hsh(d,5)%2===0){
+      const k=recent.length?recent[0]:ks[hsh(d,6)%ks.length];
+      const txt=S.museum[k].src==='titipan'?'Semalam '+O(k)+' dari Laut muncul di mimpiku. Kami berlayar di atas meja.':DREAMS[hsh(d,7)%DREAMS.length].replace('{o}',O(k));
+      entry('Mimpi',txt)}
+  }
+  if(d%3===0&&ks.length){
+    const ti=S.tone.indexOf(Math.max(...S.tone)), toneLine=Math.max(...S.tone)>0?' '+TONES[ti][1]:'';
+    const fav=Object.entries(S.museum).sort((x,y)=>y[1].n-x[1].n)[0];
+    entry('Surat',LETTERS[hsh(d,8)%LETTERS.length]+toneLine+(fav?' NB: '+O(fav[0])+' masih di rak, kemarin kubersihkan.':''),{needReply:true})}
+}
+function touch(){
+  let msg=null;
+  if(S.t-S.last>=2160){
+    const days=Math.floor((S.t-S.last)/1440), f=S.awayFinds.splice(0);
+    let txt='Kamu pergi '+days+' hari. ';
+    if(f.length)txt+='Selama itu kutemukan '+list(f.map(O))+'. ';
+    if(S.awayLetters)txt+='Ada '+S.awayLetters+' surat di meja, belum sempat kukirim. ';
+    txt+='Sepatumu masih di depan pintu. Duduk dulu.';
+    entry('Kepulangan',txt);S.awayLetters=0;msg=txt}
+  S.last=S.t;return msg}
+
+function doRitual(i){
+  const back=touch();const [k,label,say]=RIT[i];
+  if(k==='tidur'&&!night()&&hour()<19){save();return (back?back+'\n\n':'')+'Belum mengantuk. Matahari masih tinggi.'}
+  S.rit[i]++;
+  if(k==='teh')S.warmth=5; if(k==='duduk')S.rest=Math.min(5,S.rest+2); if(k==='jalan'){S.rest=Math.min(5,S.rest+1);S.warmth=Math.min(5,S.warmth+1)} if(k==='tidur')S.rest=5;
+  let extra='';const d=today();
+  if(S.ritDay[i]!==d){S.ritDay[i]=d;const nk=nextFrom(k);if(nk&&(owned().length===0||hsh(d,i,9)%3!==0)){keep(nk,label.toLowerCase());extra=' Ia menyimpan '+O(nk)+'.'}}
+  advance(20);save();return (back?back+'\n\n':'')+say+extra}
+function doWalk(){
+  const back=touch();S.steps+=2500;S.stepsTotal+=2500;const got=[];
+  while(S.steps>=(S.finds+1)*3000&&S.finds<2){const k=nextFrom('langkah');S.finds++;if(k){keep(k,'di jalan',true);got.push(k)}}
+  let txt='Kita berjalan '+S.steps.toLocaleString('id-ID')+' langkah hari ini.';
+  if(got.length){txt+=' Di jalan kutemukan '+list(got.map(O))+'.';entry('Langkah',txt)}
+  else txt+=S.finds>=2?' Kantongku sudah penuh untuk hari ini.':' Belum ada yang menarik di jalan.';
+  S.rest=Math.min(5,S.rest+1);advance(30);save();return (back?back+'\n\n':'')+txt}
+function doLink(){
+  const back=touch();
+  if(S.linkDay===today()){save();return (back?back+'\n\n':'')+'Laut sudah mampir hari ini. Titipan berikutnya besok.'}
+  const k=nextFrom('titipan')||pool('titipan')[S.linkN%3];
+  const mine=owned().sort((a,b)=>S.museum[b].last-S.museum[a].last)[0];
+  keep(k,'dari Laut',true);S.linkDay=today();S.linkN++;
+  const txt='Seorang tamu bernama Laut datang dari Samarinda. Ia meninggalkan '+O(k)+'.'+(mine?' Kutitipkan '+O(mine)+' untuk kamarnya.':' Aku belum punya apa-apa untuk dititipkan.');
+  entry('Soul Link',txt);advance(5);save();return (back?back+'\n\n':'')+txt}
+function ask(i){
+  touch();let r;
+  if(i===0){const tot=S.rit.reduce((a,b)=>a+b,0);r=tot?'Di tempat aku bisa '+RIT_HOME[S.rit.indexOf(Math.max(...S.rit))]+' dan ada yang hafal letak gelasnya.':'Aku baru pindah. Tanya lagi setelah kita minum teh.'}
+  if(i===1){const f=Object.entries(S.museum).sort((x,y)=>y[1].n-x[1].n)[0];r=f?O(f[0])+'. Sudah '+f[1].n+' kali kupegang. '+OBJ[f[0]][1]:'Rakku masih kosong. Ingatanku masih ringan.'}
+  if(i===2)r='Buku harianku cuma muat 12 halaman. '+(S.forgot?S.forgot+' sudah terlepas. ':'Belum ada yang terlepas. ')+'Tapi benda di rak tidak pernah hilang, dan benda ingat asal-usulnya.';
+  if(i===3)r='Aku tetap minum teh. Kalau kutemukan sesuatu, kusimpan untuk kau lihat waktu pulang.';
+  save();return r}
+
+/* ---------- LCD ---------- */
+const cv=$('lcd'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
+const W=144,H=168,FONT="8px 'Silkscreen', ui-monospace, monospace";
+const INK=[28,35,30],PAPER=[197,201,187];
+let frame=0,views=[],reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPR=["......##......",".....#oo#.....","......##......","......#.......","...########...","..#oooooooo#..",".#oooooooooo#.",".#ooXXooXXoo#.",".#ooXXooXXoo#.",".#oooooooooo#.",".#ooooXXoooo#.","..#oooooooo#..","...########...","...#o#..#o#...","...##....##..."];
+const R=(x,y,w,h,c)=>{cx.fillStyle=c?'#fff':'#000';cx.fillRect(x,y,w,h)};
+function txt(s,x,y,c,align){cx.font=FONT;cx.textBaseline='top';cx.textAlign=align||'left';cx.fillStyle=c?'#fff':'#000';cx.fillText(s,x,y)}
+function wrap(s,maxW){cx.font=FONT;const out=[];for(const para of String(s).split('\n')){if(!para){out.push('');continue}let line='';for(const w of para.split(' ')){const tr=line?line+' '+w:w;if(cx.measureText(tr).width>maxW&&line){out.push(line);line=w}else line=tr}out.push(line)}return out}
+function sprite(x,y,inv,closed){for(let r=0;r<SPR.length;r++){for(let c=0;c<14;c++){let ch=SPR[r][c];if(ch==='.')continue;if(closed&&(r===7)&&ch==='X')ch='o';if(closed&&r===8&&ch==='X')ch='X';const col=ch==='o'?1:ch==='#'?(inv?1:0):0;R(x+c,y+r,1,1,col)}}}
+function activity(){const h=hour();if(night())return['tidur',null];if(h<9)return['menunggu air panas',58];if(h<12)return['membaca di jendela',18];if(h<15)return['merapikan rak',50];if(h<18)return['menyiram tanaman',30];return['menulis surat',62]}
+function scene(){
+  const inv=night(),bg=inv?0:1,fg=inv?1:0,n=owned().length,d=today(),rain=rainy(d);
+  R(0,12,W,132,bg);
+  // frame
+  R(4,15,136,1,fg);R(4,15,1,96,fg);R(139,15,1,96,fg);R(4,104,136,1,fg);
+  for(let x=8;x<138;x+=10)R(x,108,4,1,fg);
+  // window
+  R(10,22,30,1,fg);R(10,48,30,1,fg);R(10,22,1,27,fg);R(39,22,1,27,fg);R(24,22,1,27,fg);R(10,35,30,1,fg);R(8,49,34,2,fg);
+  if(inv){[[14,26],[31,28],[19,40],[34,42],[28,38]].forEach(([x,y])=>R(x,y,1,1,1))}
+  else if(rain){for(let i=0;i<9;i++){const x=12+(i*7)%26,y=24+((i*5+frame*2)%22);if(x!==24)R(x,y,1,2,0)}}
+  else{R(30,26,4,4,0);R(31,25,2,1,0);R(31,30,2,1,0);R(13,41,8,1,0);R(15,40,4,1,0)}
+  // plant (>=10)
+  if(n>=10){R(14,45,6,4,fg);R(16,40,1,5,fg);R(14,41,2,1,fg);R(17,39,3,1,fg)}
+  // shelf (>=3)
+  if(n>=3){R(46,40,44,2,fg);R(48,42,1,4,fg);R(87,42,1,4,fg);for(let i=0;i<Math.min(n,7);i++){const hh=3+(hsh(i,11)%4);R(48+i*6,40-hh,4,hh,fg)}}
+  // table + cup
+  R(50,92,24,2,fg);R(52,94,1,10,fg);R(71,94,1,10,fg);
+  if(S.museum.cangkir){R(55,87,5,5,fg);R(60,88,2,2,fg);if(!inv&&hour()<10&&!reduce&&frame%2)R(57,84,1,2,0)}
+  if(S.museum.bangku){R(16,98,16,2,fg);R(17,100,1,4,fg);R(30,100,1,4,fg)}
+  // bed / loft
+  const loft=n>=6;
+  if(loft){R(102,50,37,2,fg);R(106,45,26,5,fg);R(107,46,24,3,bg);R(107,43,6,2,fg);R(96,50,1,54,fg);R(101,50,1,54,fg);for(let y=56;y<104;y+=7)R(96,y,6,1,fg)}
+  else{R(104,96,34,8,fg);R(105,97,32,6,bg);R(105,92,8,4,fg)}
+  // lamp
+  if(S.museum.lentera){R(78,16,1,9,fg);R(75,25,7,6,fg);R(77,27,3,2,bg);if(inv){for(let y=18;y<60;y++)for(let x=60;x<98;x++){const dd=Math.hypot(x-78,y-28);if(dd>6&&dd<12&&(x+y)%2===0)R(x,y,1,1,1);else if(dd>=12&&dd<19&&x%2===0&&y%2===0)R(x,y,1,1,1)}}}
+  // KIN
+  const [act,ax]=activity();const bob=(!reduce&&frame%2)?1:0;
+  if(inv){const bx=loft?112:112,by=loft?31:83;sprite(bx,by,true,true);R(bx-1,by+9,16,6,1);R(bx,by+10,14,4,0);
+    if(!reduce){const z=frame%3;txt('z',bx+16+z,by-4-z*2,1)}}
+  else{const blink=frame%9===0;sprite(ax,89-bob,false,blink)}
+  return act}
+function topbar(){
+  R(0,0,W,12,1);txt('KIN',2,2,0);txt('H'+today(),24,2,0);
+  const m=S.t%1440;txt(String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0'),72,2,0,'center');
+  // battery
+  R(122,3,16,7,0);R(123,4,14,5,1);R(138,5,1,3,0);R(124,5,9,3,0);
+  if(night()){R(110,3,4,6,0);R(112,3,3,5,1)}else if(rainy(today())){R(108,4,7,3,0);R(109,8,1,2,0);R(113,8,1,2,0)}else{R(110,4,5,5,0)}
+  R(0,11,W,1,0)}
+function bottombar(a,b,c){R(0,156,W,12,1);R(0,156,W,1,0);txt(a,24,159,0,'center');txt(b,72,159,0,'center');txt(c,120,159,0,'center')}
+function meter(x,y,label,v){txt(label,x,y,0);const lw=Math.ceil(cx.measureText(label).width)+3;for(let i=0;i<5;i++){R(x+lw+i*6,y+1,5,5,0);if(i>=v)R(x+lw+i*6+1,y+2,3,3,1)}}
+function draw(){
+  cx.fillStyle='#fff';cx.fillRect(0,0,W,H);topbar();
+  const v=views[views.length-1];
+  if(!v){const act=scene();R(0,113,W,43,1);txt(act,4,119,0);meter(4,134,'teh',S.warmth);meter(74,134,'rehat',S.rest);bottombar('TEMANI','ARSIP','TANYA');}
+  else if(v.type==='list'){txt(v.title,4,15,0);R(4,24,136,1,0);const per=11,max=11,start=Math.max(0,Math.min(v.sel-max+1,v.items.length-max));v.rows=[];
+    v.items.slice(start,start+max).forEach((it,j)=>{const i=start+j,y=27+j*per;if(i===v.sel){R(2,y-1,140,11,0);txt(it.label,6,y+1,1)}else txt(it.label,6,y+1,0);v.rows.push([y-1,y+10,i])});
+    if(!v.items.length)txt('kosong',6,30,0);bottombar('TURUN','PILIH','KEMBALI')}
+  else{txt(v.title,4,15,0);R(4,24,136,1,0);const acts=v.actions||[],bodyBottom=152-acts.length*11,lines=wrap(v.body,134),cap=Math.floor((bodyBottom-27)/9);v.cap=cap;v.nlines=lines.length;
+    lines.slice(v.scroll,v.scroll+cap).forEach((l,i)=>txt(l,5,28+i*9,0));
+    if(lines.length>v.scroll+cap)txt('...',136,bodyBottom-9,0,'right');
+    v.rows=[];acts.forEach((a,i)=>{const y=bodyBottom+i*11+2;if(i===v.sel){R(2,y-1,140,11,0);txt(a.label,6,y+1,1)}else{R(2,y-1,140,1,0);txt(a.label,6,y+1,0)}v.rows.push([y-1,y+10,i])});
+    bottombar(lines.length>v.scroll+cap?'GULIR':(acts.length>1?'TURUN':''),acts.length?'PILIH':'OKE','KEMBALI')}
+  // threshold to 1-bit
+  const im=cx.getImageData(0,0,W,H),p=im.data;for(let i=0;i<p.length;i+=4){const c=(p[i]+p[i+1]+p[i+2])>384?PAPER:INK;p[i]=c[0];p[i+1]=c[1];p[i+2]=c[2];p[i+3]=255}cx.putImageData(im,0,0);
+}
+
+/* ---------- views ---------- */
+const listV=(title,items)=>({type:'list',title,items,sel:0});
+const textV=(title,body,actions)=>({type:'text',title,body,actions:actions||[],sel:0,scroll:0});
+const push=v=>{views.push(v);render()}, pop=()=>{views.pop();render()};
+function note(t){views=[textV('Di kamar',t)];render()}
+function temani(){return listV('Temani',RIT.map(([k,l],i)=>({label:l,fn:()=>note(doRitual(i))})))}
+function arsip(){return listV('Rak dekat pintu',[{label:'Buku harian',fn:()=>push(diaryV())},{label:'Museum',fn:()=>push(museumV())},{label:'Surat',fn:()=>push(lettersV())},{label:'Kapsul waktu',fn:()=>push(capsuleV())}])}
+function tanya(){return listV('Tanya KIN',['Di mana rumah?','Apa yang paling diingat?','Kamu takut lupa?','Kalau aku pergi lama?'].map((q,i)=>({label:q,fn:()=>push(textV(q,ask(i)))})))}
+function entryV(e){const acts=e.needReply&&!e.reply?TONES.map(([r],ti)=>({label:r,fn:()=>{e.reply=r;e.needReply=false;S.tone[ti]++;touch();save();views.pop();push(entryV(e))}})):[];return textV(e.kind+' · H'+e.d,e.text+(e.reply?'\n\nBalasanmu: '+e.reply:''),acts)}
+function diaryV(){return listV('Buku harian '+S.diary.length+'/12',S.diary.map(e=>({label:'H'+e.d+' '+e.kind+(e.needReply&&!e.reply?' *':''),fn:()=>push(entryV(e))})))}
+function lettersV(){return listV('Surat',S.diary.filter(e=>e.kind==='Surat').map(e=>({label:'H'+e.d+(e.reply?' dibalas':' belum dibalas'),fn:()=>push(entryV(e))})))}
+function museumV(){const ks=owned().sort((a,b)=>S.museum[a].d-S.museum[b].d);return listV('Museum '+ks.length+'/22',ks.map(k=>({label:(S.t-S.museum[k].last>43200?'~ ':'')+O(k),fn:()=>{const m=S.museum[k],dusty=S.t-m.last>43200;m.n++;m.last=S.t;touch();save();push(textV(O(k),OBJ[k][1]+'\n\nHari '+m.d+' · '+m.src+' · '+m.how+'\nDipegang '+m.n+' kali'+(S.owner>1?'\nPemilik ke-'+S.owner:'')+(dusty?'\n\nBerdebu. Kubersihkan sekarang.':'')))}})))}
+function capsuleV(){if(S.cap)return textV('Kapsul waktu','Sedang kusimpan di bawah bantal. Sampai di hari '+(S.cap.d+30)+'.\n\n"'+S.cap.text+'"');return textV('Kapsul waktu','Titipkan satu kalimat untuk dirimu 30 hari lagi.',CAPS.map(c=>({label:c.length>22?c.slice(0,21)+'…':c,fn:()=>{touch();S.cap={d:today(),due:S.t+43200,text:c};save();views=[];note('Kulipat dan kuselipkan di bawah bantal. Sampai jumpa di hari '+(today()+30)+'.')}})))}
+
+function press(btn){
+  const v=views[views.length-1];
+  if(!v){if(btn==='A')push(temani());if(btn==='B')push(arsip());if(btn==='C')push(tanya());return}
+  if(v.type==='list'){if(btn==='A'&&v.items.length){v.sel=(v.sel+1)%v.items.length;render()}if(btn==='B'&&v.items[v.sel])v.items[v.sel].fn();if(btn==='C')pop();return}
+  if(btn==='A'){if(v.nlines>v.scroll+v.cap){v.scroll++;render()}else if(v.actions.length>1){v.sel=(v.sel+1)%v.actions.length;render()}return}
+  if(btn==='B'){if(v.actions.length)v.actions[v.sel].fn();else pop();return}
+  if(btn==='C')pop()}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  if(y>=156){press(x<48?'A':x<96?'B':'C');return}
+  const v=views[views.length-1];
+  if(!v){push(temani());return}
+  const hit=(v.rows||[]).find(([a,b])=>y>=a&&y<b);
+  if(hit){v.sel=hit[2];if(v.type==='list')v.items[v.sel].fn();else v.actions[v.sel].fn()}});
+$('kA').onclick=()=>press('A');$('kB').onclick=()=>press('B');$('kC').onclick=()=>press('C');
+$('device').addEventListener('keydown',e=>{const m={ArrowDown:'A',a:'A',Enter:'B',' ':'B',s:'B',Escape:'C',Backspace:'C',d:'C'}[e.key];if(m&&!(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))){e.preventDefault();press(m)}});
+
+/* ---------- page panel ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function panel(){
+  const m=S.t%1440;
+  $('stats').innerHTML=`<span>hari <b>${today()}</b></span><span>pukul <b>${String(Math.floor(m/60)).padStart(2,'0')}.${String(m%60).padStart(2,'0')} WITA</b></span><span>museum <b>${owned().length}/22</b></span><span>terlupa <b>${S.forgot}</b></span><span>langkah <b>${S.stepsTotal.toLocaleString('id-ID')}</b></span>`;
+  $('entries').innerHTML=S.diary.length?S.diary.map(e=>`<li><span class="k">${esc(e.kind)}<small>hari ${e.d} · ${String(e.h).padStart(2,'0')}.00</small></span><span>${esc(e.text)}${e.reply?`<span class="reply">Balasanmu: ${esc(e.reply)}</span>`:(e.needReply?'<span class="reply">Belum dibalas. Buka lewat Arsip › Surat.</span>':'')}</span></li>`).join('')+(S.forgot?`<li class="gone"><span class="k">Terlepas</span><span>${S.forgot} catatan lama sudah terlupa. Bendanya masih di museum.</span></li>`:''):'<li><span class="k">Pindahan</span><span>Lampunya sudah menyala. Sepatuku masih di depan pintu. Coba tekan A lalu Seduh teh.</span></li>';
+  $('chips').innerHTML=owned().sort((a,b)=>S.museum[a].d-S.museum[b].d).map(k=>{const x=S.museum[k];return `<span class="chip${S.t-x.last>43200?' dust':''}"><b>${esc(O(k))}</b> · h${x.d} · ${x.src} · ${x.n}×</span>`}).join('');
+}
+function render(){draw();panel()}
+
+/* ---------- page controls ---------- */
+function afterJump(msg){save();if(msg)note(msg);else{views=[];render()}}
+$('cHour').onclick=()=>{advance(180);afterJump()};
+$('cMorning').onclick=()=>{const m=S.t%1440;advance(m<390?390-m:1440-m+390);afterJump()};
+$('cAway').onclick=()=>{advance(10080);afterJump(touch())};
+$('cWalk').onclick=()=>note(doWalk());
+$('cLink').onclick=()=>note(doLink());
+$('cCopy').onclick=()=>{const lines=['KIN / Catatan kamar',''].concat(...S.diary.slice().reverse().map(e=>['Hari '+e.d+' · '+e.kind,e.text+(e.reply?' (Balasanmu: '+e.reply+')':''),'']));const s=lines.join('\n');
+  const done=()=>{$('copyStatus').textContent='Jurnal tersalin.';setTimeout(()=>$('copyStatus').textContent='',2500)};
+  try{navigator.clipboard.writeText(s).then(done,()=>{$('copyStatus').textContent='Penyalinan ditolak browser.'})}catch(e){$('copyStatus').textContent='Penyalinan ditolak browser.'}};
+$('cReset').onclick=()=>{$('confirmBox').hidden=false;$('cReset').hidden=true};
+$('cResetNo').onclick=()=>{$('confirmBox').hidden=true;$('cReset').hidden=false};
+$('cResetYes').onclick=()=>{S=fresh();save();views=[];$('confirmBox').hidden=true;$('cReset').hidden=false;render()};
+
+load();
+setInterval(()=>{frame++;if(!views.length)draw()},600);
+const start=()=>render();
+if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load(FONT),new Promise(r=>setTimeout(r,1500))]).then(start,start)}else start();
+render();
+})();
+</script>
