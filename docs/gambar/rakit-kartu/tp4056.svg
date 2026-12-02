@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700">
+<rect x="0.0" y="0.0" width="1240.0" height="700.0" rx="14" fill="#fbfaf7" stroke="#d9d5cc" stroke-width="1.5" />
+<text x="28.0" y="44.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="start" >TP4056 Type-C dengan proteksi (DW01)</text>
+<text x="28.0" y="72.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5f5f5f" text-anchor="start" >Pengisi baterai, 26 × 17 mm. Ujung USB-C ke kanan, ujung baterai ke kiri (sesuai posisi di baki).</text>
+<rect x="90.0" y="140.0" width="468.0" height="306.0" rx="10.799999999999999" fill="#1f4fae" stroke="#1f1f1f" stroke-width="1.5" />
+<rect x="435.6" y="222.8" width="133.2" height="158.4" rx="21.599999999999998" fill="#b9bec4" stroke="#555" stroke-width="1.5" />
+<text x="502.2" y="305.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#444" text-anchor="middle" transform="rotate(90 502.2 305.6)">USB-C</text>
+<rect x="288.0" y="240.8" width="86.4" height="72.0" rx="2" fill="#151515" stroke="#444" stroke-width="1" />
+<text x="331.2" y="282.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#aaa" text-anchor="middle" >TP4056</text>
+<rect x="180.0" y="215.6" width="54.0" height="54.0" rx="2" fill="#151515" stroke="#444" stroke-width="1" />
+<text x="207.0" y="248.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#aaa" text-anchor="middle" >DW01</text>
+<rect x="180.0" y="312.8" width="61.2" height="54.0" rx="2" fill="#151515" stroke="#444" stroke-width="1" />
+<text x="210.6" y="345.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#aaa" text-anchor="middle" >8205A</text>
+<rect x="313.2" y="345.2" width="28.8" height="14.4" rx="0" fill="#111" stroke="#f08c00" stroke-width="2.5" />
+<text x="327.6" y="383.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffd8a8" text-anchor="middle" >R_PROG</text>
+<rect x="403.2" y="179.6" width="19.8" height="10.8" rx="0" fill="#ff6b6b" stroke="none" stroke-width="1.5" />
+<rect x="435.6" y="179.6" width="19.8" height="10.8" rx="0" fill="#4dabf7" stroke="none" stroke-width="1.5" />
+<circle cx="327.6" cy="329.0" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="327.6" y="334.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<circle cx="421.2" cy="161.6" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="421.2" y="166.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<circle cx="207.0" cy="190.4" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="207.0" y="195.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<rect x="99.0" y="167.0" width="28.8" height="25.2" rx="3" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<text x="136.8" y="184.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="start" >OUT+</text>
+<rect x="99.0" y="246.2" width="28.8" height="25.2" rx="3" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<text x="136.8" y="263.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="start" >B+</text>
+<rect x="99.0" y="314.6" width="28.8" height="25.2" rx="3" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<text x="136.8" y="332.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="start" >B−</text>
+<rect x="99.0" y="397.4" width="28.8" height="25.2" rx="3" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<text x="136.8" y="415.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="start" >OUT−</text>
+<rect x="523.8" y="167.0" width="28.8" height="25.2" rx="3" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<text x="514.8" y="184.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="end" >IN+</text>
+<rect x="523.8" y="397.4" width="28.8" height="25.2" rx="3" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<text x="514.8" y="415.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="end" >IN−</text>
+<text x="640.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1c1c1c" text-anchor="start" >Sambungan</text>
+<line x1="640.0" y1="175.0" x2="670.0" y2="175.0" stroke="#7048e8" stroke-width="5" stroke-linecap="round" />
+<text x="682.0" y="180.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >OUT+</text>
+<text x="750.0" y="180.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >D3 → sakelar tengah</text>
+<line x1="640.0" y1="203.0" x2="670.0" y2="203.0" stroke="#e03131" stroke-width="5" stroke-linecap="round" />
+<text x="682.0" y="208.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >B+</text>
+<text x="750.0" y="208.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >kabel merah LiPo</text>
+<line x1="640.0" y1="231.0" x2="670.0" y2="231.0" stroke="#212529" stroke-width="5" stroke-linecap="round" />
+<text x="682.0" y="236.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >B−</text>
+<text x="750.0" y="236.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >kabel hitam LiPo</text>
+<line x1="640.0" y1="259.0" x2="670.0" y2="259.0" stroke="#212529" stroke-width="5" stroke-linecap="round" />
+<text x="682.0" y="264.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >OUT−</text>
+<text x="750.0" y="264.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >D7, D8, T4 (GND)</text>
+<line x1="640.0" y1="287.0" x2="670.0" y2="287.0" stroke="#f08c00" stroke-width="5" stroke-linecap="round" />
+<text x="682.0" y="292.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >IN+</text>
+<text x="750.0" y="292.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >D2 dari katoda SS14</text>
+<text x="682.0" y="320.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >IN−</text>
+<text x="750.0" y="320.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >biasanya tidak perlu kabel (cek 3)</text>
+<circle cx="102.0" cy="515.0" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="102.0" y="520.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<text x="124.0" y="520.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Ganti R_PROG (bertanda 122 = 1,2 kΩ) dengan 10 kΩ (tanda 103).</text>
+<text x="124.0" y="540.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Arus isi turun dari 1 A ke ±120 mA, aman untuk LiPo 250 mAh.</text>
+<text x="124.0" y="560.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Tidak bisa? Minta tukang servis HP.</text>
+<circle cx="102.0" cy="585.9" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="102.0" y="590.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<text x="124.0" y="590.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Lepas dua LED (merah dan biru). Status isi daya nanti tampil di</text>
+<text x="124.0" y="611.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >layar KIN.</text>
+<circle cx="652.0" cy="515.0" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="652.0" y="520.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<text x="674.0" y="520.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Ukur IN− ke OUT− dengan multimeter. Kalau 0 Ω (di kebanyakan</text>
+<text x="674.0" y="540.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >modul begitu), IN− tidak perlu kabel. Kalau tidak, sambung</text>
+<text x="674.0" y="560.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >IN− ke OUT− dengan kabel pendek.</text>
+<text x="674.0" y="600.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >USB-C milik TP4056 tidak dipakai: isi daya lewat USB-C ESP32.</text>
+</svg>

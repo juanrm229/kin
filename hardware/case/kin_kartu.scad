@@ -2,7 +2,7 @@
 //
 // Render one part, for example:
 //   openscad -D 'part="front"' -o stl/kin_kartu_front.stl kin_kartu.scad
-// Parts: front, cover, sleeve, buttons, coupon, assembly / inside / exploded (previews)
+// Parts: front, cover, sleeve, buttons, coupon, assembly / inside / exploded / step (previews)
 //
 // Three layers, front to back:
 //   front  - window, buttons and a 5.6 mm deep tray for the modules, laid side by side
@@ -231,26 +231,48 @@ module coupon() {
 }
 
 // ---------------- preview ----------------
-module modules_preview() {
-  z0 = plate;
-  color("#eee") translate([epd_cx, 0, z0 + 1.0 - panel_pocket]) linear_extrude(1.2) square([epd_board_w, epd_board_h], center = true);
+module epd_preview() {
+  color("#eee") translate([epd_cx, 0, plate + 1.0 - panel_pocket]) linear_extrude(1.2) square([epd_board_w, epd_board_h], center = true);
   color("#bbb") translate([epd_cx, panel_cy, plate - panel_pocket]) linear_extrude(1.0) square([epd_panel_w, epd_panel_h], center = true);
-  // top row: ESP32-C3 SuperMini (USB-C up) and the LiPo
+}
+module tactiles_preview() { for (x = btn_xs) color("#333") translate([x - 3, btn_y - 3, switch_face_z]) cube([6, 6, 3.5]); }
+module caps_preview() { for (x = btn_xs) color("#555") translate([x, btn_y, plate + cap_flange_t]) mirror([0, 0, 1]) button_cap(); }
+module boards_preview() {
+  z0 = plate;
+  // top row: ESP32-C3 SuperMini (USB-C up)
   color("#222") translate([usb_x, inner_h / 2 - 11.25 - 0.3, z0 + 1.6]) linear_extrude(1.0) square([18, 22.5], center = true);
   color("#777") translate([usb_x - 4.5, inner_h / 2 - 7.2, usb_z - 1.6]) cube([9, 7.2, 3.2]);
-  color("#c84") translate([25.5, 14.4, z0 + 0.2]) linear_extrude(5.0) square([30, 20], center = true);
   // middle row: TP4056 and PCF8563
-  color("#36c") translate([1, -3, z0 + 0.4]) linear_extrude(1.6) square([26, 17], center = true);
+  color("#36c") translate([1, -4.3, z0 + 0.4]) linear_extrude(1.6) square([26, 17], center = true);
   color("#2a6") translate([29, -2.5, z0 + 0.4]) linear_extrude(1.6) square([22, 13], center = true);   // PCF8563, coin holder removed
-  // bottom row: buttons and the ADXL345
-  for (x = btn_xs) color("#333") translate([x - 3, btn_y - 3, switch_face_z]) cube([6, 6, 3.5]);
+  // bottom row: the ADXL345
   color("#a33") translate([31.5, -20, z0 + 0.4]) linear_extrude(1.6) square([20, 15.5], center = true);
   // slide switch
   color("#999") translate([body_w / 2 - wall - 3.6, sw_y - 4.3, sw_z - 1.75]) cube([3.6, 8.6, 3.5]);
 }
+module battery_preview() { color("#c84") translate([25.5, 14.4, plate + 0.2]) linear_extrude(5.0) square([30, 20], center = true); }
+module modules_preview() { epd_preview(); boards_preview(); battery_preview(); tactiles_preview(); }
+module screws_preview() {
+  for (p = screws) color("#888") translate([p[0], p[1], body_d - 0.9]) {
+    cylinder(d = screw_head_d - 0.3, h = 0.9);
+    translate([0, 0, -8]) cylinder(d = 2, h = 8);
+  }
+}
 module cards_preview() {
   color("#e9c46a") translate([-body_w / 2 + card_gap + 2, 0, tray_d + cover_t + 0.2]) linear_extrude(0.76) translate([card_w / 2, 0]) rrect(card_w, card_h, 3.2);
   color("#6aa1e9") translate([-body_w / 2 + card_gap + 2, 0, tray_d + cover_t + 1.0]) linear_extrude(0.76) translate([card_w / 2, 0]) rrect(card_w, card_h, 3.2);
+}
+
+// build steps for docs/15-rakit-kartu.md, seen from the back with the tray open: part = "step", step = 1..7
+step = 1;
+module step_preview(n) {
+  color("#e8e6df") front();
+  if (n >= 2) { caps_preview(); tactiles_preview(); }
+  if (n >= 3) epd_preview();
+  if (n >= 4) boards_preview();
+  if (n >= 5) battery_preview();
+  if (n >= 6) color("#cfcabe") translate([0, 0, tray_d]) cover();
+  if (n >= 7) { color("#d9d6cc") translate([0, 0, tray_d + cover_t]) sleeve(); screws_preview(); }
 }
 
 module place() mirror([1, 0, 0]) children();
@@ -260,10 +282,11 @@ else if (part == "cover") cover();
 else if (part == "sleeve") translate([0, 0, slot_t + back_t]) mirror([0, 0, 1]) sleeve();   // back face down
 else if (part == "buttons") buttons();
 else if (part == "coupon") coupon();
+else if (part == "step") step_preview(step);
 else if (part == "inside") {
   color("#e8e6df") front();
   modules_preview();
-  for (x = btn_xs) color("#555") translate([x, btn_y, plate + cap_flange_t]) mirror([0, 0, 1]) button_cap();
+  caps_preview();
 } else if (part == "exploded") {
   color("#e8e6df") front();
   translate([0, 0, 14]) modules_preview();
@@ -277,7 +300,7 @@ else if (part == "inside") {
   color("#cfcabe", 0.5) translate([0, 0, tray_d]) cover();
   cards_preview();
   color("#d9d6cc", 0.4) translate([0, 0, tray_d + cover_t]) sleeve();
-  for (x = btn_xs) color("#555") translate([x, btn_y, plate + cap_flange_t]) mirror([0, 0, 1]) button_cap();
+  caps_preview();
 }
 
 echo(str("KIN Kartu: ", body_w, " x ", body_h, " x ", body_d, " mm, slot ", slot_t, " mm"));

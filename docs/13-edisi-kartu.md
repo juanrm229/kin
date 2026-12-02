@@ -16,7 +16,7 @@ Firmware-nya sama untuk semua edisi, termasuk semua alat Saku: kartu nama, QRIS,
 | Perkiraan daya tahan | ±2–3 bulan | ±4–5 bulan | ±1–1,5 bulan, lebih lama kalau wajah layarnya kartu atau QRIS |
 | Slot kartu | tidak ada | tidak ada | 2–3 kartu biasa, atau 1 kartu pelacak + 1 kartu |
 | Gantungan | tali | tidak ada | lubang 4,2 mm untuk ring kunci |
-| Modal | ±Rp345 ribu | ±Rp330 ribu | **±Rp288 ribu** (+±Rp174 ribu kalau memakai kartu pelacak) |
+| Modal | ±Rp345 ribu | ±Rp330 ribu | **±Rp292 ribu** (+±Rp174 ribu kalau memakai kartu pelacak) |
 | Firmware | `pio run -e kin-s1` | `pio run -e kin-saku` | `pio run -e kin-kartu` |
 
 > **Ukurannya sedikit di atas rencana awal (±94 × 58 mm).** Pada 94 × 58 mm, papan pengisi, RTC, dan akselerometer tidak muat berdampingan tanpa saling menindih. 98 × 60 × 11 mm masih seukuran dompet kartu tipis.
@@ -58,7 +58,7 @@ Sama dengan [daftar belanja S1](02-daftar-belanja.md), kecuali baris yang diteba
 | 8 | Kapasitor, resistor, dioda | 1 set | Rp5.000 | toko modul mana saja | *perkiraan*. Sama dengan S1 |
 | 9 | **Tactile 6×6×4,3 mm** | 3 | Rp900 | [Syalis](https://www.tokopedia.com/syalis-electrical/akeys-ts-d001-tactile-switch-6x6-empat-kaki-micro-button-6x6x4-3-5-0-6-0-7-0-8-0-9-0-10mm-syalis-1732365622073263484) | Rp300/buah, pilih varian 4,3 mm. Jangan yang 6×6×5: terlalu tinggi |
 | 10 | Sakelar geser SS12D00 | 1 | Rp400 | [SNW Jaya](https://www.tokopedia.com/snw-jaya/saklar-geser-slide-mini-toggle-switch-slide-ss-12d00-ss12d00-spdt-3p-3pin-on-off-1p2t) (Sidoarjo) | |
-| 11 | Kabel silikon 30 AWG | 2 m | Rp8.400 | [SAGALAdijual](https://www.tokopedia.com/sagaladijualcorp/eceran-1-meter-kabel-silikon-cable-silicone-30awg-30-awg-flexible-soft-putih) (Bandung) | Rp4.200/m |
+| 11 | Kabel silikon 30 AWG | 3 m | Rp12.600 | [SAGALAdijual](https://www.tokopedia.com/sagaladijualcorp/eceran-1-meter-kabel-silikon-cable-silicone-30awg-30-awg-flexible-soft-putih) (Bandung) | Rp4.200/m. Semua kabel ±1,85 m; sisanya cadangan |
 | 12 | **Sekrup M2×8 self-tapping** | 2 | Rp1.200 | [Tamiya Online Shop](https://www.tokopedia.com/tamiyaonlineshop/baut-screw-m2-x-8-mm-self-tapping-head-sekrup-kepala-bulat-baut-sekrup) (Depok) | Rp600/buah |
 | 13 | Ring gantungan kunci kecil | 1 | Rp6.000 | `ring gantungan kunci` | *perkiraan* |
 | 14 | Cetak casing PETG (jasa) | ±20 g | Rp25.000 | `jasa 3d print petg`, atau makerspace terdekat | *perkiraan*. Kirim lima file `kin_kartu_*.stl` |
@@ -67,7 +67,7 @@ Sama dengan [daftar belanja S1](02-daftar-belanja.md), kecuali baris yang diteba
 | 16 | **Kartu** pelacak Google Find Hub / Apple Find My | 1 | Rp174.000 | mis. [EZTECH Smart Tracker Kartu](https://www.tokopedia.com/eztechid/smart-tracker-kartu-2-in-1-untuk-apple-find-my-android-find-hub-tipis-muat-dompet-isi-ulang-nirkabel-eztech-1736934527289623585-1736934593596064801) | harus berbentuk kartu, **tebal ≤2 mm**: tanyakan tebalnya ke penjual. Pelacak bulat seperti AirTag (mis. TNW TG03) tidak muat di slot |
 | 17 | Stiker NFC NTAG215 **anti-logam** (dengan lapisan ferit) | 6 | Rp19.600 | [PilihOke](https://www.tokopedia.com/pilihoke/stiker-nfc-ntag215-anti-logam-25mm-isi-6pcs-tag-nfc-bisa-tulis-ulang-untuk-pintu-besi-lemari-logam-1738609707992647257-1738609492210845273) | isi 6, 25 mm. Stiker NFC biasa (tanpa ferit) sering tidak terbaca di dekat baterai dan logam |
 
-**Total ±Rp287.500** tanpa ongkir, ±Rp481 ribu dengan kartu pelacak dan stiker NFC. CSV: [hardware/bom/bom-kartu.csv](../hardware/bom/bom-kartu.csv).
+**Total ±Rp291.700** tanpa ongkir, ±Rp485 ribu dengan kartu pelacak dan stiker NFC. CSV: [hardware/bom/bom-kartu.csv](../hardware/bom/bom-kartu.csv).
 
 **Supaya ongkirnya hemat:** ESP32-C3, ADXL345, dan PCF8563 satu pesanan di Fortuna Jogja. E-paper dan tombol tactile satu pesanan di Syalis. Komponen kecil (sakelar, kabel, kapasitor) sering juga ada di dua toko itu, jadi cek dulu sebelum memesan dari toko lain.
 
@@ -81,6 +81,8 @@ Sama persis dengan [04 · Pengawatan](04-pengawatan.md): peta pin, jalur daya, d
 - **Header e-paper dilepas.** Solder kabel langsung ke lubang pin dari sisi belakang modul, lalu tutup dengan kapton.
 
 ## Merakit
+
+> **Panduan lengkap dengan gambar** setiap komponen, setiap modifikasi, dan setiap kabel ada di [15 · Panduan rakit KIN Kartu](15-rakit-kartu.md). Bagian di bawah ini ringkasannya.
 
 ### 1. Cetak kupon uji
 

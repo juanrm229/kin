@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700">
+<rect x="0.0" y="0.0" width="1240.0" height="700.0" rx="14" fill="#fbfaf7" stroke="#d9d5cc" stroke-width="1.5" />
+<text x="28.0" y="44.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="start" >Tombol: tactile 6 × 6 × 4,3 mm</text>
+<text x="28.0" y="72.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5f5f5f" text-anchor="start" >Tanpa papan tombol. Kaki dipotong pendek, kabel dan pull-up disolder langsung di kaki.</text>
+<rect x="120.0" y="160.0" width="156.0" height="156.0" rx="6" fill="#2b2b2b" stroke="#111" stroke-width="2" />
+<circle cx="198.0" cy="238.0" r="45.5" fill="#5a5a5a" stroke="#111" stroke-width="2" />
+<rect x="82.3" y="170.4" width="31.2" height="18.2" rx="0" fill="#c9ccd1" stroke="#666" stroke-width="1" />
+<text x="64.1" y="184.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="middle" >a</text>
+<rect x="282.5" y="170.4" width="31.2" height="18.2" rx="0" fill="#c9ccd1" stroke="#666" stroke-width="1" />
+<text x="331.9" y="184.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="middle" >b</text>
+<rect x="82.3" y="287.4" width="31.2" height="18.2" rx="0" fill="#c9ccd1" stroke="#666" stroke-width="1" />
+<text x="64.1" y="301.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="middle" >c</text>
+<rect x="282.5" y="287.4" width="31.2" height="18.2" rx="0" fill="#c9ccd1" stroke="#666" stroke-width="1" />
+<text x="331.9" y="301.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="middle" >d</text>
+<path d="M78.4,179.5 C198,123.6 198,123.6 317.6,179.5" fill="none" stroke="#2f9e44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="198.0" y="131.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2f9e44" text-anchor="middle" >a dan b selalu tersambung</text>
+<text x="198.0" y="378.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="middle" >Tombol dilihat dari belakang (kaki ke samping).</text>
+<text x="198.0" y="396.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="middle" >Saat ditekan: a/b tersambung ke c/d.</text>
+<text x="198.0" y="414.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="middle" >Pakai dua kaki di sisi yang sama: b (sinyal) dan d (GND).</text>
+<text x="560.0" y="140.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Satu tombol setelah disolder (tampak samping)</text>
+<rect x="560.0" y="250.0" width="160.0" height="90.0" rx="6" fill="#2b2b2b" stroke="#111" stroke-width="2" />
+<rect x="610.0" y="340.0" width="60.0" height="22.0" rx="4" fill="#5a5a5a" stroke="#111" stroke-width="1.5" />
+<text x="640.0" y="385.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="middle" >tombol menghadap pelat depan</text>
+<rect x="720.0" y="264.0" width="24.0" height="8.0" rx="0" fill="#c9ccd1" stroke="#666" stroke-width="1" />
+<circle cx="748.0" cy="268.0" r="7.0" fill="#bfc5cc" stroke="#777" stroke-width="1" />
+<path d="M754,268 C820,268 840,238 920,238" fill="none" stroke="#868e96" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="930.0" y="243.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#868e96" text-anchor="start" >b: sinyal → GPIO</text>
+<rect x="720.0" y="314.0" width="24.0" height="8.0" rx="0" fill="#c9ccd1" stroke="#666" stroke-width="1" />
+<circle cx="748.0" cy="318.0" r="7.0" fill="#bfc5cc" stroke="#777" stroke-width="1" />
+<path d="M754,318 C820,318 840,348 920,348" fill="none" stroke="#212529" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="930.0" y="353.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#212529" text-anchor="start" >d: GND → tombol berikutnya</text>
+<rect x="742.0" y="204.0" width="12.0" height="60.0" rx="5" fill="#e9d8a6" stroke="#8a6d1f" stroke-width="1.2" />
+<text x="760.0" y="238.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a6d1f" text-anchor="start" >100 kΩ</text>
+<line x1="748.0" y1="204.0" x2="748.0" y2="184.0" stroke="#e03131" stroke-width="4" stroke-linecap="round" />
+<line x1="680.0" y1="184.0" x2="920.0" y2="184.0" stroke="#e03131" stroke-width="4" stroke-linecap="round" />
+<text x="930.0" y="189.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e03131" text-anchor="start" >rel 3V3 (T7–T9)</text>
+<text x="732.0" y="292.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="middle" >±1 mm</text>
+<circle cx="132.0" cy="495.0" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="132.0" y="500.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<text x="154.0" y="500.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Sebelum dipotong: cek dengan multimeter bahwa kaki b dan d tersambung hanya saat tombol ditekan. Ada tactile yang</text>
+<text x="154.0" y="520.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >susunan kakinya lain.</text>
+<circle cx="132.0" cy="545.6" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="132.0" y="550.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<text x="154.0" y="550.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Potong kaki a dan c rata dengan badan. Potong b dan d sampai sisa ±1 mm, lalu beri timah.</text>
+<circle cx="132.0" cy="575.9" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="132.0" y="580.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<text x="154.0" y="580.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Solder resistor 100 kΩ berdiri di kaki b, kakinya dipotong pendek. Ujung atasnya disambung ke rel 3V3.</text>
+<circle cx="132.0" cy="606.2" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="132.0" y="611.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >4</text>
+<text x="154.0" y="611.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Solder kabel dan resistor ke tombol di luar casing, baru masukkan ke soket. Panas solder bisa melelehkan soket PETG.</text>
+</svg>

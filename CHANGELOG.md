@@ -21,6 +21,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 - Env firmware `kin-saku` (`-DKIN_EDITION_SAKU`): deteksi USB lewat pin 5V, ambang baterai untuk papan ekspansi, pull-up tombol internal ditahan selama deep sleep, status "baterai sedang diisi", kolom `edition` di `INFO`
 - CI membangun `kin-saku` dan merender STL Saku
 - Daftar belanja S1 dengan harga dan link toko Tokopedia (2 Desember 2026), bagian "Perlu solder?" di panduan perakitan
+- **Panduan rakit KIN Kartu** (`docs/15-rakit-kartu.md`): cek barang datang, alat, cetak, modifikasi tiap modul, templat 1:1, 38 kabel berkode dengan panjangnya, tiga kelompok solder dengan uji di antaranya, tujuh render langkah, dan tabel masalah. Gambar dibuat oleh `scripts/gambar-rakit-kartu.py` (SVG) dan `scripts/render-langkah-kartu.py` (render OpenSCAD, `part="step"` baru di `kin_kartu.scad`)
 
 ### Diubah
 - Tombol C di layar rumah membuka Saku. Tanya KIN pindah ke menu Temani.
@@ -28,7 +29,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 
 ### Diperbaiki
 - Jam yang belum pernah disetel (detik 0) sekarang dianggap tidak valid
-- Daftar belanja KIN Kartu: link toko Tokopedia untuk semua komponen yang bisa dicek. Contoh kartu pelacak sebelumnya (TNW TG03, Rp95 ribu) ternyata tag bulat yang tidak muat di slot; diganti pelacak berbentuk kartu (±Rp174 ribu). Total jadi ±Rp287.500, atau ±Rp481 ribu dengan pelacak dan stiker NFC
+- Daftar belanja KIN Kartu: link toko Tokopedia untuk semua komponen yang bisa dicek. Contoh kartu pelacak sebelumnya (TNW TG03, Rp95 ribu) ternyata tag bulat yang tidak muat di slot; diganti pelacak berbentuk kartu (±Rp174 ribu). Kabel 30 AWG jadi 3 m (semua kabel ±1,85 m). Total jadi ±Rp291.700, atau ±Rp485 ribu dengan pelacak dan stiker NFC
 
 ## [s1-0.1.0] · 2026-12-02
 

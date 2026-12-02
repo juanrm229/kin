@@ -16,7 +16,8 @@ Baca berurutan kalau baru pertama kali merakit.
 12. [Edisi Saku](12-edisi-saku.md): versi tanpa solder, dengan daftar belanja dan tata letak kabel
 13. [Edisi Kartu](13-edisi-kartu.md): versi setipis dompet dengan slot kartu dan gantungan kunci
 14. [Alat Saku](14-saku-alat.md): kartu nama, QRIS, sholat dan kalender, buku, Lingkar, mode hilang (semua edisi)
+15. [Panduan rakit KIN Kartu](15-rakit-kartu.md): langkah demi langkah dengan gambar setiap komponen, modifikasi, dan kabel
 
-Tidak mau menyolder? Langsung ke [12 · Edisi Saku](12-edisi-saku.md). Mau yang tipis? [13 · Edisi Kartu](13-edisi-kartu.md), dengan pengawatan dari dokumen 04. Dokumen 01, 05, 07, 08, dan 11 tetap berlaku untuk Saku.
+Tidak mau menyolder? Langsung ke [12 · Edisi Saku](12-edisi-saku.md). Mau yang tipis? [13 · Edisi Kartu](13-edisi-kartu.md), lalu rakit dengan [15 · Panduan rakit KIN Kartu](15-rakit-kartu.md). Dokumen 01, 05, 07, 08, dan 11 tetap berlaku untuk Saku.
 
-`gambar/` berisi render casing. `arsip/` berisi konsep awal (R02) sebelum KIN dirancang ulang menjadi edisi rakit sendiri.
+`gambar/` berisi render casing; `gambar/rakit-kartu/` berisi gambar panduan rakit Kartu, dibuat oleh `scripts/gambar-rakit-kartu.py` dan `scripts/render-langkah-kartu.py`. `arsip/` berisi konsep awal (R02) sebelum KIN dirancang ulang menjadi edisi rakit sendiri.

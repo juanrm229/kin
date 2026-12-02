@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640">
+<rect x="0.0" y="0.0" width="1240.0" height="640.0" rx="14" fill="#fbfaf7" stroke="#d9d5cc" stroke-width="1.5" />
+<text x="28.0" y="44.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="start" >Teknik menyolder kabel 30 AWG</text>
+<text x="28.0" y="72.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5f5f5f" text-anchor="start" >Sambungan yang baik: mengkilap, berbentuk kerucut kecil, dan kabel tidak bisa ditarik lepas.</text>
+<rect x="30.0" y="110.0" width="225.0" height="300.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<circle cx="52.0" cy="134.0" r="12.0" fill="#343a40" stroke="none" stroke-width="1.5" />
+<text x="52.0" y="139.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<text x="72.0" y="140.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Kupas 2 mm</text>
+<text x="46.0" y="340.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >Kupas ujung kabel, pilin</text>
+<text x="46.0" y="357.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >serabutnya.</text>
+<rect x="52.0" y="234.0" width="110.0" height="12.0" rx="6" fill="#e03131" stroke="none" stroke-width="1.5" />
+<path d="M162,237 L197,236 M162,240 L197,240 M162,243 L197,244" fill="none" stroke="#c98a2b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="162.0" y1="262.0" x2="197.0" y2="262.0" stroke="#5f5f5f" stroke-width="1" stroke-linecap="round" />
+<text x="179.0" y="280.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="middle" >2 mm</text>
+<rect x="270.0" y="110.0" width="225.0" height="300.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<circle cx="292.0" cy="134.0" r="12.0" fill="#343a40" stroke="none" stroke-width="1.5" />
+<text x="292.0" y="139.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<text x="312.0" y="140.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Beri timah</text>
+<text x="286.0" y="340.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >Panaskan kabel, sentuhkan</text>
+<text x="286.0" y="357.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >timah sampai serabut</text>
+<text x="286.0" y="374.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >terbalut tipis.</text>
+<rect x="292.0" y="234.0" width="110.0" height="12.0" rx="6" fill="#e03131" stroke="none" stroke-width="1.5" />
+<rect x="402.0" y="236.0" width="35.0" height="8.0" rx="4" fill="#c0c4c8" stroke="#888" stroke-width="1" />
+<line x1="422.0" y1="190.0" x2="422.0" y2="232.0" stroke="#343a40" stroke-width="6" stroke-linecap="round" />
+<line x1="452.0" y1="200.0" x2="434.0" y2="234.0" stroke="#adb5bd" stroke-width="3" stroke-linecap="round" />
+<rect x="510.0" y="110.0" width="225.0" height="300.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<circle cx="532.0" cy="134.0" r="12.0" fill="#343a40" stroke="none" stroke-width="1.5" />
+<text x="532.0" y="139.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<text x="552.0" y="140.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Timah di lubang</text>
+<text x="526.0" y="340.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >Beri sedikit timah di lubang</text>
+<text x="526.0" y="357.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >pin modul dulu.</text>
+<rect x="542.0" y="250.0" width="160.0" height="18.0" rx="3" fill="#1e2731" stroke="none" stroke-width="1.5" />
+<circle cx="622.0" cy="250.0" r="10.0" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.5" />
+<path d="M612,250 Q622,236 632,250 Z" fill="#c0c4c8" stroke="#9aa0a6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="652.0" y1="190.0" x2="630.0" y2="242.0" stroke="#343a40" stroke-width="6" stroke-linecap="round" />
+<rect x="750.0" y="110.0" width="225.0" height="300.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<circle cx="772.0" cy="134.0" r="12.0" fill="#343a40" stroke="none" stroke-width="1.5" />
+<text x="772.0" y="139.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >4</text>
+<text x="792.0" y="140.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Tempel, 2 detik</text>
+<text x="766.0" y="340.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >Tempel kabel, panaskan 2</text>
+<text x="766.0" y="357.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >detik sampai timah menyatu,</text>
+<text x="766.0" y="374.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >tahan diam sampai dingin.</text>
+<rect x="782.0" y="250.0" width="160.0" height="18.0" rx="3" fill="#1e2731" stroke="none" stroke-width="1.5" />
+<circle cx="862.0" cy="250.0" r="10.0" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.5" />
+<path d="M850,250 Q862,232 874,250 Z" fill="#c0c4c8" stroke="#9aa0a6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="762.0" y="230.0" width="96.0" height="10.0" rx="5" fill="#e03131" stroke="none" stroke-width="1.5" />
+<line x1="892.0" y1="190.0" x2="870.0" y2="240.0" stroke="#343a40" stroke-width="6" stroke-linecap="round" />
+<text x="902.0" y="184.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#c92a2a" text-anchor="start" >2 detik</text>
+<rect x="990.0" y="110.0" width="225.0" height="300.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<circle cx="1012.0" cy="134.0" r="12.0" fill="#343a40" stroke="none" stroke-width="1.5" />
+<text x="1012.0" y="139.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >5</text>
+<text x="1032.0" y="140.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Potong, tutup</text>
+<text x="1006.0" y="340.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >Potong sisa kabel di sisi</text>
+<text x="1006.0" y="357.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >lain, tutup sambungan dengan</text>
+<text x="1006.0" y="374.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >kapton.</text>
+<rect x="1022.0" y="250.0" width="160.0" height="18.0" rx="3" fill="#1e2731" stroke="none" stroke-width="1.5" />
+<rect x="1072.0" y="234.0" width="60.0" height="40.0" rx="0" fill="#e3a43b" stroke="none" stroke-width="1.5" opacity="0.75"/>
+<rect x="1002.0" y="230.0" width="80.0" height="10.0" rx="5" fill="#e03131" stroke="none" stroke-width="1.5" />
+<text x="30.0" y="450.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1c1c1c" text-anchor="start" >Masalah yang sering muncul</text>
+<text x="30.0" y="485.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >Sambungan kusam, bergumpal</text>
+<text x="30.0" y="507.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="start" >kurang panas: panaskan lagi dengan sedikit flux.</text>
+<text x="630.0" y="485.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >Timah tidak mau menempel</text>
+<text x="630.0" y="507.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="start" >ujung solder kotor: bersihkan di spons basah, beri timah baru.</text>
+<text x="30.0" y="545.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >Dua pin tersambung timah</text>
+<text x="30.0" y="567.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="start" >sedot dengan solder wick, lalu ulangi lebih sedikit timah.</text>
+<text x="630.0" y="545.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="start" >Isolasi kabel meleleh mundur</text>
+<text x="630.0" y="567.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="start" >terlalu lama: kabel silikon tahan panas, tapi tetap cukup 2–3 detik.</text>
+</svg>

@@ -9,11 +9,11 @@ no,komponen,spesifikasi,jumlah,harga_satuan_idr,subtotal_idr,kata_kunci,catatan
 8,Kapasitor/resistor/dioda,"220uF, 1uF x2, 100nF x2, 1M x2, 100k x3, 10k SMD, Schottky SS14",1,5000,5000,,perkiraan; sama dengan S1 kecuali R_PROG
 9,Tactile 6x6x4.3,4 pin,3,300,900,tactile switch 6x6x4.3,Syalis Tokopedia 2026-12-02; jangan 6x6x5
 10,Sakelar geser SS12D00,SPDT 3 pin,1,400,400,ss12d00,SNW Jaya Tokopedia 2026-12-02
-11,Kabel silikon 30 AWG,per meter,2,4200,8400,kabel silikon 30awg,SAGALAdijual Tokopedia 2026-12-02
+11,Kabel silikon 30 AWG,per meter,3,4200,12600,kabel silikon 30awg,SAGALAdijual Tokopedia 2026-12-02; semua kabel +-1.85 m
 12,Sekrup M2x8 self-tapping,,2,600,1200,sekrup m2x8 tapping,Tamiya Online Shop Tokopedia 2026-12-02
 13,Ring gantungan kunci,kecil,1,6000,6000,ring gantungan kunci,perkiraan
 14,Cetak casing (jasa),"PETG ~20 g, 5 file STL",1,25000,25000,jasa 3d print petg,perkiraan
 15,"Kapton, double tape tipis 0.5 mm",,1,8000,8000,kapton tape,perkiraan
-,TOTAL,,,,287500,,belum termasuk ongkir; harga 2026-12-02
+,TOTAL,,,,291700,,belum termasuk ongkir; harga 2026-12-02
 16,Opsional: kartu pelacak Find Hub / Find My,"berbentuk kartu, tebal maks 2 mm (bukan tag bulat)",1,174000,174000,smart tracker kartu find hub,mis. EZTECH Tokopedia 2026-12-02; tanyakan tebal ke penjual
 17,Opsional: stiker NFC NTAG215 anti-logam,"dengan lapisan ferit, 25 mm, isi 6",1,19600,19600,nfc ntag215 anti logam,PilihOke Tokopedia 2026-12-02

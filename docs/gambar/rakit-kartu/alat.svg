@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560">
+<rect x="0.0" y="0.0" width="1240.0" height="560.0" rx="14" fill="#fbfaf7" stroke="#d9d5cc" stroke-width="1.5" />
+<text x="28.0" y="44.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="start" >Alat yang dibutuhkan</text>
+<text x="28.0" y="72.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5f5f5f" text-anchor="start" >Tidak ikut dihitung di modal. Kalau belum punya, makerspace atau tukang servis HP biasanya punya semuanya.</text>
+<rect x="30.0" y="100.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<rect x="46.0" y="156.0" width="50.0" height="12.0" rx="5" fill="#343a40" stroke="none" stroke-width="1.5" />
+<rect x="96.0" y="159.0" width="22.0" height="6.0" rx="0" fill="#adb5bd" stroke="none" stroke-width="1.5" />
+<line x1="118.0" y1="162.0" x2="130.0" y2="162.0" stroke="#495057" stroke-width="2" stroke-linecap="round" />
+<text x="140.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Solder 30–60 W</text>
+<text x="140.0" y="174.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >ujung lancip (tipe</text>
+<text x="140.0" y="191.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >I/B), suhu 320–350 °C</text>
+<rect x="330.0" y="100.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<circle cx="386.0" cy="162.0" r="26.0" fill="#ced4da" stroke="#495057" stroke-width="1.5" />
+<circle cx="386.0" cy="162.0" r="9.0" fill="#fbfaf7" stroke="#495057" stroke-width="1.5" />
+<line x1="408.0" y1="172.0" x2="426.0" y2="192.0" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" />
+<text x="440.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Timah 0,5–0,8 mm</text>
+<text x="440.0" y="174.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >dengan flux di dalam</text>
+<text x="440.0" y="191.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >(60/40 atau 63/37)</text>
+<rect x="630.0" y="100.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<rect x="666.0" y="144.0" width="40.0" height="36.0" rx="6" fill="#ffe8a3" stroke="#495057" stroke-width="1.5" />
+<text x="686.0" y="167.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#495057" text-anchor="middle" >FLUX</text>
+<text x="740.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Flux pasta</text>
+<text x="740.0" y="174.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >sedikit saja,</text>
+<text x="740.0" y="191.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >bersihkan dengan</text>
+<text x="740.0" y="208.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >alkohol</text>
+<rect x="930.0" y="100.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<circle cx="986.0" cy="162.0" r="22.0" fill="#e3a43b" stroke="#495057" stroke-width="1.5" />
+<circle cx="986.0" cy="162.0" r="9.0" fill="#fbfaf7" stroke="#495057" stroke-width="1.5" />
+<path d="M1004,172 L1024,188" fill="none" stroke="#c98a2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1040.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Solder wick / penyedot</text>
+<text x="1040.0" y="174.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >untuk melepas header</text>
+<text x="1040.0" y="191.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >dan LED</text>
+<rect x="30.0" y="245.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<rect x="62.0" y="275.0" width="48.0" height="64.0" rx="6" fill="#f6c344" stroke="#495057" stroke-width="1.5" />
+<rect x="69.0" y="282.0" width="34.0" height="16.0" rx="0" fill="#dfe7d1" stroke="#495057" stroke-width="1" />
+<circle cx="86.0" cy="319.0" r="10.0" fill="#343a40" stroke="none" stroke-width="1.5" />
+<text x="140.0" y="295.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Multimeter</text>
+<text x="140.0" y="319.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >cek tegangan, tahanan,</text>
+<text x="140.0" y="336.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >dan tombol</text>
+<rect x="330.0" y="245.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<path d="M356,333 L386,307 L382,281" fill="none" stroke="#e03131" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M416,333 L386,307 L390,281" fill="none" stroke="#e03131" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="440.0" y="295.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Tang potong kecil</text>
+<text x="440.0" y="319.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >potong kaki dan header</text>
+<rect x="630.0" y="245.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<path d="M682,337 L684,277" fill="none" stroke="#adb5bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M690,337 L688,277" fill="none" stroke="#adb5bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="740.0" y="295.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Pinset</text>
+<text x="740.0" y="319.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >memegang kabel 30 AWG</text>
+<rect x="930.0" y="245.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<path d="M956,331 L986,303 L984,279" fill="none" stroke="#1971c2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1016,331 L986,303 L988,279" fill="none" stroke="#1971c2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1040.0" y="295.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Pengupas kabel</text>
+<text x="1040.0" y="319.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >atau cutter: kupas 2</text>
+<text x="1040.0" y="336.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >mm</text>
+<rect x="30.0" y="390.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<rect x="56.0" y="472.0" width="60.0" height="10.0" rx="3" fill="#495057" stroke="none" stroke-width="1.5" />
+<line x1="86.0" y1="472.0" x2="86.0" y2="442.0" stroke="#495057" stroke-width="3" stroke-linecap="round" />
+<line x1="86.0" y1="442.0" x2="62.0" y2="426.0" stroke="#495057" stroke-width="3" stroke-linecap="round" />
+<line x1="86.0" y1="442.0" x2="110.0" y2="426.0" stroke="#495057" stroke-width="3" stroke-linecap="round" />
+<circle cx="62.0" cy="426.0" r="5.0" fill="#e03131" stroke="none" stroke-width="1.5" />
+<circle cx="110.0" cy="426.0" r="5.0" fill="#212529" stroke="none" stroke-width="1.5" />
+<text x="140.0" y="440.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Penjepit / helping hand</text>
+<text x="140.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >atau ganjal dengan</text>
+<text x="140.0" y="481.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >selotip</text>
+<rect x="330.0" y="390.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<rect x="380.0" y="422.0" width="12.0" height="34.0" rx="4" fill="#e03131" stroke="none" stroke-width="1.5" />
+<line x1="386.0" y1="456.0" x2="386.0" y2="482.0" stroke="#adb5bd" stroke-width="4" stroke-linecap="round" />
+<text x="440.0" y="440.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Obeng plus kecil</text>
+<text x="440.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >untuk sekrup M2</text>
+<rect x="630.0" y="390.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<rect x="672.0" y="426.0" width="28.0" height="52.0" rx="6" fill="#d0ebff" stroke="#495057" stroke-width="1.5" />
+<text x="686.0" y="456.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#495057" text-anchor="middle" >IPA</text>
+<text x="740.0" y="440.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Alkohol 70–99% + kuas</text>
+<text x="740.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >bersihkan sisa flux</text>
+<rect x="930.0" y="390.0" width="285.0" height="130.0" rx="10" fill="#fff" stroke="#d9d5cc" stroke-width="1.2" />
+<path d="M952,452 Q969,434 986,452 Q1003,434 1020,452" fill="none" stroke="#495057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="969.0" cy="454.0" r="13.0" fill="#e7f5ff" stroke="#495057" stroke-width="1.5" />
+<circle cx="1003.0" cy="454.0" r="13.0" fill="#e7f5ff" stroke="#495057" stroke-width="1.5" />
+<text x="1040.0" y="440.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Kacamata + ruang berangin</text>
+<text x="1040.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >asap flux, potongan</text>
+<text x="1040.0" y="481.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5f5f5f" text-anchor="start" >kaki terbang</text>
+</svg>

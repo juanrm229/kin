@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760">
+<rect x="0.0" y="0.0" width="1240.0" height="760.0" rx="14" fill="#fbfaf7" stroke="#d9d5cc" stroke-width="1.5" />
+<text x="28.0" y="44.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="start" >E-paper WeAct 1,54&quot; (SSD1681, 200 × 200)</text>
+<text x="28.0" y="72.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5f5f5f" text-anchor="start" >Papan 33 × 48 mm. Kiri: sisi depan (kaca). Kanan: sisi belakang, tempat kabel disolder.</text>
+<rect x="70.0" y="130.0" width="264.0" height="384.0" rx="4.8" fill="#222" stroke="#1f1f1f" stroke-width="1.5" />
+<rect x="74.8" y="138.0" width="254.4" height="298.4" rx="0" fill="#f1f1ec" stroke="#999" stroke-width="1" />
+<rect x="91.6" y="155.6" width="220.8" height="220.8" rx="0" fill="#fff" stroke="#c9c9c9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="202.0" y="270.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="middle" >area tampil 27,6 mm</text>
+<text x="202.0" y="538.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1c1c1c" text-anchor="middle" >DEPAN: menghadap jendela</text>
+<rect x="150.0" y="436.4" width="104.0" height="19.2" rx="0" fill="#d9a441" stroke="#8a6d1f" stroke-width="1" />
+<text x="202.0" y="482.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ddd" text-anchor="middle" >pita FPC: jangan ditekuk tajam</text>
+<rect x="470.0" y="110.0" width="363.0" height="528.0" rx="6.6" fill="#1b1b1b" stroke="#1f1f1f" stroke-width="1.5" />
+<rect x="569.0" y="209.0" width="165.0" height="132.0" rx="0" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="651.5" y="280.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#888" text-anchor="middle" >komponen papan</text>
+<text x="651.5" y="440.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ddd" text-anchor="middle" >BELAKANG: menghadap kamu</text>
+<circle cx="553.6" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="553.6" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="553.6" y1="619.3" x2="553.6" y2="658.9" stroke="#e03131" stroke-width="4" stroke-linecap="round" />
+<text x="553.6" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 553.6 595.1)">VCC</text>
+<text x="553.6" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 553.6 674.3)">L1</text>
+<circle cx="581.5" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="581.5" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="581.5" y1="619.3" x2="581.5" y2="658.9" stroke="#212529" stroke-width="4" stroke-linecap="round" />
+<text x="581.5" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 581.5 595.1)">GND</text>
+<text x="581.5" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 581.5 674.3)">L2</text>
+<circle cx="609.5" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="609.5" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="609.5" y1="619.3" x2="609.5" y2="658.9" stroke="#1971c2" stroke-width="4" stroke-linecap="round" />
+<text x="609.5" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 609.5 595.1)">SDA</text>
+<text x="609.5" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 609.5 674.3)">L3 DIN</text>
+<circle cx="637.4" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="637.4" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="637.4" y1="619.3" x2="637.4" y2="658.9" stroke="#1971c2" stroke-width="4" stroke-linecap="round" />
+<text x="637.4" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 637.4 595.1)">SCL</text>
+<text x="637.4" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 637.4 674.3)">L4 CLK</text>
+<circle cx="665.4" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="665.4" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="665.4" y1="619.3" x2="665.4" y2="658.9" stroke="#1971c2" stroke-width="4" stroke-linecap="round" />
+<text x="665.4" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 665.4 595.1)">CS</text>
+<text x="665.4" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 665.4 674.3)">L5</text>
+<circle cx="693.3" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="693.3" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="693.3" y1="619.3" x2="693.3" y2="658.9" stroke="#1971c2" stroke-width="4" stroke-linecap="round" />
+<text x="693.3" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 693.3 595.1)">DC</text>
+<text x="693.3" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 693.3 674.3)">L6</text>
+<circle cx="721.2" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="721.2" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="721.2" y1="619.3" x2="721.2" y2="658.9" stroke="#1971c2" stroke-width="4" stroke-linecap="round" />
+<text x="721.2" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 721.2 595.1)">RES</text>
+<text x="721.2" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 721.2 674.3)">L7</text>
+<circle cx="749.2" cy="609.4" r="8.2" fill="#d8b25a" stroke="#7a5c12" stroke-width="1.2" />
+<circle cx="749.2" cy="609.4" r="4.2" fill="#222" stroke="none" stroke-width="1.5" />
+<line x1="749.2" y1="619.3" x2="749.2" y2="658.9" stroke="#1971c2" stroke-width="4" stroke-linecap="round" />
+<text x="749.2" y="595.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#eee" text-anchor="middle" transform="rotate(-60 749.2 595.1)">BUSY</text>
+<text x="749.2" y="674.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5f5f5f" text-anchor="middle" transform="rotate(50 749.2 674.3)">L8</text>
+<circle cx="525.0" cy="609.4" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="525.0" y="614.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<circle cx="952.0" cy="145.0" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="952.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<text x="974.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Lepas header: potong</text>
+<text x="974.0" y="170.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >plastiknya dengan tang potong,</text>
+<text x="974.0" y="190.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >lalu cabut pin satu per satu</text>
+<text x="974.0" y="210.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >sambil dipanaskan.</text>
+<circle cx="952.0" cy="236.2" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="952.0" y="241.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<text x="974.0" y="241.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Bersihkan lubang dengan solder</text>
+<text x="974.0" y="261.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >wick atau penyedot timah.</text>
+<circle cx="952.0" cy="286.8" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="952.0" y="291.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<text x="974.0" y="291.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Solder kabel dari sisi</text>
+<text x="974.0" y="312.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >belakang ini. Sisa kabel</text>
+<text x="974.0" y="332.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >jangan menonjol lebih dari 1</text>
+<text x="974.0" y="352.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >mm.</text>
+<circle cx="952.0" cy="378.0" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="952.0" y="383.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >4</text>
+<text x="974.0" y="383.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Tutup barisan sambungan dengan</text>
+<text x="974.0" y="403.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >kapton.</text>
+<circle cx="952.0" cy="428.6" r="12.0" fill="#c92a2a" stroke="none" stroke-width="1.5" />
+<text x="952.0" y="433.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >5</text>
+<text x="974.0" y="433.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >Urutan pin di papanmu bisa</text>
+<text x="974.0" y="453.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >berbeda: ikuti tulisan di</text>
+<text x="974.0" y="474.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1c1c1c" text-anchor="start" >papan, bukan gambar ini.</text>
+</svg>
