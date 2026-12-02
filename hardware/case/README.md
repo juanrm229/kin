@@ -1,6 +1,6 @@
 # Casing KIN
 
-Tiga file parametrik OpenSCAD: `kin_case.scad` untuk S1, `kin_saku.scad` untuk edisi Saku tanpa solder, dan `kin_kartu.scad` untuk edisi Kartu setipis dompet.
+Empat file parametrik OpenSCAD: `kin_case.scad` untuk S1, `kin_saku.scad` untuk edisi Saku tanpa solder, `kin_kartu.scad` untuk edisi Kartu setipis dompet, dan `kin_waveshare.scad` untuk papan jadi Waveshare ESP32-S3-ePaper-1.54 seukuran kartu ATM.
 
 ## KIN S1
 
@@ -41,6 +41,19 @@ PETG atau PLA+, layer 0,2 mm, 3 dinding, infill 20%, ±60 g total. Empat sekrup 
 PETG, layer 0,12–0,16 mm (dindingnya tipis), 3 dinding, infill 30%, ±20 g total. Dua sekrup M2×8. Ukur `usb_z` dulu, caranya ada di [docs/13-edisi-kartu.md](../../docs/13-edisi-kartu.md#2-ukur-posisi-usb-c).
 
 ![Render KIN Kartu](../../docs/gambar/kartu-urai.png)
+
+## KIN Kartu Waveshare
+
+| File | Bagian | Cetak |
+|---|---|---|
+| [`stl/kin_waveshare_coupon.stl`](stl/kin_waveshare_coupon.stl) | kupon uji: lubang tombol, celah microSD, boss | **cetak ini dulu** |
+| [`stl/kin_waveshare_front.stl`](stl/kin_waveshare_front.stl) | badan dengan muka depan | muka menghadap bed, tanpa support |
+| [`stl/kin_waveshare_cover.stl`](stl/kin_waveshare_cover.stl) | tutup belakang dengan empat tabung | sisi rata menghadap bed |
+| [`stl/kin_waveshare_buttons.stl`](stl/kin_waveshare_buttons.stl) | 3 tutup tombol (1 cadangan) | flens menghadap bed |
+
+PETG, layer 0,12–0,16 mm, 3 dinding, infill 30%, ≤17 g. Empat sekrup M2×10 tapping. Ukuran papan diambil dari model STEP resmi Waveshare. Panduan: [docs/16-edisi-waveshare.md](../../docs/16-edisi-waveshare.md). Render ulang: `python scripts/render-waveshare.py`.
+
+![Render KIN Kartu Waveshare](../../docs/gambar/waveshare-urai.png)
 
 ## Mengubah ukuran
 

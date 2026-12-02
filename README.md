@@ -85,6 +85,14 @@ Panduan, daftar belanja, dan tata letak kabel: [docs/12-edisi-saku.md](docs/12-e
 
 Panduan: [docs/13-edisi-kartu.md](docs/13-edisi-kartu.md) · rakit langkah demi langkah dengan gambar: [docs/15-rakit-kartu.md](docs/15-rakit-kartu.md) · firmware: `pio run -e kin-kartu -t upload`
 
+### Tidak mau menyolder tapi mau seukuran kartu? KIN Kartu Waveshare
+
+**KIN Kartu Waveshare** memakai papan jadi Waveshare ESP32-S3-ePaper-1.54 (ESP32-S3, e-paper 1,54", RTC, pengisi, baterai) yang dipindah ke casing cetak seukuran kartu ATM: **85,6 × 54 × 12,1 mm**, ruang baterai sampai ±1000 mAh, tanpa solder sama sekali. Casingnya dirancang dari model 3D resmi papan itu. Modal ±Rp500 ribu untuk papan, ditambah cetak dan 4 sekrup. Firmware KIN untuk papan ini belum ada.
+
+<img src="docs/gambar/waveshare-depan.png" alt="KIN Kartu Waveshare dari depan" width="280"> <img src="docs/gambar/waveshare-urai.png" alt="Gambar urai KIN Kartu Waveshare" width="240">
+
+Panduan: [docs/16-edisi-waveshare.md](docs/16-edisi-waveshare.md)
+
 ### Alat Saku, di semua edisi
 
 Tekan **C (SAKU)** di layar rumah: **kartu nama** dengan QR, **QRIS**-mu sendiri, **jadwal sholat**, tanggal Hijriah dan pasaran Jawa, **pelacak buku** (halaman, beruntun, laju; buku yang selesai muncul di meja kamar KIN), **Lingkar** (sapa satu orang sehari, pertanyaan makna malam, jalan kagum, syal yang dirajut dari hari-harimu, tukar kartu dengan KIN lain), dan **mode hilang**. Layar e-paper bisa menampilkan kartu nama atau QRIS sambil tidur. Isi semuanya lewat Meja KIN. Panduan: [docs/14-saku-alat.md](docs/14-saku-alat.md)
@@ -109,7 +117,7 @@ docs/            dokumen: konsep, belanja, rakit, pengawatan, firmware, casing, 
 firmware/        PlatformIO, ESP32-C3 Arduino
 hardware/
   bom/           daftar bahan CSV
-  case/          kin_case.scad (S1), kin_saku.scad (Saku), kin_kartu.scad (Kartu) + STL siap cetak
+  case/          kin_case.scad (S1), kin_saku.scad (Saku), kin_kartu.scad (Kartu), kin_waveshare.scad + STL siap cetak
   wiring/        peta pin CSV + diagram SVG
 web/             simulator + halaman produk (GitHub Pages)
   meja/          Meja KIN: setel jam, jurnal, cadangan, isian Saku lewat Web Serial
@@ -137,6 +145,8 @@ scripts/         render STL, cek QR, vektor tes firmware
 | [12 · Edisi Saku](docs/12-edisi-saku.md) | versi tanpa solder: jumper, breadboard, papan ekspansi |
 | [13 · Edisi Kartu](docs/13-edisi-kartu.md) | versi setipis dompet: slot kartu, gantungan kunci, lapisan "kalau hilang" |
 | [14 · Alat Saku](docs/14-saku-alat.md) | kartu nama, QRIS, sholat dan kalender, buku, Lingkar, mode hilang |
+| [15 · Rakit Kartu](docs/15-rakit-kartu.md) | panduan rakit KIN Kartu langkah demi langkah dengan gambar |
+| [16 · Edisi Kartu Waveshare](docs/16-edisi-waveshare.md) | seukuran kartu ATM tanpa solder, dari papan Waveshare yang sudah jadi |
 
 ## Satu hidup, tiga tempat
 
