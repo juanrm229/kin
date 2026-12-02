@@ -1,17 +1,17 @@
 no,komponen,spesifikasi,jumlah,harga_satuan_idr,subtotal_idr,kata_kunci,catatan
-1,ESP32-C3 SuperMini,"USB-C, 4 MB flash",1,32000,32000,esp32 c3 supermini,pilih yang belum disolder header
-2,E-paper 1.54 in 200x200 SPI,"SSD1681 (WeAct / Waveshare V2 / GDEY0154D67)",1,110000,110000,weact epaper 1.54,bukan versi tiga warna
-3,GY-291 ADXL345,akselerometer I2C,1,22000,22000,gy-291 adxl345,
-4,Modul RTC PCF8563,I2C 0x51,1,15000,15000,pcf8563 module,dudukan baterai koin boleh dilepas
-5,TP4056 Type-C + proteksi,6 pin dengan DW01,1,6000,6000,tp4056 type c protection,ganti R_PROG ke 4.7k
-6,LiPo 503035,"500 mAh, dengan PCM",1,28000,28000,lipo 503035 500mah,
-7,MCP1700-3302E,"LDO 3.3 V, TO-92",1,6000,6000,mcp1700 3.3v,alternatif HT7333
+1,ESP32-C3 SuperMini,"USB-C, 4 MB flash",1,21000,21000,esp32 c3 supermini,pilih yang belum disolder header
+2,E-paper 1.54 in 200x200 SPI,"SSD1681 (WeAct / Waveshare V2 / GDEY0154D67)",1,121000,121000,weact epaper 1.54,bukan versi tiga warna
+3,GY-291 ADXL345,akselerometer I2C,1,24500,24500,gy-291 adxl345,
+4,Modul RTC PCF8563,I2C 0x51,1,19700,19700,pcf8563 module,dudukan baterai koin boleh dilepas
+5,TP4056 Type-C + proteksi,6 pin dengan DW01,1,6500,6500,tp4056 type c protection,ganti R_PROG ke 4.7k
+6,LiPo 503035,"500 mAh, dengan PCM",1,64000,64000,lipo 503035 500mah,
+7,MCP1700-3302E,"LDO 3.3 V, TO-92",1,19900,19900,mcp1700 3.3v,alternatif HT7333
 8,Kapasitor/resistor/dioda,"220uF, 1uF x2, 100nF x2, 1M x2, 100k x3, 4.7k SMD, Schottky SS14/1N5819",1,5000,5000,,
 9,Tactile 6x6x5 + sakelar geser,"3x tactile, 1x SS12D00",1,4500,4500,tactile switch 6x6x5,
 10,PCB lubang 5x7 cm,double side,1,4000,4000,pcb lubang 5x7,dipotong untuk tombol dan regulator
 11,Kabel silikon 30 AWG,2 m,1,8000,8000,kabel silikon 30awg,
 12,Sekrup M2x6 tapping,,3,1000,3000,sekrup m2x6 tapping,
 13,Tali gantungan,muat lubang 3.6 mm,1,6000,6000,tali lanyard pendek,
-14,Cetak casing (jasa),"PETG ~25 g, 4 file STL",1,55000,55000,jasa 3d print petg,
+14,Cetak casing (jasa),"PETG ~25 g, 4 file STL",1,30000,30000,jasa 3d print petg,
 15,"Kapton, double tape, busa",,1,8000,8000,kapton tape,
-,TOTAL,,,,312500,,belum termasuk ongkir
+,TOTAL,,,,345100,,belum termasuk ongkir; harga Tokopedia 2026-12-02

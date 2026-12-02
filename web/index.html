@@ -214,7 +214,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--soft
 <div class="wrap">
   <div class="head">
     <div><div class="label">Rakit sendiri</div><h2>Daftar belanja di bawah Rp400 ribu.</h2></div>
-    <p>Harga adalah perkiraan toko daring Indonesia pada Desember 2026, belum termasuk ongkir. Alat seperti solder, timah, dan multimeter tidak dihitung. Daftar lengkap dengan kata kunci pencarian ada di <a data-doc="docs/02-daftar-belanja.md" href="#">daftar belanja</a>.</p>
+    <p>Harga komponen utama dicek di Tokopedia pada 2 Desember 2026, belum termasuk ongkir. Alat seperti solder, timah, dan multimeter tidak dihitung. Link toko, kata kunci pencarian, dan daftar lengkapnya ada di <a data-doc="docs/02-daftar-belanja.md" href="#">daftar belanja</a>.</p>
   </div>
   <div class="split">
     <div class="tablewrap"><table><thead><tr><th>Komponen</th><th class="r">Jml</th><th class="r">Perkiraan</th></tr></thead><tbody id="bom"></tbody></table></div>
@@ -275,20 +275,20 @@ document.querySelectorAll('[data-doc]').forEach(a => { a.href = gh ? `${repoUrl}
 document.querySelectorAll('[data-file]').forEach(a => { a.href = gh ? `${repoUrl}/raw/main/${a.dataset.file}` : '../' + a.dataset.file; });
 
 const BOM = [
-  ['ESP32-C3 SuperMini', 'otak + radio, USB-C', 1, 32000],
-  ['E-paper 1,54 in 200×200 SPI', 'SSD1681, mis. WeAct', 1, 110000],
-  ['GY-291 ADXL345', 'sensor gerak + ketukan', 1, 22000],
-  ['Modul RTC PCF8563', 'jam yang akurat', 1, 15000],
-  ['TP4056 Type-C + proteksi', 'pengisi baterai', 1, 6000],
-  ['LiPo 503035 500 mAh', 'dengan PCM', 1, 28000],
-  ['MCP1700-3302E', 'regulator 3,3 V hemat', 1, 6000],
+  ['ESP32-C3 SuperMini', 'otak + radio, USB-C', 1, 21000],
+  ['E-paper 1,54 in 200×200 SPI', 'SSD1681, mis. WeAct', 1, 121000],
+  ['GY-291 ADXL345', 'sensor gerak + ketukan', 1, 24500],
+  ['Modul RTC PCF8563', 'jam yang akurat', 1, 19700],
+  ['TP4056 Type-C + proteksi', 'pengisi baterai', 1, 6500],
+  ['LiPo 503035 500 mAh', 'dengan PCM', 1, 64000],
+  ['MCP1700-3302E', 'regulator 3,3 V hemat', 1, 19900],
   ['Kapasitor, resistor, dioda', '220 µF, 1 µF, 100 nF, 1 MΩ, 100 kΩ, 4,7 kΩ, SS14', 1, 5000],
   ['Tactile 6×6×5 + sakelar geser', '', 1, 4500],
   ['PCB lubang 5×7 cm', 'dipotong untuk tombol & regulator', 1, 4000],
   ['Kabel silikon 30 AWG', '2 m', 1, 8000],
   ['Sekrup M2×6 tapping', '', 3, 3000],
   ['Tali gantungan', '', 1, 6000],
-  ['Cetak casing (jasa)', 'PETG ±25 g', 1, 55000],
+  ['Cetak casing (jasa)', 'PETG ±25 g', 1, 30000],
   ['Kapton, double tape, busa', '', 1, 8000],
 ];
 const rp = n => 'Rp' + n.toLocaleString('id-ID');

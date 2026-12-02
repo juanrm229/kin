@@ -4,7 +4,7 @@
 
 KIN adalah gantungan tas seukuran kerikil pipih (46 × 72 × 19 mm). Di dalamnya ada sebuah kamar kecil dan penghuninya. Layar e-paper menampilkan kamar itu terus-menerus, siang dan malam, tanpa menyedot baterai.
 
-S1 adalah **edisi rakit sendiri**. Semua bahannya modul yang dijual bebas di toko daring Indonesia, dan modal satu unit sekitar **Rp350 ribu** termasuk ongkir.
+S1 adalah **edisi rakit sendiri**. Semua bahannya modul yang dijual bebas di toko daring Indonesia, dan modal satu unit sekitar **Rp345 ribu** sebelum ongkir (±Rp370 ribu dengan ongkir).
 
 ## Masalah yang ingin diselesaikan
 

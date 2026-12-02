@@ -4,6 +4,31 @@ Waktu: ±3–4 jam untuk perakitan pertama, belum termasuk mencetak casing. Ting
 
 Urutan ini sengaja dibuat supaya setiap bagian sudah diuji **sebelum** masuk casing. Kalau ada yang tidak jalan, kamu tahu persis langkah mana yang bermasalah.
 
+## Perlu solder?
+
+**Ya.** Badan KIN cuma 19 mm, jadi kabel jumper dan breadboard tidak muat di dalam casing. Semua sambungan akhirnya harus disolder. Kabar baiknya, hampir semuanya solder lubang (through-hole) yang mudah:
+
+| Pekerjaan | Jumlah | Tingkat |
+|---|---:|---|
+| Solder kabel ke lubang pin modul | ±40 titik | mudah |
+| Tombol, resistor, kapasitor di PCB lubang | ±25 titik | mudah |
+| Lepas LED kecil di modul | 4–6 buah | sedang (bisa juga dicungkil dengan cutter) |
+| Ganti resistor SMD R_PROG di TP4056 ke 4,7 kΩ | 1 buah | **paling sulit** |
+
+### Alat minimal (±Rp100–150 ribu kalau belum punya)
+
+- Solder 40–60 W dengan mata lancip, lebih baik yang suhunya bisa diatur
+- Timah 0,6–0,8 mm dan flux pasta
+- Multimeter digital, **wajib** untuk mengecek tegangan sebelum baterai disambung
+- Pinset, tang potong kecil, dan penyedot timah atau kawat pelepas timah
+
+### Belum pernah menyolder?
+
+1. **Latihan dulu** di sisa PCB lubang: solder 20 titik sampai hasilnya mengilap dan berbentuk kerucut kecil, bukan bola kusam.
+2. **Uji dulu tanpa solder.** Langkah 3 di bawah bisa memakai kabel jumper dupont dan header yang ikut dalam kemasan modul. Kamu bisa melihat KIN hidup di layar sebelum menyolder apa pun secara permanen.
+3. **Minta bantuan untuk resistor SMD.** Tukang servis HP atau toko elektronik biasanya mau mengganti satu resistor SMD dengan ongkos kecil. Bawa TP4056 dan resistor 4,7 kΩ ukuran 0603 atau 0805. Langkah ini jangan dilewati, karena tanpa itu baterai 500 mAh diisi 1 A, dua kali batas amannya.
+4. **Pakai kabel silikon**, bukan kabel kaku. Kabel silikon tidak meleleh kena solder dan mudah dilipat di dalam casing.
+
 ## 0. Persiapan
 
 - Baca [11-keselamatan.md](11-keselamatan.md) dulu, terutama bagian baterai LiPo.

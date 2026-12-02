@@ -46,17 +46,17 @@ Kalau repo ini dipasang di GitHub Pages (workflow `pages.yml`), simulator langsu
 
 ## Daftar belanja singkat
 
-| Komponen | Perkiraan |
+| Komponen | Harga |
 |---|---:|
-| ESP32-C3 SuperMini | Rp32.000 |
-| E-paper 1,54" 200×200 SSD1681 | Rp110.000 |
-| ADXL345 + PCF8563 | Rp37.000 |
-| TP4056 + LiPo 500 mAh + MCP1700 | Rp40.000 |
-| Tombol, sakelar, pasif, PCB lubang, kabel, sekrup, tali | Rp38.500 |
-| Cetak casing PETG (jasa) | Rp55.000 |
-| **Total** | **±Rp312.500** |
+| ESP32-C3 SuperMini | Rp21.000 |
+| E-paper 1,54" 200×200 SSD1681 | Rp121.000 |
+| ADXL345 + PCF8563 | Rp44.200 |
+| TP4056 + LiPo 500 mAh + MCP1700 | Rp90.400 |
+| Tombol, sakelar, pasif, PCB lubang, kabel, sekrup, tali, kapton | Rp38.500 |
+| Cetak casing PETG (jasa) | Rp30.000 |
+| **Total (sebelum ongkir)** | **±Rp345.100** |
 
-Rincian lengkap dengan kata kunci pencarian: [docs/02-daftar-belanja.md](docs/02-daftar-belanja.md) · CSV: [hardware/bom/bom.csv](hardware/bom/bom.csv)
+Harga komponen utama dicek di Tokopedia pada 2 Desember 2026. Link toko, rincian, dan kata kunci pencarian: [docs/02-daftar-belanja.md](docs/02-daftar-belanja.md) · CSV: [hardware/bom/bom.csv](hardware/bom/bom.csv)
 
 ## Merakit
 
@@ -66,6 +66,8 @@ Rincian lengkap dengan kata kunci pencarian: [docs/02-daftar-belanja.md](docs/02
 4. Solder sesuai [peta pin](docs/04-pengawatan.md), lalu uji di meja
 5. Masukkan ke casing
 6. Setel jam di Meja KIN
+
+Perlu solder: **ya**, ±70 titik yang kebanyakan through-hole dan mudah. Satu resistor SMD di TP4056 adalah bagian tersulit, dan bisa minta tolong tukang servis HP. Lihat [Perlu solder?](docs/03-perakitan.md#perlu-solder)
 
 Panduan lengkap: [docs/03-perakitan.md](docs/03-perakitan.md)
 
