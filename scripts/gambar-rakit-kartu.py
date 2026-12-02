@@ -102,50 +102,56 @@ def legend(s, x, y, nets, cols=5, colw=170):
 
 
 # ------------------------------------------------------------------ layout (mm, back view)
-TRAY = (-47.4, -28.4, 47.4, 28.4)
-BODY = (-49, -30, 49, 30)
+TRAY = (-47.4, -31.4, 47.4, 31.4)
+BODY = (-49, -33, 49, 33)
 
+# Copied from the LAYOUT lines that `openscad hardware/case/kin_kartu.scad` prints (already mirrored).
 BOXES = {  # name: (x0, y0, x1, y1, render colour, label)
-    "epd": (13.8, -24, 46.8, 24, "#e6e6e6", "E-paper (belakang papan)"),
-    "esp": (-6.5, 5.6, 11.5, 28.1, "#2b2b2b", "ESP32-C3"),
-    "tp": (-14, -12.8, 12, 4.2, "#3366cc", "TP4056"),
-    "rtc": (-40, -9, -18, 4, "#22aa66", "PCF8563"),
-    "acc": (-41.5, -27.75, -21.5, -12.25, "#aa3333", "ADXL345"),
-    "bat": (-40.5, 4.4, -10.5, 24.4, "#cc8844", "LiPo 502030"),
-    "sw": (-47.4, 6.4, -43.8, 15, "#999999", ""),
+    "epd": (13.8, -18.4, 46.8, 29.6, "#e6e6e6", "E-paper (belakang papan)"),
+    "esp": (-6.1, 8.58, 11.9, 31.1, "#2b2b2b", "ESP32-C3"),
+    "tp": (-18.6, -29.62, 10.4, -12.12, "#3366cc", "TP4056"),
+    "rtc": (-31.1, -10.62, 11.9, 7.38, "#22aa66", "PCF8563 (papan panjang)"),
+    "acc": (-40.1, -29.62, -19.6, -13.62, "#aa3333", "ADXL345"),
+    "bat": (-39.1, 10.1, -7.1, 31.1, "#cc8844", "LiPo 502030"),
+    "sw": (-47.2, 5.7, -43.6, 14.3, "#999999", ""),
 }
-BUTTONS = {"A": 5, "B": -6, "C": -17}
-BTN_Y = -19
+BUTTONS = {"A": 42.3, "B": 30.3, "C": 18.3}
+BTN_Y = -25
+RES = {b: (x - 7.3, -28.5, x - 4.7, -21.5) for b, x in BUTTONS.items()}   # 100k pull-ups, laid flat
 ZONES = {
-    "Z1": (-18, -9, -14.2, 4, "MCP1700 + 2 x 1 µF"),
-    "Z2": (-47, -12, -41.8, -4.3, "elko 220 µF"),
-    "Z3": (-43.4, 5, -40.8, 16, "1M + 1M + 100 nF"),
-    "Z4": (-10.2, 12, -6.8, 22, "SS14"),
+    "Z1": (-39.9, -10.62, -32.1, -1.62, "MCP1700 + 2 x 1 µF"),
+    "Z2": (-47, -20.1, -41.4, -4.3, "elko 220 µF"),
+    "Z3": (-39.9, -0.62, -32.1, 7.38, "1M + 1M + 100 nF"),
+    "Z4": (-47, 15.1, -40.1, 20.1, "SS14"),
 }
+SCREWS = (-44.2, 23)
+PEGS = (43.5, 31.5)
+RAIL = (12.4, -12.4, 13.6, 23.6)
+USB_X = 2.9
 
 P = {}
 for i, n in enumerate(["5V", "GND", "3V3", "4", "3", "2", "1", "0"]):
-    P[f"esp.{n}"] = (-5.2, 24.4 - 2.54 * i)
+    P[f"esp.{n}"] = (-4.8, 27.4 - 2.54 * i)
 for i, n in enumerate(["5", "6", "7", "8", "9", "10", "20", "21"]):
-    P[f"esp.{n}"] = (10.2, 24.4 - 2.54 * i)
+    P[f"esp.{n}"] = (10.6, 27.4 - 2.54 * i)
 for i, n in enumerate(["VCC", "GND", "SDA", "SCL", "CS", "DC", "RES", "BUSY"]):
-    P[f"epd.{n}"] = (21.4 + 2.54 * i, -21.6)
-P.update({"tp.OUT+": (-13, 3), "tp.B+": (-13, -2.3), "tp.B-": (-13, -6.6), "tp.OUT-": (-13, -11.6),
-          "tp.IN+": (10.8, 3), "tp.IN-": (10.8, -11.6)})
+    P[f"epd.{n}"] = (21.4 + 2.54 * i, -16.0)
+P.update({"tp.OUT+": (-17.6, -13.6), "tp.B+": (-17.6, -18.9), "tp.B-": (-17.6, -23.2), "tp.OUT-": (-17.6, -28.2),
+          "tp.IN+": (8.2, -13.6), "tp.IN-": (8.2, -28.2)})
 for i, n in enumerate(["VCC", "GND", "SDA", "SCL", "INT"]):
-    P[f"rtc.{n}"] = (-19.3, 1.9 - 2.54 * i)
+    P[f"rtc.{n}"] = (10.6, 3.46 - 2.54 * i)
 for i, n in enumerate(["GND", "VCC", "CS", "INT1", "INT2", "SDO", "SDA", "SCL"]):
-    P[f"acc.{n}"] = (-40.4 + 2.54 * i, -13.6)
-P.update({"sw.1": (-43.2, 12.7), "sw.2": (-43.2, 10.7), "sw.3": (-43.2, 8.7)})
+    P[f"acc.{n}"] = (-38.7 + 2.54 * i, -14.97)
+P.update({"sw.1": (-43.0, 12.0), "sw.2": (-43.0, 10.0), "sw.3": (-43.0, 8.0)})
 for b, x in BUTTONS.items():
-    P[f"{b}.sig"] = (x + 3.25, BTN_Y + 2.25)
-    P[f"{b}.gnd"] = (x + 3.25, BTN_Y - 2.25)
-    P[f"{b}.pu"] = (x + 3.25, BTN_Y + 4.9)   # top leg of the 100k pull-up
-P.update({"mcp.GND": (-17.2, -5), "mcp.VIN": (-16, -5), "mcp.VOUT": (-14.8, -5),
-          "elko.+": (-42.2, -6), "elko.-": (-42.2, -10.5),
-          "div.top": (-42.1, 15), "div.mid": (-42.1, 10.5), "div.bot": (-42.1, 6),
-          "d.A": (-8.5, 20.5), "d.K": (-8.5, 13.5),
-          "bat.+": (-11.5, 7.5), "bat.-": (-11.5, 5.5)})
+    P[f"{b}.sig"] = (x - 3.25, BTN_Y + 2.25)   # leg a
+    P[f"{b}.gnd"] = (x + 3.25, BTN_Y - 2.25)   # leg d, diagonal from a
+    P[f"{b}.pu"] = (x - 6, BTN_Y - 3.0)        # far end of the 100k pull-up
+P.update({"mcp.GND": (-37.2, -2.6), "mcp.VIN": (-36, -2.6), "mcp.VOUT": (-34.8, -2.6),
+          "elko.+": (-43.0, -5.4), "elko.-": (-45.4, -5.4),
+          "div.top": (-37.6, 6.6), "div.mid": (-36.0, 0.2), "div.bot": (-34.4, 6.6),
+          "d.A": (-41.0, 17.6), "d.K": (-46.2, 17.6),
+          "bat.+": (-7.9, 13.2), "bat.-": (-7.9, 11.4)})
 
 # (id, from, to, net, group, note)
 WIRES = [
@@ -238,19 +244,20 @@ class Tray:
         s.rect(a, b, (BODY[2] - BODY[0]) * k, (BODY[3] - BODY[1]) * k, "#efece4", "#a8a294", 2, rx=5 * k)
         self.box(*TRAY, fill="#f6f4ee", stroke="#c9c3b5", sw=1.2, rx=3.4 * k)
         # bosses, ring, pegs, rails, usb opening
-        for y in (20, -20):
-            x, yy = self.p(-44.2, y)
+        for y in (SCREWS[1], -SCREWS[1]):
+            x, yy = self.p(SCREWS[0], y)
             s.circle(x, yy, 2.3 * k, "#e2ddd1", "#a8a294")
             s.circle(x, yy, 0.85 * k, "#fff", "#a8a294", 1)
-        x, yy = self.p(-44.2, 0)
+        x, yy = self.p(SCREWS[0], 0)
         s.circle(x, yy, 3.7 * k, "#e2ddd1", "#a8a294")
         s.circle(x, yy, 2.1 * k, "#fff", "#a8a294", 1)
-        for y in (28.3 - 0.5, -28.3 + 0.5):
-            x, yy = self.p(45.5, y)
-            s.circle(x, yy, 1.9 * k, "#e2ddd1", "#a8a294", 1)
-        for x0 in (12.4, 47.2):
-            self.box(x0, -18, x0 + 1.2 - (0.6 if x0 > 40 else 0), 18, fill="#d6d0c2")
-        self.box(-2.3, 28.4, 7.3, 30, fill="#fff", stroke="#a8a294", sw=1)
+        for y in (PEGS[1], -PEGS[1]):
+            x, yy = self.p(PEGS[0], y)
+            s.circle(x, yy, 1.55 * k, "#e2ddd1", "#a8a294", 1)
+            s.circle(x, yy, 0.75 * k, "#fff", "#a8a294", 1)
+        self.box(*RAIL, fill="#d6d0c2")
+        self.box(47.0, RAIL[1], TRAY[2], RAIL[3], fill="#d6d0c2")
+        self.box(USB_X - 4.8, TRAY[3], USB_X + 4.8, BODY[3], fill="#fff", stroke="#a8a294", sw=1)
         # modules
         for n, (x0, y0, x1, y1, col, lab) in BOXES.items():
             fill = col
@@ -261,8 +268,8 @@ class Tray:
                 ty = (b + d) / 2 + 5 if n not in ("esp", "epd") else b + 22
                 s.text((a + c) / 2, ty, lab, 13, "#fff" if dark else INK, 700, "middle",
                        extra=f'opacity="{max(op, 0.6)}"')
-        x, yy = self.p(2.5, 28.1)
-        s.rect(x - 4.5 * k, yy - 1 * k, 9 * k, 6.2 * k, "#9aa0a6", "#555", 1, rx=1.5 * k, extra=f'opacity="{op}"')
+        self.box(USB_X - 4.47, TRAY[3] - 7.35, USB_X + 4.47, TRAY[3], fill="#9aa0a6", stroke="#555", sw=1, rx=1.5 * k,
+                 extra=f'opacity="{op}"')
         for b_, x in BUTTONS.items():
             a, bb, c, d = self.box(x - 4.15, BTN_Y - 4.15, x + 4.15, BTN_Y + 4.15, fill="#e2ddd1", stroke="#a8a294", sw=1)
             self.box(x - 3, BTN_Y - 3, x + 3, BTN_Y + 3, fill="#333", stroke="#111", sw=1, rx=2,
@@ -270,6 +277,8 @@ class Tray:
             cx, cy = self.p(x, BTN_Y)
             s.circle(cx, cy, 1.7 * k, "#555", "none", extra=f'opacity="{op}"')
             s.text(cx, cy + 5, b_, 14, "#fff", 700, "middle")
+        for r in RES.values():
+            self.box(*r, fill="#e9d8a6", stroke="#8a6d1f", sw=1, rx=1.2 * k, extra=f'opacity="{max(op, 0.6)}"')
         if zones:
             for z, (x0, y0, x1, y1, lab) in ZONES.items():
                 self.box(x0, y0, x1, y1, fill="#fff3bf", stroke="#e67700", sw=1.4,
@@ -319,7 +328,7 @@ class Tray:
 
 # ------------------------------------------------------------------ sheets
 def sheet_layout():
-    s = Svg(1240, 920, "Tata letak di baki",
+    s = Svg(1240, 990, "Tata letak di baki",
             "Dilihat dari belakang, tutup dibuka. Skala 1:1 dalam milimeter (1 mm = 11 px). Zona kuning = tempat komponen kecil.")
     t = Tray(s, 70, 110, 11)
     t.draw(zones=True)
@@ -330,20 +339,20 @@ def sheet_layout():
     s.text((a + c) / 2, b + 40, "98 mm", 14, MUTED, anchor="middle")
     _, top = t.p(BODY[2], BODY[3])
     s.line(c + 22, top, c + 22, b, MUTED, 1)
-    s.text(c + 30, (top + b) / 2, "60 mm", 14, MUTED)
-    x, y = t.p(2.5, 30)
+    s.text(c + 30, (top + b) / 2, "66 mm", 14, MUTED)
+    x, y = t.p(USB_X, BODY[3])
     s.text(x, y - 8, "lubang USB-C (dinding atas)", 13, MUTED, anchor="middle")
-    x, y = t.p(-49, 10.7)
+    x, y = t.p(-49, 10)
     s.text(x - 6, y + 4, "sakelar", 13, MUTED, anchor="end")
-    x, y = t.p(-49, 20)
+    x, y = t.p(-49, SCREWS[1])
     s.text(x - 6, y + 4, "sekrup", 13, MUTED, anchor="end")
     x, y = t.p(-49, 0)
     s.text(x - 6, y + 4, "ring", 13, MUTED, anchor="end")
-    x, y = t.p(49, 27.8)
+    x, y = t.p(49, PEGS[1])
     s.text(x + 6, y + 4, "pasak", 13, MUTED)
     # zone legend
-    y = 885
-    s.text(70, y - 26, "Zona komponen kecil", 15, weight=700)
+    y = 950
+    s.text(70, y - 26, "Zona komponen kecil (kotak cokelat muda di samping tombol: resistor 100 kΩ, direbahkan)", 15, weight=700)
     for i, (z, (*_, lab)) in enumerate(ZONES.items()):
         x = 70 + i * 290
         s.rect(x, y - 12, 34, 20, "#fff3bf", "#e67700", 1.4, rx=3, extra='stroke-dasharray="5 3"')
@@ -356,7 +365,7 @@ def sheet_wiring(group):
     names = {1: "kabel-1-daya.svg", 2: "kabel-2-sensor-tombol.svg", 3: "kabel-3-layar.svg"}
     ws = [w for w in WIRES if w[4] == group]
     nets = sorted({w[3] for w in ws}, key=list(NET).index)
-    s = Svg(1240, 1010, f"Kabel {group} dari 3: {GROUPS[group]}",
+    s = Svg(1240, 1076, f"Kabel {group} dari 3: {GROUPS[group]}",
             "Dilihat dari belakang. Lengkung hanya untuk kejelasan: rutekan kabel rata di dasar baki dan potong pas.")
     t = Tray(s, 70, 100, 11)
     t.draw(faded=True, zones=True, labels=True)
@@ -375,17 +384,18 @@ def sheet_wiring(group):
             s.path(f"M{x1:.1f},{y1:.1f} Q{(x1 + x2) / 2:.1f},{y1 - 16:.1f} {x2:.1f},{y2:.1f}", NET[net][0], 2.4)
             t.pin(a, net)
         for b_, x in BUTTONS.items():
-            (x1, y1), (x2, y2) = t.p(*P[f"{b_}.sig"]), t.p(*P[f"{b_}.pu"])
-            s.rect(x1 - 4, y2, 8, y1 - y2, "#e9d8a6", "#8a6d1f", 1, rx=3)
-            s.text(x1 + 9, (y1 + y2) / 2 + 4, "100k", 11, "#8a6d1f", 700)
+            (x1, y1), (x2, y2) = t.p(x - 6, RES[b_][3]), t.p(*P[f"{b_}.sig"])
+            s.path(f"M{x1:.1f},{y1:.1f} L{x1:.1f},{y2:.1f} L{x2:.1f},{y2:.1f}", "#8a6d1f", 2.4)
+            x3, y3 = t.p(x - 6, BTN_Y + 0.6)
+            s.text(x3 + 4, y3, "100k", 10, "#8a6d1f", 700, "middle", extra=f'transform="rotate(-90 {x3 + 4:.1f} {y3:.1f})"')
     if group == 1:
-        x, y = t.p(*P["d.A"])
-        x2, y2 = t.p(*P["d.K"])
-        s.rect(x - 7, y, 14, y2 - y, "#3b3b3b", "#111", 1, rx=2)
-        s.rect(x - 7, y2 - 7, 14, 5, "#ddd")
-        for a, b in (("div.top", "div.mid"), ("div.mid", "div.bot")):
-            (x1, y1), (x2, y2) = t.p(*P[a]), t.p(*P[b])
-            s.rect(x1 - 4, y1 + 5, 8, y2 - y1 - 10, "#e9d8a6", "#8a6d1f", 1, rx=3)
+        (x, y), (x2, _) = t.p(*P["d.A"]), t.p(*P["d.K"])
+        s.rect(x2 + 4, y - 7, x - x2 - 8, 14, "#3b3b3b", "#111", 1, rx=2)
+        s.rect(x2 + 7, y - 7, 5, 14, "#ddd")   # band = cathode
+        (xt, yt), (xm, ym), (xb, yb) = t.p(*P["div.top"]), t.p(*P["div.mid"]), t.p(*P["div.bot"])
+        for xx, ya in ((xt, yt), (xb, yb)):
+            s.rect(xx - 4, ya + 5, 8, ym - ya - 14, "#e9d8a6", "#8a6d1f", 1, rx=3)
+        s.path(f"M{xt:.1f},{ym - 9:.1f} L{xt:.1f},{ym:.1f} L{xb:.1f},{ym:.1f} L{xb:.1f},{ym - 9:.1f}", "#8a6d1f", 2)
         for k_ in ("div.top", "div.mid", "div.bot", "mcp.GND", "mcp.VIN", "mcp.VOUT", "elko.+", "elko.-"):
             if k_ not in used:
                 t.pin(k_)
@@ -394,10 +404,10 @@ def sheet_wiring(group):
             (x1, y1), (x2, y2) = t.p(*P[k_]), t.p(*P["tp.B+" if k_ == "bat.+" else "tp.B-"])
             s.path(f"M{x1:.1f},{y1:.1f} C{x1:.1f},{y1 + 30:.1f} {x2 - 20:.1f},{y2:.1f} {x2:.1f},{y2:.1f}", col, 3)
             t.pin("tp.B+" if k_ == "bat.+" else "tp.B-", "3V3" if k_ == "bat.+" else "GND")
-        x, y = t.p(-12, 22)
+        x, y = t.p(-9, 16)
         s.text(x, y, "kabel LiPo ke B+ / B−", 12, MUTED, anchor="end")
     # table under the drawing
-    y0 = 100 + 60 * 11 + 34
+    y0 = 100 + (BODY[3] - BODY[1]) * 11 + 34
     legend(s, 70, y0, nets, cols=6, colw=180)
     y = y0 + 40
     colw = 370
@@ -521,9 +531,8 @@ def sheet_epaper():
     s.save("epaper.svg")
 
 
-def sheet_small_module(name, title, sub, size, col, pins, extras, note_items, fname, row="top"):
+def sheet_small_module(name, title, sub, size, col, pins, extras, note_items, fname, row="top", k=16):
     s = Svg(1240, 640, title, sub)
-    k = 16
     w, h = size
     x0, y0 = 120, 140
     pcb(s, x0, y0, w, h, col, k)
@@ -571,10 +580,10 @@ def sheet_small_module(name, title, sub, size, col, pins, extras, note_items, fn
 
 
 def sheet_tp4056():
-    s = Svg(1240, 700, "TP4056 Type-C dengan proteksi (DW01)", "Pengisi baterai, 26 × 17 mm. Ujung USB-C ke kanan, ujung baterai ke kiri (sesuai posisi di baki).")
+    s = Svg(1240, 700, "TP4056 Type-C dengan proteksi (DW01)", "Pengisi baterai, ±28 × 17 mm (29 mm dengan USB-C). Ujung USB-C ke kanan, ujung baterai ke kiri (sesuai posisi di baki).")
     k = 18
     x0, y0 = 90, 140
-    w, h = 26, 17
+    w, h = 28, 17
     pcb(s, x0, y0, w, h, "#1f4fae", k)
     s.rect(x0 + (w - 6.8) * k, y0 + 4.6 * k, 7.4 * k, 8.8 * k, "#b9bec4", "#555", 1.5, rx=1.2 * k)
     s.text(x0 + (w - 3.1) * k, y0 + 9.2 * k, "USB-C", 11, "#444", anchor="middle",
@@ -709,9 +718,10 @@ def sheet_power():
 
 
 def sheet_buttons():
-    s = Svg(1240, 700, "Tombol: tactile 6 × 6 × 4,3 mm", "Tanpa papan tombol. Kaki dipotong pendek, kabel dan pull-up disolder langsung di kaki.")
+    s = Svg(1240, 780, "Tombol: tactile 6 × 6 × 4,3 mm",
+            "Tanpa papan tombol. Kaki ditekuk rata, kabel disolder langsung di kaki, pull-up 100 kΩ rebah di samping soket.")
     k = 26
-    x0, y0 = 120, 160
+    x0, y0 = 110, 170
     s.rect(x0, y0, 6 * k, 6 * k, "#2b2b2b", "#111", 2, rx=6)
     s.circle(x0 + 3 * k, y0 + 3 * k, 1.75 * k, "#5a5a5a", "#111", 2)
     legs = {(-1, -1): "a", (1, -1): "b", (-1, 1): "c", (1, 1): "d"}
@@ -723,32 +733,61 @@ def sheet_buttons():
     s.path(f"M{x0 - 1.6 * k},{y0 + 0.75 * k} C{x0 + 3 * k},{y0 - 1.4 * k} {x0 + 3 * k},{y0 - 1.4 * k} {x0 + 7.6 * k},{y0 + 0.75 * k}",
            "#2f9e44", 2.5, extra='stroke-dasharray="6 4"')
     s.text(x0 + 3 * k, y0 - 1.1 * k, "a dan b selalu tersambung", 13, "#2f9e44", 700, "middle")
-    s.text(x0 + 3 * k, y0 + 8.4 * k, "Tombol dilihat dari belakang (kaki ke samping).", 13, MUTED, anchor="middle")
+    s.text(x0 + 3 * k, y0 + 8.4 * k, "Tombol dilihat dari belakang.", 13, MUTED, anchor="middle")
     s.text(x0 + 3 * k, y0 + 9.1 * k, "Saat ditekan: a/b tersambung ke c/d.", 13, MUTED, anchor="middle")
-    s.text(x0 + 3 * k, y0 + 9.8 * k, "Pakai dua kaki di sisi yang sama: b (sinyal) dan d (GND).", 13, MUTED, anchor="middle")
-    # side view with cut legs and pull-up
-    x1, y1 = 560, 210
-    s.text(x1, y1 - 70, "Satu tombol setelah disolder (tampak samping)", 15, weight=700)
-    s.rect(x1, y1 + 40, 160, 90, "#2b2b2b", "#111", 2, rx=6)
-    s.rect(x1 + 50, y1 + 130, 60, 22, "#5a5a5a", "#111", 1.5, rx=4)
-    s.text(x1 + 80, y1 + 175, "tombol menghadap pelat depan", 12, MUTED, anchor="middle")
-    for yy, lab, net in ((y1 + 58, "b: sinyal", "BTN"), (y1 + 108, "d: GND", "GND")):
-        s.rect(x1 + 160, yy - 4, 24, 8, "#c9ccd1", "#666", 1)
-        s.circle(x1 + 188, yy, 7, "#bfc5cc", "#777", 1)
-        s.path(f"M{x1 + 194},{yy} C{x1 + 260},{yy} {x1 + 280},{yy + (-30 if net == 'BTN' else 30)} {x1 + 360},{yy + (-30 if net == 'BTN' else 30)}",
-               NET[net][0], 4)
-        s.text(x1 + 370, yy + (-25 if net == "BTN" else 35), lab + (" → GPIO" if net == "BTN" else " → tombol berikutnya"), 13, NET[net][0], 700)
-    s.rect(x1 + 182, y1 - 6, 12, 60, "#e9d8a6", "#8a6d1f", 1.2, rx=5)
-    s.text(x1 + 200, y1 + 28, "100 kΩ", 13, "#8a6d1f", 700)
-    s.line(x1 + 188, y1 - 6, x1 + 188, y1 - 26, NET["3V3"][0], 4)
-    s.line(x1 + 120, y1 - 26, x1 + 360, y1 - 26, NET["3V3"][0], 4)
-    s.text(x1 + 370, y1 - 21, "rel 3V3 (T7–T9)", 13, NET["3V3"][0], 700)
-    s.text(x1 + 172, y1 + 82, "±1 mm", 12, MUTED, anchor="middle")
-    notes(s, 120, 500, [
-        "Sebelum dipotong: cek dengan multimeter bahwa kaki b dan d tersambung hanya saat tombol ditekan. Ada tactile yang susunan kakinya lain.",
-        "Potong kaki a dan c rata dengan badan. Potong b dan d sampai sisa ±1 mm, lalu beri timah.",
-        "Solder resistor 100 kΩ berdiri di kaki b, kakinya dipotong pendek. Ujung atasnya disambung ke rel 3V3.",
-        "Solder kabel dan resistor ke tombol di luar casing, baru masukkan ke soket. Panas solder bisa melelehkan soket PETG.",
+    s.text(x0 + 3 * k, y0 + 9.8 * k, "Pakai dua kaki diagonal: a (sinyal) dan d (GND).", 13, MUTED, anchor="middle")
+
+    # cross-section through one button, front face at the top
+    cx, fy, q = 640, 190, 26
+    X = lambda x: cx + x * q
+    Z = lambda z: fy + z * q
+    s.text(X(-8), fy - 60, "Penampang satu tombol (diperbesar, 1 mm = 26 px)", 15, weight=700)
+    case, edge = "#e8e6df", "#a8a294"
+    for a, b in ((-8, -2.6), (2.6, 8)):
+        s.rect(X(a), Z(0), (b - a) * q, 1.2 * q, case, edge, 1)
+    for sgn in (-1, 1):
+        a, b = sorted((sgn * 3.15, sgn * 4.15))
+        s.rect(X(a), Z(2.7), (b - a) * q, 2.2 * q, case, edge, 1)
+        a, b = sorted((sgn * 3.8, sgn * 4.15))
+        s.rect(X(a), Z(1.2), (b - a) * q, 1.5 * q, case, edge, 1)
+    s.rect(X(-2.4), Z(-0.8), 4.8 * q, 2.0 * q, "#555", "#222", 1, rx=4)
+    s.rect(X(-3.5), Z(1.2), 7.0 * q, 0.6 * q, "#555", "#222", 1)
+    s.rect(X(-1.75), Z(1.9), 3.5 * q, 0.8 * q, "#6a6a6a", "#222", 1)
+    s.rect(X(-3), Z(2.7), 6 * q, 3.5 * q, "#2b2b2b", "#111", 1.5, rx=3)
+    for sgn in (-1, 1):
+        s.path(f"M{X(sgn * 3)},{Z(5.9)} L{X(sgn * 3.4)},{Z(6.35)} L{X(sgn * 5.6)},{Z(6.35)}", "#9aa0a6", 4)
+        s.circle(X(sgn * 5.0), Z(6.6), 0.4 * q, "#c0c4c8", "#777", 1)
+    s.path(f"M{X(5.0)},{Z(6.8)} C{X(6)},{Z(6.9)} {X(7)},{Z(6.9)} {X(8)},{Z(6.9)}", NET["GND"][0], 4)
+    s.path(f"M{X(-5.0)},{Z(6.8)} C{X(-6)},{Z(6.9)} {X(-7)},{Z(6.9)} {X(-8)},{Z(6.9)}", NET["BTN"][0], 4)
+    # pull-up lying on the floor beside the socket, its lead up to leg a
+    s.circle(X(-6), Z(2.45), 1.25 * q, "#e9d8a6", "#8a6d1f", 1.2)
+    s.path(f"M{X(-6)},{Z(3.7)} L{X(-6)},{Z(6.35)} L{X(-5.4)},{Z(6.35)}", "#8a6d1f", 2.2)
+    s.rect(X(-1.5), Z(6.3), 3 * q, 1.1 * q, "#cfcabe", edge, 1)
+    s.rect(X(-8), Z(7.4), 16 * q, 0.8 * q, "#cfcabe", edge, 1)
+    labels = [
+        (2.4, -0.4, "tutup tombol, menonjol 0,8 mm"),
+        (5, 0.6, "pelat depan 1,2 mm"),
+        (3.0, 1.5, "flens tutup tombol 0,6 mm"),
+        (0, 2.3, "celah 0,1 mm: tombol tidak tertekan sendiri"),
+        (2.5, 4.4, "badan tactile, duduk di bibir soket"),
+        (5.6, 6.35, "kaki ditekuk rata + kabel (≤1 mm)"),
+        (1.0, 6.85, "bantalan tutup baki menahan tombol"),
+        (6.5, 7.8, "tutup baki 0,8 mm"),
+    ]
+    lx = X(8) + 40
+    for i, (fx, fz, text) in enumerate(labels):
+        ly = fy - 20 + i * 30
+        s.line(X(fx), Z(fz), lx - 6, ly - 4, MUTED, 1)
+        s.circle(X(fx), Z(fz), 2.5, MUTED)
+        s.text(lx, ly, text, 13, INK)
+    s.text(X(-6), Z(8.2) + 34, "resistor 100 kΩ rebah", 13, "#8a6d1f", 700, "middle")
+    s.text(X(-6), Z(8.2) + 52, "di lantai baki", 13, "#8a6d1f", 700, "middle")
+    notes(s, 110, 560, [
+        "Sebelum dipotong: cek dengan multimeter bahwa kaki a dan d tersambung hanya saat tombol ditekan. Ada tactile yang susunan kakinya lain.",
+        "Potong kaki b dan c rata dengan badan. Tekuk kaki a dan d rata ke samping, potong sisa ±2 mm, beri timah.",
+        "Solder resistor 100 kΩ (1/4 W, badan ≤2,5 mm) ke kaki a, lalu tekuk sehingga badannya rebah di lantai baki di celah ke tombol berikutnya (lihat tata letak).",
+        "Tengah punggung tombol harus bebas: di situ bantalan tutup baki menahan tombol saat ditekan. Kabel lewat di pinggir.",
+        "Solder kabel dan resistor di luar casing, baru masukkan tombol ke soket. Panas solder bisa melelehkan soket PETG.",
     ], 120, 14)
     s.save("tombol.svg")
 
@@ -783,13 +822,13 @@ def sheet_parts():
             board(cx, cy, 33, 48, "#222", pins=8),
             s.rect(cx - 15.9 * k, cy - 23 * k, 31.8 * k, 37.3 * k, "#f1f1ec", "#999", 1))),
         (3, "GY-291 ADXL345", "20 × 15,5 mm · Rp24.500", lambda cx, cy: board(cx, cy, 20, 15.5, "#5b3f8c", ((8, 6, 3, 3),), 8, "t")),
-        (4, "RTC PCF8563", "±22 × 13 mm · Rp19.700", lambda cx, cy: (
-            board(cx, cy, 22, 13, "#1d5fa8", ((4, 4, 4, 4),)),
-            s.circle(cx + 4 * k, cy, 5.5 * k, "#d0d4d9", "#c92a2a", 1.5, extra='stroke-dasharray="4 3"'))),
-        (5, "TP4056 Type-C + proteksi", "26 × 17 mm · Rp6.500", lambda cx, cy: (
-            board(cx, cy, 26, 17, "#1f4fae", ((11, 5.6, 4.8, 4), (5, 4.2, 3, 3), (5, 9.6, 3.4, 3))),
+        (4, "RTC PCF8563", "±43 × 18 mm · Rp19.700", lambda cx, cy: (
+            board(cx, cy, 43, 18, "#1d5fa8", ((29, 6.5, 4, 4),)),
+            s.circle(cx - 12 * k, cy, 7.5 * k, "#d0d4d9", "#c92a2a", 1.5, extra='stroke-dasharray="4 3"'))),
+        (5, "TP4056 Type-C + proteksi", "±28 × 17 mm · Rp6.500", lambda cx, cy: (
+            board(cx, cy, 28, 17, "#1f4fae", ((11, 5.6, 4.8, 4), (5, 4.2, 3, 3), (5, 9.6, 3.4, 3))),
             s.rect(cx + 6.6 * k, cy - 4.4 * k, 7.4 * k, 8.8 * k, "#b9bec4", "#555", 1, rx=4))),
-        (6, "LiPo 502030 250 mAh", "30 × 20 × 5 mm · Rp20.000", lambda cx, cy: (
+        (6, "LiPo 502030 250 mAh", "maks 32 × 21 × 5,2 mm · Rp20.000", lambda cx, cy: (
             s.rect(cx - 15 * k, cy - 10 * k, 30 * k, 20 * k, "#c9ccd1", "#777", 1.2, rx=4),
             s.rect(cx + 10 * k, cy - 10 * k, 5 * k, 20 * k, "#e7d27c", "#777", 1),
             s.text(cx - 2.5 * k, cy + 4, "3,7 V 250 mAh", 11, MUTED, anchor="middle"),
@@ -808,7 +847,7 @@ def sheet_parts():
         (9, "Tactile 6×6×4,3 (×3)", "6 × 6 × 4,3 mm · Rp300/buah", lambda cx, cy: [(
             s.rect(cx + i * 45 - 15 - 45, cy - 15, 30, 30, "#2b2b2b", "#111", 1, rx=3),
             s.circle(cx + i * 45 - 45, cy, 8.5, "#5a5a5a")) for i in range(3)]),
-        (10, "Sakelar geser SS12D00", "8,6 × 3,6 mm · Rp400", lambda cx, cy: (
+        (10, "Sakelar geser SS12D00G3", "8,6 × 3,6 mm, tuas 3 mm · Rp400", lambda cx, cy: (
             s.rect(cx - 4.3 * k, cy - 1.8 * k, 8.6 * k, 3.6 * k, "#c0c4c8", "#555", 1, rx=2),
             s.rect(cx - 1.5 * k, cy - 3.6 * k, 2.5 * k, 1.8 * k, "#555"),
             [s.line(cx + (i - 1) * 2 * k, cy + 1.8 * k, cx + (i - 1) * 2 * k, cy + 5 * k, "#999", 2) for i in range(3)])),
@@ -821,8 +860,8 @@ def sheet_parts():
         (13, "Ring gantungan kunci", "±25 mm · Rp6.000", lambda cx, cy: (
             s.circle(cx, cy, 12.5 * k * 0.8, "none", "#868e96", 4), s.circle(cx, cy, 12.5 * k * 0.8 - 5, "none", "#ced4da", 2))),
         (14, "Casing cetak PETG", "5 file STL · ±Rp25.000", lambda cx, cy: (
-            s.rect(cx - 49 * k * 0.5, cy - 30 * k * 0.5, 98 * k * 0.5, 60 * k * 0.5, "#e8e6df", "#a8a294", 1.5, rx=8),
-            s.rect(cx - 44 * k * 0.5, cy - 14 * k * 0.5, 14 * k * 0.5, 14 * k * 0.5, "#fff", "#a8a294", 1, rx=3),
+            s.rect(cx - 49 * k * 0.5, cy - 33 * k * 0.5, 98 * k * 0.5, 66 * k * 0.5, "#e8e6df", "#a8a294", 1.5, rx=8),
+            s.rect(cx - 45 * k * 0.5, cy - 28 * k * 0.5, 29 * k * 0.5, 29 * k * 0.5, "#fff", "#a8a294", 1, rx=3),
             s.text(cx, cy + 4, "(skala 1:2)", 11, MUTED, anchor="middle"))),
         (15, "Kapton + double tape tipis", "Rp8.000", lambda cx, cy: (
             s.circle(cx - 45, cy, 30, "#e3a43b", "#b07a1f", 1.5), s.circle(cx - 45, cy, 14, PAPER, "#b07a1f", 1),
@@ -968,15 +1007,16 @@ def main():
          "Tempel modul rata dengan double tape tipis. Kalau goyang, ketukan Soul Link dan Temu tidak terbaca."],
         "adxl345.svg")
     sheet_small_module(
-        "rtc", "Modul RTC PCF8563 (jam)", "±22 × 13 mm. Menjaga jam saat KIN tidur. Bentuk modul berbeda-beda; urutan pin ikuti tulisan di papan.",
-        (22, 13), "#1d5fa8",
-        [(20.7, 1.9 + i * 2.54, n, net, to) for i, (n, net, to) in enumerate([
+        "rtc", "Modul RTC PCF8563 (jam)", "Papan panjang ±43 × 18 mm (Fortuna Jogja). Menjaga jam saat KIN tidur. Urutan pin ikuti tulisan di papan.",
+        (43, 18), "#1d5fa8",
+        [(41.6, 3.9 + i * 2.54, n, net, to) for i, (n, net, to) in enumerate([
             ("VCC", "3V3", "S1, S3"), ("GND", "GND", "S2, S4"), ("SDA", "SDA", "S5, S6"), ("SCL", "SCL", "S7, S8"),
             ("INT", None, "tidak disambung")])],
-        [("chip", 3, 2.4, 4, 3.6, "8563"), ("xtal", 3.5, 8), ("coin", 12, 6.5, 5.6), ("badge", 12, 0.9, "1")],
-        ["Lepas dudukan baterai koin: terlalu tebal untuk baki 5,6 mm. Jam tetap jalan dari LiPo selama sakelar ON.",
+        [("chip", 29, 6.5, 4, 3.6, "8563"), ("xtal", 22, 7.5), ("coin", 9.5, 9, 7.5), ("badge", 9.5, 1.2, "1")],
+        ["Lepas dudukan baterai koin (1): terlalu tebal untuk baki. Jam tetap jalan dari LiPo selama sakelar ON.",
+         "Papan tidak perlu dipotong. Baki dibuat untuk papan sampai 43 × 18 mm. Kalau papanmu lebih besar, ubah pcf_size di kin_kartu.scad: pemeriksaan ukuran memberi tahu kalau tidak muat.",
          "Lepas LED kalau ada. Kristal (silinder perak) jangan ditekan atau dipanaskan lama."],
-        "pcf8563.svg", row="right")
+        "pcf8563.svg", row="right", k=12)
     sheet_tp4056()
     sheet_power()
     sheet_buttons()

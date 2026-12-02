@@ -2,14 +2,14 @@ no,komponen,spesifikasi,jumlah,harga_satuan_idr,subtotal_idr,kata_kunci,catatan
 1,ESP32-C3 SuperMini,"USB-C, 4 MB flash, tanpa header",1,21000,21000,esp32 c3 supermini,Fortuna Jogja Tokopedia 2026-12-02; sama dengan S1
 2,E-paper 1.54 in 200x200 SPI,"SSD1681 (WeAct / Waveshare V2 / GDEY0154D67)",1,121000,121000,weact epaper 1.54,Syalis Tokopedia 2026-12-02; lepas header; kabel langsung
 3,GY-291 ADXL345,akselerometer I2C,1,24500,24500,gy-291 adxl345,Fortuna Jogja Tokopedia 2026-12-02; tanpa header
-4,Modul RTC PCF8563,I2C 0x51,1,19700,19700,pcf8563 module,Fortuna Jogja Tokopedia 2026-12-02; lepas dudukan baterai koin
+4,Modul RTC PCF8563,I2C 0x51,1,19700,19700,pcf8563 module,Fortuna Jogja Tokopedia 2026-12-02; papan panjang +-43x18 mm (casing sudah muat); lepas dudukan baterai koin
 5,TP4056 Type-C + proteksi,6 pin dengan DW01,1,6500,6500,tp4056 type c protection,ApikTronik Tokopedia 2026-12-02; ganti R_PROG ke 10k (120 mA)
 6,LiPo 502030,"250 mAh, dengan PCM, maks 32x21x5.2 mm",1,20000,20000,lipo 502030,Importmurahbagus Tokopedia 2026-12-02; listing tidak menyebut PCM - tanyakan penjual
 7,MCP1700-3302E,"LDO 3.3 V, TO-92",1,19900,19900,mcp1700 3.3v,ELEKTERONG2 Tokopedia 2026-12-02; kaki dipotong pendek
-8,Kapasitor/resistor/dioda,"220uF, 1uF x2, 100nF x2, 1M x2, 100k x3, 10k SMD, Schottky SS14",1,5000,5000,,perkiraan; sama dengan S1 kecuali R_PROG
+8,Kapasitor/resistor/dioda,"220uF, 1uF x2, 100nF x2, 1M x2, 100k x3, 10k SMD, Schottky SS14",1,5000,5000,,perkiraan; sama dengan S1 kecuali R_PROG; resistor 1/4 W badan <=2.5 mm
 9,Tactile 6x6x4.3,4 pin,3,300,900,tactile switch 6x6x4.3,Syalis Tokopedia 2026-12-02; jangan 6x6x5
-10,Sakelar geser SS12D00,SPDT 3 pin,1,400,400,ss12d00,SNW Jaya Tokopedia 2026-12-02
-11,Kabel silikon 30 AWG,per meter,3,4200,12600,kabel silikon 30awg,SAGALAdijual Tokopedia 2026-12-02; semua kabel +-1.85 m
+10,Sakelar geser SS12D00G3,"SPDT 3 pin, tuas 3 mm",1,400,400,ss12d00,SNW Jaya Tokopedia 2026-12-02
+11,Kabel silikon 30 AWG,per meter,3,4200,12600,kabel silikon 30awg,SAGALAdijual Tokopedia 2026-12-02; semua kabel +-2.3 m
 12,Sekrup M2x8 self-tapping,,2,600,1200,sekrup m2x8 tapping,Tamiya Online Shop Tokopedia 2026-12-02
 13,Ring gantungan kunci,kecil,1,6000,6000,ring gantungan kunci,perkiraan
 14,Cetak casing (jasa),"PETG ~20 g, 5 file STL",1,25000,25000,jasa 3d print petg,perkiraan

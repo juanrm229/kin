@@ -13,7 +13,7 @@ Harga dan stok di toko daring cepat berubah. Kalau link di bawah sudah habis, pa
 | 1 | ESP32-C3 SuperMini | 1 | Rp21.000 | `esp32 c3 supermini` | Pilih yang USB-C dan 4 MB flash. Ada versi dengan header terpasang. Pilih yang **belum disolder**. |
 | 2 | E-paper 1,54 in 200×200 SPI | 1 | Rp121.000 | `weact epaper 1.54`, `e-paper 1.54 200x200 ssd1681` | Harus controller **SSD1681** (WeAct, Waveshare V2, GDEY0154D67). Hindari versi lama IL3829/GDEP015OC1 dan versi tiga warna (merah/kuning), karena refresh-nya 15 detik. |
 | 3 | GY-291 ADXL345 | 1 | Rp24.500 | `gy-291 adxl345` | Sensor gerak dan ketukan. |
-| 4 | Modul RTC PCF8563 | 1 | Rp19.700 | `pcf8563 module`, `rtc pcf8563` | Ambil yang kecil (±22 × 12 mm). Kalau ada dudukan baterai koin, boleh dilepas karena KIN menyuplai dari LiPo. |
+| 4 | Modul RTC PCF8563 | 1 | Rp19.700 | `pcf8563 module`, `rtc pcf8563` | Untuk S1 ambil yang kecil (±22 × 12 mm). KIN Kartu muat papan panjang sampai 43 × 18 mm. Kalau ada dudukan baterai koin, boleh dilepas karena KIN menyuplai dari LiPo. |
 | 5 | TP4056 Type-C dengan proteksi | 1 | Rp6.500 | `tp4056 type c protection` | Versi 6 pin (IN+, IN−, B+, B−, OUT+, OUT−) dengan chip DW01. |
 | 6 | LiPo 503035 500 mAh | 1 | Rp64.000 | `lipo 503035 500mah` | Ukuran 5 × 30 × 35 mm, **harus ada PCM** (papan proteksi kecil di ujung). Kabel 2 pin. |
 | 7 | MCP1700-3302E (TO-92) | 1 | Rp19.900 | `mcp1700 3.3v`, `mcp1700-3302e` | Regulator hemat, arus diam 1,6 µA. **Jangan** ganti dengan AMS1117 yang boros. Alternatif lebih murah: HT7333, tapi urutan kaki versi TO-92 berbeda antar pabrik, jadi cek dengan multimeter. |

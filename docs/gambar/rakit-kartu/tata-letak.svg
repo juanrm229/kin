@@ -1,75 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" viewBox="0 0 1240 920">
-<rect x="0.0" y="0.0" width="1240.0" height="920.0" rx="14" fill="#fbfaf7" stroke="#d9d5cc" stroke-width="1.5" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="990" viewBox="0 0 1240 990">
+<rect x="0.0" y="0.0" width="1240.0" height="990.0" rx="14" fill="#fbfaf7" stroke="#d9d5cc" stroke-width="1.5" />
 <text x="28.0" y="44.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="start" >Tata letak di baki</text>
 <text x="28.0" y="72.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5f5f5f" text-anchor="start" >Dilihat dari belakang, tutup dibuka. Skala 1:1 dalam milimeter (1 mm = 11 px). Zona kuning = tempat komponen kecil.</text>
-<rect x="70.0" y="110.0" width="1078.0" height="660.0" rx="55" fill="#efece4" stroke="#a8a294" stroke-width="2" />
-<rect x="87.6" y="127.6" width="1042.8" height="624.8" rx="37.4" fill="#f6f4ee" stroke="#c9c3b5" stroke-width="1.2" />
+<rect x="70.0" y="110.0" width="1078.0" height="726.0" rx="55" fill="#efece4" stroke="#a8a294" stroke-width="2" />
+<rect x="87.6" y="127.6" width="1042.8" height="690.8" rx="37.4" fill="#f6f4ee" stroke="#c9c3b5" stroke-width="1.2" />
 <circle cx="122.8" cy="220.0" r="25.3" fill="#e2ddd1" stroke="#a8a294" stroke-width="1.5" />
 <circle cx="122.8" cy="220.0" r="9.3" fill="#fff" stroke="#a8a294" stroke-width="1" />
-<circle cx="122.8" cy="660.0" r="25.3" fill="#e2ddd1" stroke="#a8a294" stroke-width="1.5" />
-<circle cx="122.8" cy="660.0" r="9.3" fill="#fff" stroke="#a8a294" stroke-width="1" />
-<circle cx="122.8" cy="440.0" r="40.7" fill="#e2ddd1" stroke="#a8a294" stroke-width="1.5" />
-<circle cx="122.8" cy="440.0" r="23.1" fill="#fff" stroke="#a8a294" stroke-width="1" />
-<circle cx="1109.5" cy="134.2" r="20.9" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
-<circle cx="1109.5" cy="745.8" r="20.9" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
-<rect x="745.4" y="242.0" width="13.2" height="396.0" rx="0" fill="#d6d0c2" stroke="none" stroke-width="1.5" />
-<rect x="1128.2" y="242.0" width="6.6" height="396.0" rx="0" fill="#d6d0c2" stroke="none" stroke-width="1.5" />
-<rect x="583.7" y="110.0" width="105.6" height="17.6" rx="0" fill="#fff" stroke="#a8a294" stroke-width="1" />
-<rect x="760.8" y="176.0" width="363.0" height="528.0" rx="6.6" fill="#e6e6e6" stroke="#555" stroke-width="1" fill-opacity="0.55"/>
-<text x="942.3" y="198.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c1c1c" text-anchor="middle" opacity="1">E-paper (belakang papan)</text>
-<rect x="537.5" y="130.9" width="198.0" height="247.5" rx="6.6" fill="#2b2b2b" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
-<text x="636.5" y="152.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">ESP32-C3</text>
-<rect x="455.0" y="393.8" width="286.0" height="187.0" rx="6.6" fill="#3366cc" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
-<text x="598.0" y="492.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">TP4056</text>
-<rect x="169.0" y="396.0" width="242.0" height="143.0" rx="6.6" fill="#22aa66" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
-<text x="290.0" y="472.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">PCF8563</text>
-<rect x="152.5" y="574.8" width="220.0" height="170.5" rx="6.6" fill="#aa3333" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
-<text x="262.5" y="665.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">ADXL345</text>
-<rect x="163.5" y="171.6" width="330.0" height="220.0" rx="6.6" fill="#cc8844" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
-<text x="328.5" y="286.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c1c1c" text-anchor="middle" opacity="1">LiPo 502030</text>
-<rect x="87.6" y="275.0" width="39.6" height="94.6" rx="6.6" fill="#999999" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
-<text x="107.4" y="327.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c1c1c" text-anchor="middle" opacity="1"></text>
-<rect x="587.0" y="119.9" width="99.0" height="68.2" rx="16.5" fill="#9aa0a6" stroke="#555" stroke-width="1" opacity="1"/>
-<rect x="618.4" y="603.4" width="91.3" height="91.3" rx="0" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
-<rect x="631.0" y="616.0" width="66.0" height="66.0" rx="2" fill="#333" stroke="#111" stroke-width="1" fill-opacity="1"/>
-<circle cx="664.0" cy="649.0" r="18.7" fill="#555" stroke="none" stroke-width="1.5" opacity="1"/>
-<text x="664.0" y="654.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >A</text>
-<rect x="497.4" y="603.4" width="91.3" height="91.3" rx="0" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
-<rect x="510.0" y="616.0" width="66.0" height="66.0" rx="2" fill="#333" stroke="#111" stroke-width="1" fill-opacity="1"/>
-<circle cx="543.0" cy="649.0" r="18.7" fill="#555" stroke="none" stroke-width="1.5" opacity="1"/>
-<text x="543.0" y="654.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >B</text>
-<rect x="376.4" y="603.4" width="91.3" height="91.3" rx="0" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
-<rect x="389.0" y="616.0" width="66.0" height="66.0" rx="2" fill="#333" stroke="#111" stroke-width="1" fill-opacity="1"/>
-<circle cx="422.0" cy="649.0" r="18.7" fill="#555" stroke="none" stroke-width="1.5" opacity="1"/>
-<text x="422.0" y="654.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >C</text>
-<rect x="411.0" y="396.0" width="41.8" height="143.0" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
-<text x="431.9" y="472.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z1</text>
-<rect x="92.0" y="487.3" width="57.2" height="84.7" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
-<text x="120.6" y="534.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z2</text>
-<rect x="131.6" y="264.0" width="28.6" height="121.0" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
-<text x="145.9" y="329.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z3</text>
-<rect x="496.8" y="198.0" width="37.4" height="110.0" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
-<text x="515.5" y="258.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z4</text>
-<line x1="70.0" y1="792.0" x2="1148.0" y2="792.0" stroke="#5f5f5f" stroke-width="1" stroke-linecap="round" />
-<text x="609.0" y="810.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle" >98 mm</text>
-<line x1="1170.0" y1="110.0" x2="1170.0" y2="770.0" stroke="#5f5f5f" stroke-width="1" stroke-linecap="round" />
-<text x="1178.0" y="440.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >60 mm</text>
-<text x="636.5" y="102.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="middle" >lubang USB-C (dinding atas)</text>
-<text x="64.0" y="326.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="end" >sakelar</text>
+<circle cx="122.8" cy="726.0" r="25.3" fill="#e2ddd1" stroke="#a8a294" stroke-width="1.5" />
+<circle cx="122.8" cy="726.0" r="9.3" fill="#fff" stroke="#a8a294" stroke-width="1" />
+<circle cx="122.8" cy="473.0" r="40.7" fill="#e2ddd1" stroke="#a8a294" stroke-width="1.5" />
+<circle cx="122.8" cy="473.0" r="23.1" fill="#fff" stroke="#a8a294" stroke-width="1" />
+<circle cx="1087.5" cy="126.5" r="17.1" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
+<circle cx="1087.5" cy="126.5" r="8.2" fill="#fff" stroke="#a8a294" stroke-width="1" />
+<circle cx="1087.5" cy="819.5" r="17.1" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
+<circle cx="1087.5" cy="819.5" r="8.2" fill="#fff" stroke="#a8a294" stroke-width="1" />
+<rect x="745.4" y="213.4" width="13.2" height="396.0" rx="0" fill="#d6d0c2" stroke="none" stroke-width="1.5" />
+<rect x="1126.0" y="213.4" width="4.4" height="396.0" rx="0" fill="#d6d0c2" stroke="none" stroke-width="1.5" />
+<rect x="588.1" y="110.0" width="105.6" height="17.6" rx="0" fill="#fff" stroke="#a8a294" stroke-width="1" />
+<rect x="760.8" y="147.4" width="363.0" height="528.0" rx="6.6" fill="#e6e6e6" stroke="#555" stroke-width="1" fill-opacity="0.55"/>
+<text x="942.3" y="169.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c1c1c" text-anchor="middle" opacity="1">E-paper (belakang papan)</text>
+<rect x="541.9" y="130.9" width="198.0" height="247.7" rx="6.6" fill="#2b2b2b" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
+<text x="640.9" y="152.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">ESP32-C3</text>
+<rect x="404.4" y="606.3" width="319.0" height="192.5" rx="6.6" fill="#3366cc" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
+<text x="563.9" y="707.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">TP4056</text>
+<rect x="266.9" y="391.8" width="473.0" height="198.0" rx="6.6" fill="#22aa66" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
+<text x="503.4" y="495.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">PCF8563 (papan panjang)</text>
+<rect x="167.9" y="622.8" width="225.5" height="176.0" rx="6.6" fill="#aa3333" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
+<text x="280.6" y="715.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" opacity="1">ADXL345</text>
+<rect x="178.9" y="130.9" width="352.0" height="231.0" rx="6.6" fill="#cc8844" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
+<text x="354.9" y="251.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c1c1c" text-anchor="middle" opacity="1">LiPo 502030</text>
+<rect x="89.8" y="315.7" width="39.6" height="94.6" rx="6.6" fill="#999999" stroke="#555" stroke-width="1" fill-opacity="0.85"/>
+<text x="109.6" y="368.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1c1c1c" text-anchor="middle" opacity="1"></text>
+<rect x="591.7" y="127.6" width="98.3" height="80.9" rx="16.5" fill="#9aa0a6" stroke="#555" stroke-width="1" opacity="1"/>
+<rect x="1028.7" y="702.4" width="91.3" height="91.3" rx="0" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
+<rect x="1041.3" y="715.0" width="66.0" height="66.0" rx="2" fill="#333" stroke="#111" stroke-width="1" fill-opacity="1"/>
+<circle cx="1074.3" cy="748.0" r="18.7" fill="#555" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="1074.3" y="753.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >A</text>
+<rect x="896.7" y="702.4" width="91.3" height="91.3" rx="0" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
+<rect x="909.3" y="715.0" width="66.0" height="66.0" rx="2" fill="#333" stroke="#111" stroke-width="1" fill-opacity="1"/>
+<circle cx="942.3" cy="748.0" r="18.7" fill="#555" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="942.3" y="753.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >B</text>
+<rect x="764.6" y="702.4" width="91.3" height="91.3" rx="0" fill="#e2ddd1" stroke="#a8a294" stroke-width="1" />
+<rect x="777.3" y="715.0" width="66.0" height="66.0" rx="2" fill="#333" stroke="#111" stroke-width="1" fill-opacity="1"/>
+<circle cx="810.3" cy="748.0" r="18.7" fill="#555" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="810.3" y="753.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" >C</text>
+<rect x="994.0" y="709.5" width="28.6" height="77.0" rx="13.2" fill="#e9d8a6" stroke="#8a6d1f" stroke-width="1" opacity="1"/>
+<rect x="862.0" y="709.5" width="28.6" height="77.0" rx="13.2" fill="#e9d8a6" stroke="#8a6d1f" stroke-width="1" opacity="1"/>
+<rect x="730.0" y="709.5" width="28.6" height="77.0" rx="13.2" fill="#e9d8a6" stroke="#8a6d1f" stroke-width="1" opacity="1"/>
+<rect x="170.1" y="490.8" width="85.8" height="99.0" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
+<text x="213.0" y="545.3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z1</text>
+<rect x="92.0" y="520.3" width="61.6" height="173.8" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
+<text x="122.8" y="612.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z2</text>
+<rect x="170.1" y="391.8" width="85.8" height="88.0" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
+<text x="213.0" y="440.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z3</text>
+<rect x="92.0" y="251.9" width="75.9" height="55.0" rx="0" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3" fill-opacity="0.9"/>
+<text x="130.0" y="284.4" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#a34700" text-anchor="middle" >Z4</text>
+<line x1="70.0" y1="858.0" x2="1148.0" y2="858.0" stroke="#5f5f5f" stroke-width="1" stroke-linecap="round" />
+<text x="609.0" y="876.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="middle" >98 mm</text>
+<line x1="1170.0" y1="110.0" x2="1170.0" y2="836.0" stroke="#5f5f5f" stroke-width="1" stroke-linecap="round" />
+<text x="1178.0" y="473.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5f5f5f" text-anchor="start" >66 mm</text>
+<text x="640.9" y="102.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="middle" >lubang USB-C (dinding atas)</text>
+<text x="64.0" y="367.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="end" >sakelar</text>
 <text x="64.0" y="224.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="end" >sekrup</text>
-<text x="64.0" y="444.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="end" >ring</text>
-<text x="1154.0" y="138.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="start" >pasak</text>
-<text x="70.0" y="859.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Zona komponen kecil</text>
-<rect x="70.0" y="873.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
-<text x="87.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z1</text>
-<text x="114.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >MCP1700 + 2 x 1 µF</text>
-<rect x="360.0" y="873.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
-<text x="377.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z2</text>
-<text x="404.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >elko 220 µF</text>
-<rect x="650.0" y="873.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
-<text x="667.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z3</text>
-<text x="694.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >1M + 1M + 100 nF</text>
-<rect x="940.0" y="873.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
-<text x="957.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z4</text>
-<text x="984.0" y="888.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >SS14</text>
+<text x="64.0" y="477.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="end" >ring</text>
+<text x="1154.0" y="130.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5f5f5f" text-anchor="start" >pasak</text>
+<text x="70.0" y="924.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1c1c1c" text-anchor="start" >Zona komponen kecil (kotak cokelat muda di samping tombol: resistor 100 kΩ, direbahkan)</text>
+<rect x="70.0" y="938.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="87.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z1</text>
+<text x="114.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >MCP1700 + 2 x 1 µF</text>
+<rect x="360.0" y="938.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="377.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z2</text>
+<text x="404.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >elko 220 µF</text>
+<rect x="650.0" y="938.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="667.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z3</text>
+<text x="694.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >1M + 1M + 100 nF</text>
+<rect x="940.0" y="938.0" width="34.0" height="20.0" rx="3" fill="#fff3bf" stroke="#e67700" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="957.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#a34700" text-anchor="middle" >Z4</text>
+<text x="984.0" y="953.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1c1c1c" text-anchor="start" >SS14</text>
 </svg>

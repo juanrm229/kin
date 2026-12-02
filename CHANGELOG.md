@@ -14,7 +14,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
   - wajah layar: kartu, QRIS, atau waktu ditampilkan saat tidur; kartu dan QRIS tidak digambar ulang tiap tick
 - `web/tools.js` (acuan) dan `firmware/src/tools.cpp` (port), penyimpanan `/tools.bin`, perintah serial `ALAT`, `SET`, `QR`, `BUKU`, `TEMAN`, `TANGGAL`, `HILANG`
 - Meja KIN bagian **Saku**: formulir kartu nama, QRIS (baca dari gambar bila browser mendukung), mode hilang, kota dan zona waktu, orang dekat, tanggal penting, rak buku, link stiker NFC, dan pratinjau layar yang memakai kode simulator
-- **KIN Kartu** (`docs/13-edisi-kartu.md`): casing `hardware/case/kin_kartu.scad` 98 × 60 × 11 mm dengan slot kartu, lubang gantungan kunci, dan STL; env firmware `kin-kartu`; `hardware/bom/bom-kartu.csv`
+- **KIN Kartu** (`docs/13-edisi-kartu.md`): casing `hardware/case/kin_kartu.scad` dengan slot kartu, lubang gantungan kunci, dan STL; env firmware `kin-kartu`; `hardware/bom/bom-kartu.csv`
 - Tes `tests/tools.test.mjs` dan `firmware/test/test_tools` dengan vektor dari `scripts/gen-tools-vectors.mjs`; CI membangun `kin-kartu`
 - **KIN Saku**, edisi tanpa solder: `docs/12-edisi-saku.md` (daftar belanja dengan link toko, tata letak breadboard, daftar kabel, perakitan, kalibrasi, perkiraan daya) dan `hardware/bom/bom-saku.csv`
 - Casing parametrik `hardware/case/kin_saku.scad` (62 × 100 × 36 mm) dan STL: badan, tutup, tutup tombol, kupon uji
@@ -30,6 +30,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 ### Diperbaiki
 - Jam yang belum pernah disetel (detik 0) sekarang dianggap tidak valid
 - Daftar belanja KIN Kartu: link toko Tokopedia untuk semua komponen yang bisa dicek. Contoh kartu pelacak sebelumnya (TNW TG03, Rp95 ribu) ternyata tag bulat yang tidak muat di slot; diganti pelacak berbentuk kartu (±Rp174 ribu). Kabel 30 AWG jadi 3 m (semua kabel ±1,85 m). Total jadi ±Rp291.700, atau ±Rp485 ribu dengan pelacak dan stiker NFC
+- Casing KIN Kartu disesuaikan dengan modul yang benar-benar dijual, sekarang **98 × 66 × 12 mm** (sebelumnya 98 × 60 × 11):
+  - RTC PCF8563 di toko yang dipilih ternyata papan panjang ±43 × 18 mm dan TP4056 ±29 mm. Tata letak baru: tombol di bawah layar, PCF8563 memanjang di tengah, TP4056 dan ADXL345 di bawah
+  - tombol dulu tertekan 0,4 mm terus-menerus dan tidak punya ruang untuk kaki dan kabel. Sekarang flens tutup tombol 0,6 mm dengan celah 0,1 mm, baki 6,2 mm, dan tutup baki punya bantalan yang menahan punggung tombol. Pull-up 100 kΩ direbahkan di samping soket
+  - slot kartu 2,8 mm (cukup untuk pelacak ≤2 mm + satu kartu), pasak tidak lagi menonjol keluar badan, dinding lubang pasak ≥0,6 mm
+  - `kin_kartu.scad` sekarang memeriksa sendiri setiap render: modul yang bertabrakan, keluar baki, terlalu tinggi, zona komponen kecil yang terlalu sempit, slot, pasak, sekrup, USB-C, dan tuas sakelar (SS12D00G3)
+  - gambar panduan, tabel kabel (total ±2,3 m), dan render `docs/gambar/kartu-*.png` dibuat ulang; render ringkasan sekarang juga dari `scripts/render-langkah-kartu.py`
 
 ## [s1-0.1.0] · 2026-12-02
 
