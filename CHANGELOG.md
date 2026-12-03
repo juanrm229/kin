@@ -5,6 +5,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Ve
 ## [Belum dirilis]
 
 ### Ditambahkan
+- **SIMAK** (`simak/`), produk baru: perekam rapat seukuran kartu ATM (86 × 54 × 11 mm, ±Rp330 ribu). Firmware ESP32-S3 (dua INMP441, VAD bilangan bulat, cincin 1 s, WAV stereo ke microSD lewat task penulis, USB flashdisk, tombol penting/tugas/jeda privasi, LED rekam yang tidak bisa dimatikan), pendamping Python (arah suara GCC-PHAT + nada untuk siapa bicara, Whisper lokal, nama dari perkenalan, perintah suara dari transkrip, notulen dengan Claude atau tanpa AI, tugas lintas rapat, statistik dan saran rapat, laporan HTML), casing OpenSCAD dengan cek tabrakan, dokumen dan CI `simak.yml`. Firmware terkompilasi tetapi belum diuji di perangkat
 - **KIN Kartu Waveshare** (`docs/16-edisi-waveshare.md`): casing `hardware/case/kin_waveshare.scad` seukuran kartu ATM (85,6 × 54 × 12,1 mm) untuk papan jadi Waveshare ESP32-S3-ePaper-1.54, tanpa solder. Ukuran papan diambil dari model STEP resmi Waveshare dan diuji tabrakan terhadap casing. STL, `hardware/bom/bom-waveshare.csv`, dan `scripts/render-waveshare.py`. Firmware untuk papan ini belum ada
 - **Alat Saku** di semua edisi (`docs/14-saku-alat.md`), tombol C di layar rumah:
   - kartu nama dan QRIS di layar, dengan encoder QR sendiri (versi 1–10) yang dicek oleh pembaca independen (`scripts/check-qr.mjs`)

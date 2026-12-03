@@ -1,0 +1,16 @@
+no,komponen,jumlah,perkiraan_rp,kata_kunci,catatan
+1,ESP32-S3 SuperMini,1,90000,esp32 s3 super mini,USB-C 4 MB flash; bukan C3
+2,Mikrofon INMP441 I2S,2,79000,inmp441,lubang suara di balik papan
+3,Modul microSD mini 3.3V,1,8000,micro sd card module mini 3.3v,tanpa regulator
+4,Kartu microSD 32 GB,1,55000,micro sd 32gb class 10,FAT32; lewati bila sudah punya
+5,TP4056 Type-C dengan proteksi,1,6500,tp4056 type c protection,6 pin DW01
+6,LiPo 603040 600 mAh,1,45000,lipo 603040,harus ada PCM
+7,Dioda Schottky SS14 atau 1N5819,1,1000,ss14,
+8,Resistor 100k x2 dan 1k x1,1,1000,,
+9,LED merah 3 mm diffuse,1,500,led 3mm merah diffuse,
+10,Tactile 6x6x5 dan sakelar SS12D00,1,3500,tactile 6x6x5; ss12d00,
+11,Kabel silikon 30 AWG 2 m,1,8000,kabel silikon 30awg,
+12,Double tape busa dan kapton,1,5000,double tape busa 0.5mm,juga gasket mikrofon
+13,Sekrup M2x10 tapping,4,3000,sekrup m2x10 tapping,
+14,Cetak casing PETG,1,25000,jasa 3d print petg,±18 g
+,Total,,330500,,perkiraan 3 Desember 2026 sebelum ongkir

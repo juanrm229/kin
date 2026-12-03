@@ -1,0 +1,65 @@
+name: SIMAK
+
+on:
+  push:
+    paths: ["simak/**", ".github/workflows/simak.yml"]
+  pull_request:
+    paths: ["simak/**", ".github/workflows/simak.yml"]
+  workflow_dispatch:
+
+jobs:
+  pendamping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numpy
+        run: pip install numpy
+      - name: Tes pendamping (VAD, arah, pembicara, perintah, laporan)
+        working-directory: simak/pendamping
+        run: python -m unittest discover -s tests -v
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            simak/firmware/.pio/libdeps
+          key: pio-simak-${{ runner.os }}-${{ hashFiles('simak/firmware/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Build
+        working-directory: simak/firmware
+        run: pio run -e simak
+      - name: VAD sama dengan Python, logika tombol (native)
+        working-directory: simak/firmware
+        run: pio test -e native
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simak-firmware
+          path: |
+            simak/firmware/.pio/build/simak/firmware.bin
+            simak/firmware/.pio/build/simak/bootloader.bin
+            simak/firmware/.pio/build/simak/partitions.bin
+
+  casing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad
+      - name: Render dan cek tabrakan modul
+        working-directory: simak/hardware
+        run: |
+          for p in front cover cap coupon; do
+            openscad -q -D "part=\"$p\"" -o "stl/simak_$p.stl" simak.scad
+          done
+          git diff --quiet --stat -- stl || echo "::warning::STL SIMAK berbeda dari hasil render. Jalankan hardware/render.py lalu commit."

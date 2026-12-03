@@ -1,0 +1,6 @@
+# Wajib
+numpy>=1.24
+# Transkrip lokal (disarankan). Unduhan model pertama ±500 MB untuk "small".
+faster-whisper>=1.0
+# Ringkasan dan tanya dengan Claude (opsional, butuh kunci API)
+anthropic

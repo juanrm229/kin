@@ -110,6 +110,12 @@ pio run -e kin-s1 -t upload
 <td><img src="docs/gambar/casing-belakang.png" alt="Tutup belakang casing"></td>
 </tr></table>
 
+## Produk saudara: SIMAK, perekam rapat
+
+<img src="simak/docs/gambar/simak-depan.png" alt="SIMAK, perekam rapat seukuran kartu ATM" width="280">
+
+**SIMAK** ada di folder [`simak/`](simak/): perekam rapat seukuran kartu ATM (±Rp330 ribu, ESP32-S3, dua mikrofon). Ia mulai merekam sendiri saat orang bicara, mengenali siapa bicara dari arah suara dan nada, menangkap perintah suara seperti "Tolong Rina kirim proposalnya Jumat", lalu menyusun notulen, tugas, dan statistik rapat di laptopmu. Tanpa aplikasi, tanpa akun, tanpa langganan. Coba tanpa merakit: `cd simak/pendamping && python -m simak demo --buka`. Panduan: [simak/README.md](simak/README.md)
+
 ## Isi repo
 
 ```
@@ -125,6 +131,7 @@ web/             simulator + halaman produk (GitHub Pages)
   tools.js       alat Saku acuan: kalender, sholat, QR, buku, Lingkar, mode hilang
 tests/           tes determinisme dunia dan alat Saku
 scripts/         render STL, cek QR, vektor tes firmware
+simak/           SIMAK, perekam rapat: firmware, casing, pendamping Python, dokumen
 ```
 
 ## Dokumen
